@@ -1,35 +1,35 @@
-import type { Skill, SkillType } from '@/shared/types'
+import type { Skill, SkillType } from '@/entities/skill/model/types'
 import { delay } from '@/shared/lib/delay'
 
 const BASE_URL = '/db'
 
 export type SkillsQueryParams = {
-  category?: string
-  type?: SkillType // 'teach' | 'learn'
-  search?: string
-  sort?: 'new'
-  page?: number
-  pageSize?: number
+  subcategory?: string
+    type?: SkillType // 'teach' | 'learn'
+    search?: string
+    sort?: 'new'
+    page?: number
+    pageSize?: number
 }
 
 export type SkillsResult = {
-  items: Skill[]
-  total: number
+    items: Skill[]
+    total: number
 }
 
 async function fetchAllSkills(): Promise<Skill[]> {
-  const response = await fetch(`${BASE_URL}/skills.json`)
-  if (!response.ok) throw new Error('Failed to fetch skills')
-  return response.json()
+    const response = await fetch(`${BASE_URL}/skills.json`)
+      if (!response.ok) throw new Error('Failed to fetch skills')
+    return response.json()
 }
 
 export async function fetchSkills(params: SkillsQueryParams = {}): Promise<SkillsResult> {
-  const { category, type, search, sort, page = 1, pageSize = 6 } = params
-
-  let items = await fetchAllSkills()
-  await delay()
-
-  if (category) items = items.filter((s) => s.category === category)
+    const { subcategory, type, search, sort, page = 1, pageSize = 6 } = params
+    
+      let items = await fetchAllSkills()
+        await delay()
+  
+    if (subcategory) items = items.filter((s) => s.subcategory === subcategory)
   if (type) items = items.filter((s) => s.type === type)
   if (search) {
     const q = search.toLowerCase()

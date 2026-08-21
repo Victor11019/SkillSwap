@@ -1,4 +1,4 @@
-import type { User } from '@/shared/types'
+import type { User } from '@/entities/user/model/types'
 import { delay } from '@/shared/lib/delay'
 
 const BASE_URL = '/db'
