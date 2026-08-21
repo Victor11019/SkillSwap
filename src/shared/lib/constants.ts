@@ -6,6 +6,12 @@ export const ROUTES = {
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
+  // Страниц под ними пока нет — ведут на NotFoundPage через catch-all роут
+  ABOUT: '/about',
+  CONTACTS: '/contacts',
+  BLOG: '/blog',
+  PRIVACY: '/privacy',
+  TERMS: '/terms',
 } as const
 
 export const SKILL_CATEGORIES = [
