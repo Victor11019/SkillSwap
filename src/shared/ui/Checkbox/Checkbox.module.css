@@ -1,0 +1,74 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wrapper.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Прячем нативный чекбокс визуально, но оставляем доступным для клавиатуры/скринридеров */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.box {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border, #d9d9d9);
+  border-radius: 4px;
+  background: var(--color-bg, #fff);
+}
+
+.input:checked + .box {
+  background: var(--color-primary, #7ab55c);
+  border-color: var(--color-primary, #7ab55c);
+}
+
+.input:checked + .box::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* :indeterminate — реальный CSS-псевдокласс, сработает как только JS выставит свойство в useEffect выше */
+.input:indeterminate + .box {
+  background: var(--color-primary, #7ab55c);
+  border-color: var(--color-primary, #7ab55c);
+}
+
+.input:indeterminate + .box::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 10px;
+  height: 2px;
+  background: #fff;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-primary, #7ab55c);
+  outline-offset: 2px;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--color-text, #253017);
+}
