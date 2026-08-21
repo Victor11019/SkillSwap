@@ -1,0 +1,51 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2%;
+}
+
+.tagContainer {
+  display: flex;
+  gap: 4px;
+  block-size: min-content;
+  inline-size: max-content;
+}
+
+.tag {
+  display: flex;
+  padding: 8px 12px;
+  inline-size: max-content;
+  block-size: min-content;
+  border-radius: 20px;
+}
+
+.career {
+  background-color: #EEE7F7;
+}
+
+.art {
+  background-color: #F7E7F2;
+}
+
+.languages {
+  background-color: #EBE5C5;
+}
+
+.education {
+  background-color: #E7F2F6;
+}
+
+.home {
+  background-color: #F7EBE5;
+}
+
+.health {
+  background-color: #E9F7E7;
+}
+
+.more {
+  background-color: #E8ECF7;
+}
