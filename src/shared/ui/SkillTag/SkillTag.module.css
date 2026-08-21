@@ -1,17 +1,11 @@
-.group {
+.filter {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 2%;
+  gap: 12px;
+  background-color: #FFF;
 }
 
-.tagContainer {
-  display: flex;
-  gap: 4px;
-  block-size: min-content;
-  inline-size: max-content;
+.tagRemove {
+  cursor: pointer;
 }
 
 .tag {
@@ -22,11 +16,11 @@
   border-radius: 20px;
 }
 
-.career {
+.business {
   background-color: #EEE7F7;
 }
 
-.art {
+.creativity {
   background-color: #F7E7F2;
 }
 
