@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "skill-1",
+    "title": "Управление командой: базовые практики",
+    "description": "Как ставить задачи, давать обратную связь, мотивировать и выстраивать процессы в команде.",
+    "type": "teach",
+    "subcategory": "team-management",
+    "tags": ["управление", "команда", "менеджмент", "эффективность"],
+    "images": ["/imgSkills/skill-1/skill-1-1.png", "/imgSkills/skill-1/skill-1-2.png"],
+    "authorId": "user-1",
+    "createdAt": "2024-08-10T10:00:00Z"
+  },
+  {
+    "id": "skill-2",
+    "title": "Продажи в B2B: работа с возражениями",
+    "description": "Техники работы с возражениями, сценарии диалогов, повышение конверсии в B2B-продажах.",
+    "type": "teach",
+    "subcategory": "sales",
+    "tags": ["продажи", "B2B", "возражения", "конверсия"],
+    "images": ["/imgSkills/skill-2/skill-2-1.png", "/imgSkills/skill-2/skill-2-2.png", "/imgSkills/skill-2/skill-2-3.png"],
+    "authorId": "user-2",
+    "createdAt": "2024-08-11T12:30:00Z"
+  },
+  {
+    "id": "skill-3",
+    "title": "Английский для собеседований",
+    "description": "Подготовка к интервью: типичные вопросы, лексика, произношение, практика ответов.",
+    "type": "learn",
+    "subcategory": "english",
+    "tags": ["английский", "собеседование", "интервью", "разговорная практика"],
+    "images": ["/imgSkills/skill-3/skill-3-1.png", "/imgSkills/skill-3/skill-3-2.png", "/imgSkills/skill-3/skill-3-3.png", "/imgSkills/skill-3/skill-3-4.png"],
+    "authorId": "user-3",
+    "createdAt": "2024-08-12T09:15:00Z"
+  },
+  {
+    "id": "skill-4",
+    "title": "Йога для начинающих: базовые асаны",
+    "description": "Знакомство с йогой: безопасные асаны, дыхание, расслабление, регулярная практика.",
+    "type": "learn",
+    "subcategory": "yoga",
+    "tags": ["йога", "здоровье", "расслабление", "начинающие"],
+    "images": ["/imgSkills/skill-4/skill-4-1.png", "/imgSkills/skill-4/skill-4-2.png"],
+    "authorId": "user-4",
+    "createdAt": "2024-08-13T14:00:00Z"
+  },
+  {
+    "id": "skill-5",
+    "title": "Основы фотографии: свет и композиция",
+    "description": "Как работать со светом, строить композицию кадра, базовые настройки камеры.",
+    "type": "learn",
+    "subcategory": "photography",
+    "tags": ["фотография", "свет", "композиция", "камера"],
+    "images": ["/imgSkills/skill-5/skill-5-1.png", "/imgSkills/skill-5/skill-5-2.png"],
+    "authorId": "user-5",
+    "createdAt": "2024-08-14T11:20:00Z"
+  },
+  {
+    "id": "skill-6",
+    "title": "Скорочтение и техники запоминания",
+    "description": "Приёмы скорочтения, концентрации и запоминания информации для эффективной учёбы и работы.",
+    "type": "learn",
+    "subcategory": "speed-reading",
+    "tags": ["скорочтение", "запоминание", "обучение", "продуктивность"],
+    "images": ["/imgSkills/skill-6/skill-6-1.png", "/imgSkills/skill-6/skill-6-2.png"],
+    "authorId": "user-6",
+    "createdAt": "2024-08-15T16:45:00Z"
+  }
+]

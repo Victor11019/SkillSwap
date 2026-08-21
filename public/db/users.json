@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "user-1",
+    "name": "Анна Смирнова",
+    "email": "anna.smirnova@example.com",
+    "avatarUrl": "/imgUsers/female/avatar-1.png",
+    "createdAt": "2024-07-01T08:00:00Z",
+    "city": "moscow",
+    "age": 28,
+    "gender": "female",
+    "bio": "Преподаватель английского и подготовки к экзаменам. Люблю путешествия и чтение.",
+    "subcategoriesWantToLearn": ["time-management", "personal-growth"]
+  },
+  {
+    "id": "user-2",
+    "name": "Дмитрий Петров",
+    "email": "dmitry.petrov@example.com",
+    "avatarUrl": "/imgUsers/male/avatar-1.png",
+    "createdAt": "2024-07-03T10:30:00Z",
+    "city": "spb",
+    "age": 34,
+    "gender": "male",
+    "bio": "Менеджер проектов. Помогаю командам выстраивать процессы и достигать целей.",
+    "subcategoriesWantToLearn": ["project-management", "entrepreneurship"]
+  },
+  {
+    "id": "user-3",
+    "name": "Елена Козлова",
+    "email": "elena.kozlova@example.com",
+    "avatarUrl": "/imgUsers/female/avatar-2.png",
+    "createdAt": "2024-07-10T09:15:00Z",
+    "city": "novosibirsk",
+    "age": 25,
+    "gender": "female",
+    "bio": "Фотограф и преподаватель основ фотографии. Люблю снимать городские пейзажи.",
+    "subcategoriesWantToLearn": ["video-editing", "drawing"]
+  },
+  {
+    "id": "user-4",
+    "name": "Игорь Волков",
+    "email": "igor.volkov@example.com",
+    "avatarUrl": "/imgUsers/male/avatar-2.png",
+    "createdAt": "2024-07-15T14:20:00Z",
+    "city": "ekaterinburg",
+    "age": 40,
+    "gender": "male",
+    "bio": "Инструктор по йоге и медитации. Помогаю находить баланс между работой и отдыхом.",
+    "subcategoriesWantToLearn": ["mindfulness", "mental-health"]
+  },
+  {
+    "id": "user-5",
+    "name": "Мария Иванова",
+    "email": "maria.ivanova@example.com",
+    "avatarUrl": "/imgUsers/female/avatar-3.png",
+    "createdAt": "2024-07-20T11:00:00Z",
+    "city": "kazan",
+    "age": 31,
+    "gender": "female",
+    "bio": "Специалист по маркетингу и контент‑стратегиям. Помогаю брендам выстраивать коммуникации.",
+    "subcategoriesWantToLearn": ["marketing", "content-strategy"]
+  },
+  {
+    "id": "user-6",
+    "name": "Сергей Николаев",
+    "email": "sergey.nikolaev@example.com",
+    "avatarUrl": "/imgUsers/male/avatar-3.png",
+    "createdAt": "2024-07-25T13:45:00Z",
+    "city": "nizhny-novgorod",
+    "age": 37,
+    "gender": "male",
+    "bio": "Тренер по продажам. Учу работать с возражениями и закрывать сделки.",
+    "subcategoriesWantToLearn": ["negotiation", "business-writing"]
+  }
+]
