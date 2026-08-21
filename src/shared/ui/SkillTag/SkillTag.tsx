@@ -1,36 +1,45 @@
 import styles from './SkillTag.module.css'
 import { CATEGORIES } from '@/shared/lib/categories'
+
 interface SkillTagProps {
-  title: 'card' | 'filter' | 'more',
-  category: string,
-  subCategory: string,
-  onClick?: () => void,
+  title: 'card' | 'filter' | 'more'
+  category?: string
+  subCategory?: string
+  label?: string
+  onClick?: () => void
   count?: number
 }
 
-export const SkillTag = ({ title, category, subCategory, onClick, count }: SkillTagProps) => {
+export const SkillTag = ({ title, category, subCategory, label, onClick, count }: SkillTagProps) => {
   const classes = [styles.tag]
   switch (title) {
     case 'card':
-      classes.push(styles[category])
-      break;
+      if (category) classes.push(styles[category])
+      break
     case 'filter':
       classes.push(styles.filter)
-      break;
+      break
     case 'more':
       classes.push(styles.more)
-      break;
+      break
   }
+
+  const text =
+    title === 'more'
+      ? `+${count}`
+      : (label ?? CATEGORIES.find((item) => item.key === category)?.subcategories.find((item) => item.key === subCategory)?.label)
+
   return (
     <div className={classes.join(' ')}>
-      {title !== 'more' ? CATEGORIES.find((item) => item.key === category)?.subcategories.find(item => item.key === subCategory)?.label : `+${count}`}
-      {title === 'filter' && <button className={styles.tagRemove} onClick={onClick}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16.7438 8.28919L8.25847 16.7745C7.96856 17.0644 7.48772 17.0644 7.19781 16.7745C6.9079 16.4846 6.9079 16.0037 7.19781 15.7138L15.6831 7.22853C15.973 6.93861 16.4538 6.93861 16.7438 7.22853C17.0337 7.51844 17.0337 7.99927 16.7438 8.28919Z" fill="#253017" />
-          <path d="M16.7438 16.7734C16.4538 17.0633 15.973 17.0633 15.6831 16.7734L7.19781 8.28814C6.9079 7.99823 6.9079 7.5174 7.19781 7.22748C7.48772 6.93757 7.96856 6.93757 8.25847 7.22748L16.7438 15.7128C17.0337 16.0027 17.0337 16.4835 16.7438 16.7734Z" fill="#253017" />
-        </svg>
-      </button>}
+      {text}
+      {title === 'filter' && (
+        <button className={styles.tagRemove} onClick={onClick} aria-label="Убрать фильтр">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.7438 8.28919L8.25847 16.7745C7.96856 17.0644 7.48772 17.0644 7.19781 16.7745C6.9079 16.4846 6.9079 16.0037 7.19781 15.7138L15.6831 7.22853C15.973 6.93861 16.4538 6.93861 16.7438 7.22853C17.0337 7.51844 17.0337 7.99927 16.7438 8.28919Z" fill="#253017" />
+            <path d="M16.7438 16.7734C16.4538 17.0633 15.973 17.0633 15.6831 16.7734L7.19781 8.28814C6.9079 7.99823 6.9079 7.5174 7.19781 7.22748C7.48772 6.93757 7.96856 6.93757 8.25847 7.22748L16.7438 15.7128C17.0337 16.0027 17.0337 16.4835 16.7438 16.7734Z" fill="#253017" />
+          </svg>
+        </button>
+      )}
     </div>
   )
-
 }
