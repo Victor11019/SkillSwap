@@ -2,6 +2,7 @@ export const CATEGORIES = [
   {
     key: 'business',
     label: 'Бизнес и карьера',
+    color: '#eee7f7',
     subcategories: [
       { key: 'team-management', label: 'Управление командой' },
       { key: 'marketing', label: 'Маркетинг и реклама' },
@@ -16,6 +17,7 @@ export const CATEGORIES = [
   {
     key: 'creativity',
     label: 'Творчество и искусство',
+    color: '#f7e7f2',
     subcategories: [
       { key: 'drawing', label: 'Рисование и иллюстрация' },
       { key: 'photography', label: 'Фотография' },
@@ -30,6 +32,7 @@ export const CATEGORIES = [
   {
     key: 'languages',
     label: 'Иностранные языки',
+    color: '#ebe5c5',
     subcategories: [
       { key: 'english', label: 'Английский' },
       { key: 'french', label: 'Французский' },
@@ -43,6 +46,7 @@ export const CATEGORIES = [
   {
     key: 'education',
     label: 'Образование и развитие',
+    color: '#e7f2f6',
     subcategories: [
       { key: 'personal-growth', label: 'Личностное развитие' },
       { key: 'learning-skills', label: 'Навыки обучения' },
@@ -55,6 +59,7 @@ export const CATEGORIES = [
   {
     key: 'health',
     label: 'Здоровье и лайфстайл',
+    color: '#e9f7e7',
     subcategories: [
       { key: 'yoga', label: 'Йога и медитация' },
       { key: 'nutrition', label: 'Питание и ЗОЖ' },
@@ -68,6 +73,7 @@ export const CATEGORIES = [
   {
     key: 'home',
     label: 'Дом и уют',
+    color: '#f7ebe5',
     subcategories: [
       { key: 'cleaning', label: 'Уборка и организация' },
       { key: 'home-finance', label: 'Домашние финансы' },
