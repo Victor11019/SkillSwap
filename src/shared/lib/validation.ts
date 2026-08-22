@@ -6,6 +6,10 @@ import { CATEGORIES, type CategoryKey, type SubcategoryKey } from './categories'
  * Базовые переиспользуемые yup-схемы для форм проекта: логин, три шага
  * регистрации и личный кабинет.
  *
+ * ⚠️ Пакет @hookform/resolvers для этого понадобится, но в этом PR он
+ * не ставился — установите его (`npm install @hookform/resolvers`),
+ * когда будете подключать первую форму.
+ *
  * Как использовать с react-hook-form:
  *
  *   import { useForm } from 'react-hook-form'
