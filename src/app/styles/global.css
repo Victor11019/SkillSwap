@@ -2,10 +2,10 @@
 :root {
   /* Colors */
 
-  /* изменила цвет -color-primary и --color-text, чтобы кнопка соотвествовала макету */
+  /* изменила цвет -color-primary и --color-text,  --color-primary-hover: чтобы кнопка соотвествовала макету */
 
-  --color-primary: #ABD27A;
-  --color-primary-hover: #4f46e5;
+  --color-primary: #ABD27A; 
+  --color-primary-hover: #DEEBC5;
   --color-bg: #fff;
   --color-bg-secondary: #f9fafb;
   --color-text:#253017;

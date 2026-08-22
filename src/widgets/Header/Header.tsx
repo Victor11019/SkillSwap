@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/shared/lib/constants';
 import { CATEGORIES } from '@/shared/lib/categories';
 import { Logo } from '@/shared/ui/Logo';
@@ -8,6 +8,7 @@ import { Button } from '@/shared/ui/Button';
 import styles from './Header.module.css';
 
 export const Header = () => {
+  const navigate = useNavigate();
   const [isDropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -21,6 +22,14 @@ export const Header = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+ const handleLoginClick = () => {
+    navigate(ROUTES.LOGIN);
+  };
+
+  const handleRegisterClick = () => {
+    navigate(ROUTES.REGISTER);
+  };
 
   return (
     <header className={styles.header}>
@@ -74,10 +83,10 @@ export const Header = () => {
           </div>
         </nav>
 
-        {/* Кнопки аутентификации */}
+        {/* Кнопки аутентификации (добавила сюда переход через UseNavigate или лучше сделать просто Link? ) */}
         <div className={styles.actions}>
-          <Button variant="secondary">Войти</Button>
-          <Button variant="primary">Зарегистрироваться</Button>
+          <Button variant="secondary" onClick={handleLoginClick}>Войти</Button>
+          <Button variant="primary" onClick={handleRegisterClick}>Зарегистрироваться</Button>
         </div>
       </div>
     </header>
