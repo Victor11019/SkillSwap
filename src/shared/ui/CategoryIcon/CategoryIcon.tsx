@@ -11,7 +11,7 @@ const CATEGORY_ICONS = {
   languages: global,
   education: book,
   health: lifestyle,
-  household: home,
+  home: home,
 } as const
 
 export type SkillCategory = keyof typeof CATEGORY_ICONS
