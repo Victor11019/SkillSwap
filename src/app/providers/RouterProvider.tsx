@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { ROUTES } from '@/shared/lib/constants'
 import { Footer } from '@/widgets/Footer'
 import styles from './RouterProvider.module.css'
+import { Header } from '@/widgets/Header';
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -17,6 +18,7 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <div className={styles.layout}>
+         <Header /> 
         <div className={styles.content}>
           <Suspense fallback={<div>Загрузка...</div>}>
             <Routes>
@@ -30,7 +32,7 @@ export function AppRouter() {
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
               <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
 
-              <Route path="*" element={<NotFoundPage />} />
+              <Route path="*" element={<NotFoundPage error={'404'} />} />
             </Routes>
           </Suspense>
         </div>
