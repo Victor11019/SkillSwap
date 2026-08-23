@@ -7,6 +7,7 @@ import { Button } from '@/shared/ui/Button'
 import { DatePicker } from '@/shared/ui/DatePicker'
 import { CITIES } from '@/shared/lib/cities'
 import { profileSchema, type ProfileFormValues } from '@/shared/lib/validation'
+import { dateToBirthDateValue, birthDateValueToDate } from '@/shared/lib/helpers'
 import { saveProfileOverride } from '@/entities/user/model/profileOverrides'
 import type { User } from '@/entities/user/model/types'
 import editIcon from './edit.svg'
@@ -159,8 +160,8 @@ export function PersonalDataForm({ user, onSaved }: PersonalDataFormProps) {
               render={({ field }) => (
                 <DatePicker
                   id="birthDate"
-                  value={field.value ? new Date(field.value) : null}
-                  onChange={(date) => field.onChange(date ? date.toISOString() : '')}
+                  value={birthDateValueToDate(field.value)}
+                  onChange={(date) => field.onChange(dateToBirthDateValue(date))}
                   onBlur={field.onBlur}
                   maxDate={new Date()}
                   error={errors.birthDate?.message}
