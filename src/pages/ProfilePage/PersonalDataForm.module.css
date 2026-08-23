@@ -1,0 +1,156 @@
+.form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xl);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 460px;
+  flex: 1;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin-top: var(--space-sm);
+}
+
+.editableRow {
+  position: relative;
+  width: 460px;
+  max-width: 100%;
+}
+
+.inputWithIcon {
+  padding-right: 40px;
+}
+
+.editButton {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.changePassword {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.rowField {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  appearance: none;
+}
+
+.select:focus {
+  border-color: #7ab55c;
+}
+
+.selectChevron {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.textarea:focus {
+  border-color: #7ab55c;
+}
+
+.textarea:read-only {
+  background: #f5f5f5;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #e5484d;
+}
+
+.saveButton {
+  width: 460px;
+  max-width: 100%;
+  margin-top: var(--space-md);
+}
+
+.avatarBlock {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatarUploadButton {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background-color: #deebc5;
+  cursor: pointer;
+}
+
+.hiddenFileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

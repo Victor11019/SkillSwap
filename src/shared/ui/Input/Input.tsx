@@ -3,7 +3,7 @@ import styles from './Input.module.css'
 
 type InputVariant = 'text' | 'search'
 
-interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   variant?: InputVariant
   // Текст ошибки валидации (react-hook-form/yup). Если задан, то поле подсвечивается
   // и текст показывается под инпутом. Если не задан, то компонент выглядит обычно

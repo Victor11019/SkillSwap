@@ -1,5 +1,6 @@
 import ReactDatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
+import calendarIcon from './calendar.svg'
 import styles from './DatePicker.module.css'
 
 interface DatePickerProps {
@@ -63,6 +64,7 @@ export function DatePicker({
         scrollableYearDropdown
         yearDropdownItemNumber={100}
       />
+      <img src={calendarIcon} alt="" className={styles.calendarIcon} />
       {error && <span className={styles.errorText}>{error}</span>}
     </div>
   )

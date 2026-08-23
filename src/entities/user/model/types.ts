@@ -12,5 +12,6 @@ export interface User {
   age: number
   gender: 'male' | 'female'
   bio: string
+  birthDate: string | null
   subcategoriesWantToLearn: SubcategoryKey[]
 }
