@@ -20,7 +20,9 @@
 
 .primary {
   background: var(--color-primary, #4caf50);
-  color: var(--color-on-primary, #fff);
+
+ /* поменяла с --color-on-primary на --color-text, чтобы соответсвовала макету */
+  color: var(--color-text, #253017);  
 }
 
 .primary:hover:not(:disabled) {
@@ -30,7 +32,9 @@
 .secondary {
   background: transparent;
   border-color: var(--color-primary, #4caf50);
-  color: var(--color-primary, #4caf50);
+
+  /* поменяла с  --color-primary на --color-text, чтобы соответсвовала макету  */
+  color: var( --color-text, #253017);
 }
 
 .secondary:hover:not(:disabled) {
