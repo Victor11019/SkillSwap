@@ -27,7 +27,7 @@ describe('birthDateValueToDate', () => {
 
 describe('DatePicker → birthDateSchema (issue #63)', () => {
   it('значение из DatePicker проходит birthDateSchema без ошибок типов', async () => {
-    const pickedDate = new Date(2000, 0, 15)
+    const pickedDate = new Date(2000, 0, 15) // то, что реально отдаёт DatePicker
     const formValue = dateToBirthDateValue(pickedDate)
     await expect(birthDateSchema.validate(formValue)).resolves.toBe(formValue)
   })

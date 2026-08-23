@@ -1,5 +1,3 @@
-
-
 /** Форматирует дату в читаемый вид */
 export function formatDate(dateString: string): string {
   return new Intl.DateTimeFormat('ru-RU', {
@@ -72,6 +70,20 @@ export function dateToBirthDateValue(date: Date | null): string {
  * Обратное преобразование: строка 'YYYY-MM-DD' из формы → Date для DatePicker.
  * Собираем через локальный конструктор Date(year, month, day), а не
  * new Date(value) — по той же причине: избегаем UTC-сдвига на день.
+ *
+ * Пример подключения через react-hook-form Controller (пригодится в #56 и #57):
+ *
+ * <Controller
+ *   name="birthDate"
+ *   control={control}
+ *   render={({ field }) => (
+ *     <DatePicker
+ *       value={birthDateValueToDate(field.value)}
+ *       onChange={(date) => field.onChange(dateToBirthDateValue(date))}
+ *       error={errors.birthDate?.message}
+ *     />
+ *   )}
+ * />
  */
 export function birthDateValueToDate(value: string): Date | null {
   if (!value) return null
