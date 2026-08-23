@@ -6,10 +6,10 @@
     "avatarUrl": "/imgUsers/female/avatar-1.png",
     "createdAt": "2024-07-01T08:00:00Z",
     "city": "moscow",
-    "age": 28,
     "gender": "female",
     "bio": "Преподаватель английского и подготовки к экзаменам. Люблю путешествия и чтение.",
-    "subcategoriesWantToLearn": ["time-management", "personal-growth"]
+    "subcategoriesWantToLearn": ["time-management", "personal-growth"],
+    "birthDate": "1998-01-01"
   },
   {
     "id": "user-2",
@@ -18,10 +18,10 @@
     "avatarUrl": "/imgUsers/male/avatar-1.png",
     "createdAt": "2024-07-03T10:30:00Z",
     "city": "spb",
-    "age": 34,
     "gender": "male",
     "bio": "Менеджер проектов. Помогаю командам выстраивать процессы и достигать целей.",
-    "subcategoriesWantToLearn": ["project-management", "entrepreneurship"]
+    "subcategoriesWantToLearn": ["project-management", "entrepreneurship"],
+    "birthDate": "1992-02-02"
   },
   {
     "id": "user-3",
@@ -30,10 +30,10 @@
     "avatarUrl": "/imgUsers/female/avatar-2.png",
     "createdAt": "2024-07-10T09:15:00Z",
     "city": "novosibirsk",
-    "age": 25,
     "gender": "female",
     "bio": "Фотограф и преподаватель основ фотографии. Люблю снимать городские пейзажи.",
-    "subcategoriesWantToLearn": ["video-editing", "drawing"]
+    "subcategoriesWantToLearn": ["video-editing", "drawing"],
+    "birthDate": "2001-03-03"
   },
   {
     "id": "user-4",
@@ -42,10 +42,10 @@
     "avatarUrl": "/imgUsers/male/avatar-2.png",
     "createdAt": "2024-07-15T14:20:00Z",
     "city": "ekaterinburg",
-    "age": 40,
     "gender": "male",
     "bio": "Инструктор по йоге и медитации. Помогаю находить баланс между работой и отдыхом.",
-    "subcategoriesWantToLearn": ["mindfulness", "mental-health"]
+    "subcategoriesWantToLearn": ["mindfulness", "mental-health"],
+    "birthDate": "1986-04-04"
   },
   {
     "id": "user-5",
@@ -54,10 +54,10 @@
     "avatarUrl": "/imgUsers/female/avatar-3.png",
     "createdAt": "2024-07-20T11:00:00Z",
     "city": "kazan",
-    "age": 31,
     "gender": "female",
     "bio": "Специалист по маркетингу и контент‑стратегиям. Помогаю брендам выстраивать коммуникации.",
-    "subcategoriesWantToLearn": ["marketing", "content-strategy"]
+    "subcategoriesWantToLearn": ["marketing", "content-strategy"],
+    "birthDate": "1995-05-05"
   },
   {
     "id": "user-6",
@@ -66,9 +66,9 @@
     "avatarUrl": "/imgUsers/male/avatar-3.png",
     "createdAt": "2024-07-25T13:45:00Z",
     "city": "nizhny-novgorod",
-    "age": 37,
     "gender": "male",
     "bio": "Тренер по продажам. Учу работать с возражениями и закрывать сделки.",
-    "subcategoriesWantToLearn": ["negotiation", "business-writing"]
+    "subcategoriesWantToLearn": ["negotiation", "business-writing"],
+    "birthDate": "1989-06-06"
   }
 ]

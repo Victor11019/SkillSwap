@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateToBirthDateValue, birthDateValueToDate } from './helpers'
+import { dateToBirthDateValue, birthDateValueToDate, getAge, declineAge } from './helpers'
 import { birthDateSchema } from './validation'
 
 describe('dateToBirthDateValue', () => {
@@ -39,5 +39,40 @@ describe('DatePicker → birthDateSchema (issue #63)', () => {
     await expect(birthDateSchema.validate(formValue)).rejects.toThrow(
       'Регистрация доступна с 14 лет'
     )
+  })
+})
+
+describe('getAge', () => {
+  it('считает полный возраст по дате рождения', () => {
+    const eighteenYearsAgo = new Date()
+    eighteenYearsAgo.setFullYear(eighteenYearsAgo.getFullYear() - 18)
+    const birthDate = dateToBirthDateValue(eighteenYearsAgo)
+    expect(getAge(birthDate)).toBe(18)
+  })
+
+  it('не засчитывает год, если день рождения в этом году ещё не наступил', () => {
+    const almostEighteen = new Date()
+    almostEighteen.setFullYear(almostEighteen.getFullYear() - 18)
+    almostEighteen.setDate(almostEighteen.getDate() + 5)
+    const birthDate = dateToBirthDateValue(almostEighteen)
+    expect(getAge(birthDate)).toBe(17)
+  })
+})
+
+describe('declineAge', () => {
+  it('склоняет "год" для чисел на 1 (кроме 11)', () => {
+    expect(declineAge(21)).toBe('21 год')
+    expect(declineAge(1)).toBe('1 год')
+  })
+
+  it('склоняет "года" для чисел на 2-4 (кроме 12-14)', () => {
+    expect(declineAge(22)).toBe('22 года')
+    expect(declineAge(3)).toBe('3 года')
+  })
+
+  it('склоняет "лет" для остальных случаев, включая 11-14', () => {
+    expect(declineAge(25)).toBe('25 лет')
+    expect(declineAge(11)).toBe('11 лет')
+    expect(declineAge(14)).toBe('14 лет')
   })
 })
