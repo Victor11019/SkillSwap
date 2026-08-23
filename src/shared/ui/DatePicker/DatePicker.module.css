@@ -1,0 +1,50 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Повторяет .input из Input.module.css, чтобы поле даты не выбивалось из формы */
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+.input:focus {
+  border-color: #7ab55c;
+}
+
+.input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.error {
+  border-color: #e5484d;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #e5484d;
+}
+
+/* Точечные переопределения библиотечных классов react-datepicker под цвета проекта */
+.calendar :global(.react-datepicker__header) {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.calendar :global(.react-datepicker__day--selected),
+.calendar :global(.react-datepicker__day--keyboard-selected) {
+  background-color: #7ab55c;
+}
+
+.calendar :global(.react-datepicker__day:hover) {
+  background-color: #eaf3e2;
+}
