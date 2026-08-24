@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ABD27A;
-  color: #253017;
+  background-color: var(--color-primary);
+  color: var(--color-text);
   font-weight: 600;
 }

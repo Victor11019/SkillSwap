@@ -14,7 +14,7 @@
   min-width: 0;
   border-radius: 8px;
   overflow: hidden;
-  background: #f5f5f5;
+  background: var(--color-bg-muted);
 }
 
 .image {
@@ -30,8 +30,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 50%);
-  color: #fff;
+  background: var(--color-overlay);
+  color: var(--color-bg);
   font-size: 18px;
   font-weight: 600;
 }
