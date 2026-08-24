@@ -1,25 +1,38 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+/* Аватар + имя/город-возраст в один ряд, как в макете —
+   не центрированная колонка, как было раньше */
+.header {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  text-align: center;
+  gap: 12px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .name {
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
-  margin: 0;
 }
 
 .meta {
+  margin: 0;
   font-size: 14px;
   color: #666;
-  margin: 0;
 }
 
+/* Только в full-варианте, отдельной строкой под шапкой на всю ширину */
 .bio {
+  margin: 0;
   font-size: 14px;
   color: #253017;
-  margin: 0;
 }

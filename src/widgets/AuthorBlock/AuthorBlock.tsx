@@ -13,13 +13,17 @@ type AuthorBlockProps = Pick<User, 'name' | 'avatarUrl' | 'city' | 'birthDate'> 
 export function AuthorBlock({ name, avatarUrl, city, birthDate, bio, variant }: AuthorBlockProps) {
   return (
     <article className={styles.wrapper}>
-      <Avatar avatarUrl={avatarUrl} name={name} size={variant === 'full' ? 'large' : 'small'} />
-      <h2 className={styles.name}>{name}</h2>
-      <p className={styles.meta}>
-        {cityLabel(city)}
-        {/* birthDate может быть null (не заполнено в профиле) — тогда просто не показываем возраст */}
-        {birthDate && `, ${declineAge(getAge(birthDate))}`}
-      </p>
+      <div className={styles.header}>
+        <Avatar avatarUrl={avatarUrl} name={name} size={variant === 'full' ? 'medium' : 'small'} />
+        <div className={styles.info}>
+          <h2 className={styles.name}>{name}</h2>
+          <p className={styles.meta}>
+            {cityLabel(city)}
+            {/* birthDate может быть null (не заполнено в профиле) — тогда просто не показываем возраст */}
+            {birthDate && `, ${declineAge(getAge(birthDate))}`}
+          </p>
+        </div>
+      </div>
       {variant === 'full' && bio && <p className={styles.bio}>{bio}</p>}
     </article>
   )
