@@ -34,7 +34,7 @@
 
 .closeButton:hover {
   color: var(--color-text);
-  background-color: #DEEBC5;
+  background-color: var(--color-primary-hover);
 }
 
 
@@ -67,12 +67,12 @@
   display: block;
   width: 60px;
   height: 4px;
-  background-color: #E4E8DF;
+  background-color: var(--color-primary);
   border-radius: 8px;
 }
 
 .active {
-  background-color: #ABD27A;
+  background-color: var(--color-border);
 }
 
 /* Две колонки */
