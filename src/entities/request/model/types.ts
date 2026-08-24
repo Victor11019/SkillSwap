@@ -1,4 +1,5 @@
 export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done'
+
 export interface SwapRequest {
   id: string
   skillId: string
@@ -6,6 +7,6 @@ export interface SwapRequest {
   toUserId: string
   status: RequestStatus
   createdAt: string
-  updated: string
+  updatedAt: string
   completedAt: string | null
 }
