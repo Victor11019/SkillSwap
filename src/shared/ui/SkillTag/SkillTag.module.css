@@ -1,7 +1,7 @@
 .filter {
   display: flex;
   gap: 12px;
-  background-color: #FFF;
+  background-color: var(--color-bg);
 }
 
 .tagRemove {
@@ -17,29 +17,29 @@
 }
 
 .business {
-  background-color: #EEE7F7;
+  background-color: var(--color-tag-business);
 }
 
 .creativity {
-  background-color: #F7E7F2;
+  background-color: var(--color-tag-creativity);
 }
 
 .languages {
-  background-color: #EBE5C5;
+  background-color: var(--color-tag-languages);
 }
 
 .education {
-  background-color: #E7F2F6;
+  background-color: var(--color-tag-education);
 }
 
 .home {
-  background-color: #F7EBE5;
+  background-color: var(--color-tag-home);
 }
 
 .health {
-  background-color: #E9F7E7;
+  background-color: var(--color-tag-health);
 }
 
 .more {
-  background-color: #E8ECF7;
+  background-color: var(--color-tag-more);
 }

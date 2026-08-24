@@ -9,8 +9,10 @@ export interface User {
   avatarUrl: string | null
   createdAt: string
   city: CityKey
-  age: number
   gender: 'male' | 'female'
   bio: string
+  birthDate: string | null
   subcategoriesWantToLearn: SubcategoryKey[]
+  likesCount: number
+  favoriteIds: string[]
 }

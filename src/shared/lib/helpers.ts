@@ -19,6 +19,39 @@ export function generateId(): string {
 }
 
 /**
+ * Считает полный возраст на сегодня по дате рождения ('YYYY-MM-DD').
+ * В отличие от приближённой проверки в birthDateSchema (там используется
+ * среднее число дней в году — для ограничения 14+ точность до дня не нужна),
+ * здесь возраст считается точно по календарю, для отображения в интерфейсе.
+ */
+export function getAge(birthDate: string): number {
+  const birth = birthDateValueToDate(birthDate)
+  if (!birth) return 0
+
+  const today = new Date()
+  let age = today.getFullYear() - birth.getFullYear()
+  const hadBirthdayThisYear =
+    today.getMonth() > birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate())
+
+  if (!hadBirthdayThisYear) age -= 1
+  return age
+}
+
+/**
+ * Склоняет число лет под русскую грамматику: 21 год, 22 года, 25 лет.
+ */
+export function declineAge(age: number): string {
+  const mod10 = age % 10
+  const mod100 = age % 100
+
+  if (mod100 >= 11 && mod100 <= 14) return `${age} лет`
+  if (mod10 === 1) return `${age} год`
+  if (mod10 >= 2 && mod10 <= 4) return `${age} года`
+  return `${age} лет`
+}
+
+/**
  * Преобразует Date из DatePicker в строку 'YYYY-MM-DD' для birthDateSchema
  * (issue #63: DatePicker отдаёт Date, а react-hook-form + yup ждут строку).
  * Собираем строку из локальных year/month/day, а не через toISOString() —

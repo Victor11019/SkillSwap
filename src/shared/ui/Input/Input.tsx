@@ -2,8 +2,8 @@ import { forwardRef, type InputHTMLAttributes } from 'react'
 import styles from './Input.module.css'
 
 type InputVariant = 'text' | 'search'
-
-interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+// удалила Omit<..., type>, чтобы можно было его использовать на странице регистрации
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   variant?: InputVariant
   // Текст ошибки валидации (react-hook-form/yup). Если задан, то поле подсвечивается
   // и текст показывается под инпутом. Если не задан, то компонент выглядит обычно

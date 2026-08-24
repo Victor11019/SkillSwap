@@ -22,3 +22,16 @@ export function saveAuthUser(user: Omit<AuthUser, 'token'>): AuthUser {
 export function clearAuthUser(): void {
   localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
 }
+
+const MOCK_CURRENT_USER_ID = 'user-1'
+
+/**
+ * LoginPage пока не реализована, поэтому по-настоящему войти нельзя, а личному
+ * кабинету нужен текущий пользователь. Гарантирует, что в localStorage есть
+ * authUser, подставляя мок-пользователя, если никого ещё нет. Как только
+ * появится реальный вход, вызовы saveAuthUser() при логине сделают этот
+ * бутстрап не нужным — можно будет удалить.
+ */
+export function ensureMockAuthUser(): AuthUser {
+  return getAuthUser() ?? saveAuthUser({ id: MOCK_CURRENT_USER_ID, name: 'Гость', email: '' })
+}

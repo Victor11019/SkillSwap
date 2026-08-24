@@ -1,6 +1,6 @@
 .main {
   display: grid;
-  grid-template-columns: repeat(2, auto);
+  grid-template-columns: 324px 1fr;
   grid-template-rows: repeat(2, auto);
   justify-content: center;
   padding: 36px;
@@ -18,29 +18,4 @@
   gap: 40px;
   grid-row-start: 2;
   grid-column-start: 2;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.cardContainer {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 24px;
-}
-
-.titleContainer {
-  display: flex;
-  justify-content: space-between;
-}
-
-.title {
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 40px;
-  letter-spacing: -1.1%;
-  vertical-align: middle;
 }

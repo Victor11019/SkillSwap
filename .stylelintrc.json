@@ -3,6 +3,23 @@
   "rules": {
     "selector-class-pattern": null,
     "no-descending-specificity": null,
-    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global", "local"] }]
-  }
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global", "local"] }],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border|border-color|outline|outline-color|fill|stroke)$/": [
+          "/^#/",
+          "/^rgb/",
+          "/^rgba/",
+          "/^hsl/"
+        ]
+      },
+      { "message": "Цвет должен браться из переменной global.css через var(--...), а не задаваться литералом" }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/app/styles/global.css"],
+      "rules": { "declaration-property-value-disallowed-list": null }
+    }
+  ]
 }
