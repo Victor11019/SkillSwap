@@ -27,12 +27,12 @@
 .meta {
   margin: 0;
   font-size: 14px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 /* Только в full-варианте, отдельной строкой под шапкой на всю ширину */
 .bio {
   margin: 0;
   font-size: 14px;
-  color: #253017;
+  color: var(--color-text);
 }
