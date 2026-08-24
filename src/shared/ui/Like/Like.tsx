@@ -2,11 +2,12 @@ import styles from './Like.module.css'
 
 type LikeProps = {
   active?: boolean
+  onClick?: () => void
 }
 
-export const Like = ({ active = false }: LikeProps) => {
+export const Like = ({ active = false, onClick }: LikeProps) => {
   return (
-    <button className={styles.like} type="button" aria-label="Избранное" aria-pressed={active}>
+    <button className={styles.like} type="button" aria-label="Избранное" aria-pressed={active} onClick={onClick}>
       {active ? (
         <svg
           width="22"
