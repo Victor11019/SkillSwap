@@ -8,19 +8,23 @@
 .input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
 }
 
 .input:focus {
-  border-color: #7ab55c;
+  border-color: var(--color-primary);
 }
 
 .input:disabled {
-  background: #f5f5f5;
+  background: var(--color-bg-muted);
   cursor: not-allowed;
+}
+
+.input:read-only {
+  background: var(--color-bg-muted);
 }
 
 /* Отступ слева под иконку лупы — только у варианта "поиск" */
@@ -40,10 +44,10 @@
 }
 
 .error {
-  border-color: #e5484d;
+  border-color: var(--color-error);
 }
 
 .errorText {
   font-size: 12px;
-  color: #e5484d;
+  color: var(--color-error);
 }

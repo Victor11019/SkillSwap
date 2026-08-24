@@ -42,7 +42,7 @@
   top: 1px;
   width: 5px;
   height: 10px;
-  border: solid #fff;
+  border: solid var(--color-bg);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -60,7 +60,7 @@
   top: 8px;
   width: 10px;
   height: 2px;
-  background: #fff;
+  background: var(--color-bg);
 }
 
 .input:focus-visible + .box {

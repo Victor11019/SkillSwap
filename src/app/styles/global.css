@@ -12,7 +12,18 @@
   --color-text-secondary: #6b7280;
   --color-border: #e5e7eb;
   --color-error: #ef4444;
-  --color-success: #22c55e; 
+  --color-success: #22c55e;
+  --color-bg-muted: #f5f5f5;
+  --color-overlay: rgb(0 0 0 / 50%);
+
+  /* Category tag colors (SkillTag) */
+  --color-tag-business: #eee7f7;
+  --color-tag-creativity: #f7e7f2;
+  --color-tag-languages: #ebe5c5;
+  --color-tag-education: #e7f2f6;
+  --color-tag-home: #f7ebe5;
+  --color-tag-health: #e9f7e7;
+  --color-tag-more: #e8ecf7;
 
   /* Spacing */
   --space-xs: 4px;

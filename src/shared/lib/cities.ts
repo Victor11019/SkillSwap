@@ -17,3 +17,7 @@ export const CITIES = [
 ] as const
 
 export type CityKey = typeof CITIES[number]['key']
+
+/** Возвращает название города по ключу */
+export const cityLabel = (key: CityKey): string =>
+  CITIES.find((city) => city.key === key)?.label ?? key

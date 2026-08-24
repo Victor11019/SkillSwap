@@ -31,4 +31,7 @@ export const LOCAL_STORAGE_KEYS = {
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
+  // Правки личного кабинета — накладываются поверх мок-данных из users.json,
+  // т.к. это статичный файл и писать в него по-настоящему некуда
+  PROFILE_OVERRIDES: 'skillswap_profile_overrides',
 } as const
