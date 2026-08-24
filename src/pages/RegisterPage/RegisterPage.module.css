@@ -1,0 +1,199 @@
+/* Обёртка всей страницы  */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-secondary);
+  padding: var(--space-xl);
+}
+
+/* Верхняя строка: логотип и крестик */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: color 0.2s;
+  padding: 0;
+  background-color: var(--color-bg); 
+  border-radius: 8px;
+  width: 147px;
+  height: 48px;
+  
+}
+
+.closeButton:hover {
+  color: var(--color-text);
+  background-color: #DEEBC5;
+}
+
+
+.stepWrapper {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.step {
+  font-size: var(--font-size-lg);
+  color: var(--color-text); 
+  margin: 0;
+}
+
+.indicator{
+  display: flex;
+  flex-direction: row;
+   width: 212px;
+  height: 4px;
+  gap:10px;
+}
+
+.stepPicture {
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #E4E8DF;
+  border-radius: 8px;
+}
+
+.active {
+  background-color: #ABD27A;
+}
+
+/* Две колонки */
+.columns {
+  display: flex;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 1136px;
+  margin: 5px 152px 172px;
+}
+
+.formColumn {
+  flex: 1 1 50%;
+  background-color: var(--color-bg);
+  max-width: 556px;
+  max-height: 692px;
+  border-radius: 8px;
+
+}
+
+.welcomeColumn {
+  flex: 1 1 50%;
+  max-width: 556px;
+  max-height: 692px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-bg);
+  padding: var(--space-xl);
+  color: var(--color-text);
+  border-radius: 8px;
+}
+
+.welcomeContent {
+  display: flex;
+  align-content: center;
+  flex-direction: column;
+  text-align: center;
+  max-width: 360px;
+}
+
+.welcomeTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.welcomeText {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-secondary);
+}
+
+.welcomeImage {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Форма */
+.form {
+  padding: 110px 60px 201px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.socialButton {
+  width: 100%;
+}
+
+.divider {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.input {
+  height: 48px;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.submitButton {
+  width: 100%;
+}
