@@ -153,6 +153,7 @@ export const profileSchema = yup.object({
   name: nameSchema,
   email: emailSchema,
   birthDate: birthDateSchema,
+  gender: genderSchema,
   city: citySchema,
   bio: bioSchema,
   newPassword: yup

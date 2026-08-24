@@ -7,10 +7,11 @@
 }
 
 .container {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 36px; 
-  height: 104px;   
+  padding: 0 36px;
+  height: 104px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,6 +34,9 @@
 }
 
 .navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-text-secondary);
   text-decoration: none;
   font-size: var(--font-size-base);
@@ -67,8 +71,26 @@
 }
 
 .arrow {
-  font-size: 10px;
-  margin-left: 2px;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.arrow::after {
+  content: '';
+  width: 70%;
+  height: 70%;
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transition: transform 0.2s ease-in-out;
+}
+
+.arrow.open::after {
+  transform: translate(-50%, -10%) rotate(225deg);
 }
 
 .dropdownMenu {

@@ -10,6 +10,7 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: var(--space-xl) 36px;
+  position: relative;
 }
 
 .top {
