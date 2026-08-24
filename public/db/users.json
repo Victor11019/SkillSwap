@@ -9,7 +9,9 @@
     "gender": "female",
     "bio": "Преподаватель английского и подготовки к экзаменам. Люблю путешествия и чтение.",
     "subcategoriesWantToLearn": ["time-management", "personal-growth"],
-    "birthDate": "1998-01-01"
+    "birthDate": "1998-01-01",
+    "likesCount": 50,
+    "favoriteIds": []
   },
   {
     "id": "user-2",
@@ -21,7 +23,9 @@
     "gender": "male",
     "bio": "Менеджер проектов. Помогаю командам выстраивать процессы и достигать целей.",
     "subcategoriesWantToLearn": ["project-management", "entrepreneurship"],
-    "birthDate": "1992-02-02"
+    "birthDate": "1992-02-02",
+    "likesCount": 37,
+    "favoriteIds": ["skill-9", "skill-16"]
   },
   {
     "id": "user-3",
@@ -33,7 +37,9 @@
     "gender": "female",
     "bio": "Фотограф и преподаватель основ фотографии. Люблю снимать городские пейзажи.",
     "subcategoriesWantToLearn": ["video-editing", "drawing"],
-    "birthDate": "2001-03-03"
+    "birthDate": "2001-03-03",
+    "likesCount": 74,
+    "favoriteIds": ["skill-10", "skill-17", "skill-24"]
   },
   {
     "id": "user-4",
@@ -45,7 +51,9 @@
     "gender": "male",
     "bio": "Инструктор по йоге и медитации. Помогаю находить баланс между работой и отдыхом.",
     "subcategoriesWantToLearn": ["mindfulness", "mental-health"],
-    "birthDate": "1986-04-04"
+    "birthDate": "1986-04-04",
+    "likesCount": 111,
+    "favoriteIds": []
   },
   {
     "id": "user-5",
@@ -57,7 +65,9 @@
     "gender": "female",
     "bio": "Специалист по маркетингу и контент‑стратегиям. Помогаю брендам выстраивать коммуникации.",
     "subcategoriesWantToLearn": ["marketing", "content-strategy"],
-    "birthDate": "1995-05-05"
+    "birthDate": "1995-05-05",
+    "likesCount": 148,
+    "favoriteIds": ["skill-12"]
   },
   {
     "id": "user-6",
@@ -69,7 +79,9 @@
     "gender": "male",
     "bio": "Тренер по продажам. Учу работать с возражениями и закрывать сделки.",
     "subcategoriesWantToLearn": ["negotiation", "business-writing"],
-    "birthDate": "1989-06-06"
+    "birthDate": "1989-06-06",
+    "likesCount": 55,
+    "favoriteIds": ["skill-13", "skill-20"]
   },
   {
     "id": "user-7",
@@ -81,7 +93,9 @@
     "gender": "male",
     "bio": "Собираю механические клавиатуры, дома их уже шесть. По работе постоянно вишу на созвонах с клиентами и к вечеру говорить не хочется совсем.",
     "birthDate": "1999-01-01",
-    "subcategoriesWantToLearn": ["work-life-balance", "time-management"]
+    "subcategoriesWantToLearn": ["work-life-balance", "time-management"],
+    "likesCount": 42,
+    "favoriteIds": []
   },
   {
     "id": "user-8",
@@ -93,7 +107,9 @@
     "gender": "female",
     "bio": "Веду небольшой книжный клуб по четвергам. Глотаю по книге в неделю, а пересказать через месяц не могу почти ничего.",
     "birthDate": "1992-02-02",
-    "subcategoriesWantToLearn": ["speed-reading", "learning-skills"]
+    "subcategoriesWantToLearn": ["speed-reading", "learning-skills"],
+    "likesCount": 79,
+    "favoriteIds": ["skill-15", "skill-22", "skill-29", "skill-36"]
   },
   {
     "id": "user-9",
@@ -105,7 +121,9 @@
     "gender": "male",
     "bio": "Пятнадцать лет в логистике, зимой повысили до руководителя отдела. Выяснилось, что люди управляются заметно хуже, чем таблицы.",
     "birthDate": "1985-03-03",
-    "subcategoriesWantToLearn": ["team-management", "coaching"]
+    "subcategoriesWantToLearn": ["team-management", "coaching"],
+    "likesCount": 116,
+    "favoriteIds": ["skill-16"]
   },
   {
     "id": "user-10",
@@ -117,7 +135,9 @@
     "gender": "female",
     "bio": "Рисую котов на полях конспектов с первого курса. Хочу, чтобы они наконец перестали быть плоскими.",
     "birthDate": "2003-04-04",
-    "subcategoriesWantToLearn": ["drawing"]
+    "subcategoriesWantToLearn": ["drawing"],
+    "likesCount": 153,
+    "favoriteIds": []
   },
   {
     "id": "user-11",
@@ -129,7 +149,9 @@
     "gender": "male",
     "bio": "Переехал в квартиру с окнами на юг и завёл двенадцать горшков. Четыре уже не пережили мой рабочий график.",
     "birthDate": "1996-05-05",
-    "subcategoriesWantToLearn": ["plants", "time-management"]
+    "subcategoriesWantToLearn": ["plants", "time-management"],
+    "likesCount": 60,
+    "favoriteIds": ["skill-18", "skill-25", "skill-32"]
   },
   {
     "id": "user-12",
@@ -141,7 +163,9 @@
     "gender": "female",
     "bio": "Внуки приезжают на каждые выходные, и я третий год кормлю их одним и тем же.",
     "birthDate": "1974-06-06",
-    "subcategoriesWantToLearn": ["cooking"]
+    "subcategoriesWantToLearn": ["cooking"],
+    "likesCount": 47,
+    "favoriteIds": ["skill-19", "skill-26", "skill-33", "skill-40"]
   },
   {
     "id": "user-13",
@@ -153,7 +177,9 @@
     "gender": "male",
     "bio": "Первый курс, общага, впервые сам распоряжаюсь деньгами. К двадцатому числу обычно остаётся гречка и оптимизм.",
     "birthDate": "2007-07-07",
-    "subcategoriesWantToLearn": ["home-finance", "personal-growth"]
+    "subcategoriesWantToLearn": ["home-finance", "personal-growth"],
+    "likesCount": 84,
+    "favoriteIds": []
   },
   {
     "id": "user-14",
@@ -165,7 +191,9 @@
     "gender": "female",
     "bio": "Днём пишу карточки товаров для маркетплейсов, ночью — рассказы в стол. Ни один пока никому не показывала.",
     "birthDate": "1997-08-08",
-    "subcategoriesWantToLearn": ["creative-writing", "personal-brand"]
+    "subcategoriesWantToLearn": ["creative-writing", "personal-brand"],
+    "likesCount": 121,
+    "favoriteIds": ["skill-21", "skill-28"]
   },
   {
     "id": "user-15",
@@ -177,7 +205,9 @@
     "gender": "male",
     "bio": "Держу кофейню на шесть столиков рядом с вокзалом. Гости идут по привычке, а соцсети пустуют с прошлого лета.",
     "birthDate": "1989-09-09",
-    "subcategoriesWantToLearn": ["marketing", "photography"]
+    "subcategoriesWantToLearn": ["marketing", "photography"],
+    "likesCount": 158,
+    "favoriteIds": ["skill-22", "skill-29", "skill-36"]
   },
   {
     "id": "user-16",
@@ -189,7 +219,9 @@
     "gender": "female",
     "bio": "Живу вдвоём с кошкой, вечерами растягиваюсь на коврике под сериалы. Хочется перевести это во что-то более осмысленное.",
     "birthDate": "1981-10-10",
-    "subcategoriesWantToLearn": ["yoga", "mindfulness"]
+    "subcategoriesWantToLearn": ["yoga", "mindfulness"],
+    "likesCount": 65,
+    "favoriteIds": []
   },
   {
     "id": "user-17",
@@ -201,7 +233,9 @@
     "gender": "male",
     "bio": "Пятый год пишу бэкенд. Объяснить джуну простую вещь до сих пор мучительнее, чем эту вещь написать.",
     "birthDate": "2000-11-11",
-    "subcategoriesWantToLearn": ["teaching", "english"]
+    "subcategoriesWantToLearn": ["teaching", "english"],
+    "likesCount": 52,
+    "favoriteIds": ["skill-24"]
   },
   {
     "id": "user-18",
@@ -213,7 +247,9 @@
     "gender": "female",
     "bio": "Осенью еду на конференцию в Берлин. Мой немецкий уверенно застрял на заказе кофе.",
     "birthDate": "1995-12-12",
-    "subcategoriesWantToLearn": ["german"]
+    "subcategoriesWantToLearn": ["german"],
+    "likesCount": 89,
+    "favoriteIds": ["skill-25", "skill-32"]
   },
   {
     "id": "user-19",
@@ -225,7 +261,9 @@
     "gender": "male",
     "bio": "Сын подарил зеркалку три года назад. Она до сих пор ни разу не выходила из автоматического режима.",
     "birthDate": "1978-01-13",
-    "subcategoriesWantToLearn": ["photography"]
+    "subcategoriesWantToLearn": ["photography"],
+    "likesCount": 126,
+    "favoriteIds": []
   },
   {
     "id": "user-20",
@@ -237,7 +275,9 @@
     "gender": "female",
     "bio": "Заканчиваю универ и впадаю в ступор от слова резюме. Опыта формально нет, а рассказать хочется многое.",
     "birthDate": "2004-02-14",
-    "subcategoriesWantToLearn": ["resume", "personal-brand"]
+    "subcategoriesWantToLearn": ["resume", "personal-brand"],
+    "likesCount": 163,
+    "favoriteIds": ["skill-27", "skill-34", "skill-41", "skill-48"]
   },
   {
     "id": "user-21",
@@ -249,7 +289,9 @@
     "gender": "male",
     "bio": "Клею модели самолётов до двух ночи. Утром об этом жалею, вечером повторяю.",
     "birthDate": "1987-03-15",
-    "subcategoriesWantToLearn": ["sleep", "work-life-balance"]
+    "subcategoriesWantToLearn": ["sleep", "work-life-balance"],
+    "likesCount": 70,
+    "favoriteIds": ["skill-28"]
   },
   {
     "id": "user-22",
@@ -261,7 +303,9 @@
     "gender": "female",
     "bio": "Полгода назад ушла из найма в свой маленький бренд украшений. Заказы идут, но всё держится на заметках в телефоне.",
     "birthDate": "1998-04-16",
-    "subcategoriesWantToLearn": ["entrepreneurship", "sales"]
+    "subcategoriesWantToLearn": ["entrepreneurship", "sales"],
+    "likesCount": 57,
+    "favoriteIds": []
   },
   {
     "id": "user-23",
@@ -273,7 +317,9 @@
     "gender": "male",
     "bio": "По субботам играю на басу в гараже с друзьями. Ноты читаю примерно как иероглифы.",
     "birthDate": "1993-05-17",
-    "subcategoriesWantToLearn": ["music"]
+    "subcategoriesWantToLearn": ["music"],
+    "likesCount": 94,
+    "favoriteIds": ["skill-30", "skill-37", "skill-44"]
   },
   {
     "id": "user-24",
@@ -285,7 +331,9 @@
     "gender": "female",
     "bio": "Вышла на пенсию раньше, чем рассчитывала. Внезапно образовалось очень много свободных дней и ни одного плана на них.",
     "birthDate": "1969-06-18",
-    "subcategoriesWantToLearn": ["drawing", "personal-growth"]
+    "subcategoriesWantToLearn": ["drawing", "personal-growth"],
+    "likesCount": 131,
+    "favoriteIds": ["skill-31", "skill-38", "skill-45", "skill-1"]
   },
   {
     "id": "user-25",
@@ -297,7 +345,9 @@
     "gender": "male",
     "bio": "Монтирую свадебные ролики за небольшие деньги, в среднем два в месяц. Хочу однажды собрать что-то, что не стыдно поставить в портфолио.",
     "birthDate": "2002-07-19",
-    "subcategoriesWantToLearn": ["video-editing", "marketing"]
+    "subcategoriesWantToLearn": ["video-editing", "marketing"],
+    "likesCount": 168,
+    "favoriteIds": []
   },
   {
     "id": "user-26",
@@ -309,7 +359,9 @@
     "gender": "female",
     "bio": "Двое детей, удалёнка и один ноутбук на всю семью. Планировать день я разучилась примерно тогда же, когда младший научился ходить.",
     "birthDate": "1990-08-20",
-    "subcategoriesWantToLearn": ["time-management", "work-life-balance"]
+    "subcategoriesWantToLearn": ["time-management", "work-life-balance"],
+    "likesCount": 75,
+    "favoriteIds": ["skill-33", "skill-40"]
   },
   {
     "id": "user-27",
@@ -321,7 +373,9 @@
     "gender": "male",
     "bio": "Каждый день торгуюсь с поставщиками и не моргаю. Стоит выйти к залу из тридцати человек — ладони мокрые.",
     "birthDate": "1982-09-21",
-    "subcategoriesWantToLearn": ["acting", "personal-brand"]
+    "subcategoriesWantToLearn": ["acting", "personal-brand"],
+    "likesCount": 62,
+    "favoriteIds": ["skill-34", "skill-41", "skill-48"]
   },
   {
     "id": "user-28",
@@ -333,7 +387,9 @@
     "gender": "female",
     "bio": "Смотрю аниме без субтитров и делаю вид, что всё понимаю.",
     "birthDate": "1999-10-22",
-    "subcategoriesWantToLearn": ["japanese"]
+    "subcategoriesWantToLearn": ["japanese"],
+    "likesCount": 99,
+    "favoriteIds": []
   },
   {
     "id": "user-29",
@@ -345,7 +401,9 @@
     "gender": "male",
     "bio": "В кладовке три ящика инструментов и ноль починенных розеток. Покупать я умею лучше, чем чинить.",
     "birthDate": "1975-11-23",
-    "subcategoriesWantToLearn": ["repair", "storage"]
+    "subcategoriesWantToLearn": ["repair", "storage"],
+    "likesCount": 136,
+    "favoriteIds": ["skill-36"]
   },
   {
     "id": "user-30",
@@ -357,7 +415,9 @@
     "gender": "female",
     "bio": "Готовлюсь к пересдаче матана третью неделю подряд. Формулы запоминаются ровно до входа в аудиторию.",
     "birthDate": "2006-12-24",
-    "subcategoriesWantToLearn": ["exam-prep", "learning-skills", "cognitive"]
+    "subcategoriesWantToLearn": ["exam-prep", "learning-skills", "cognitive"],
+    "likesCount": 173,
+    "favoriteIds": ["skill-37", "skill-44"]
   },
   {
     "id": "user-31",
@@ -369,7 +429,9 @@
     "gender": "male",
     "bio": "Продаю станки для небольших цехов, командировка почти каждую неделю. В самолётах открываю приложение с испанским и дальше приветствия не ушёл.",
     "birthDate": "1991-01-25",
-    "subcategoriesWantToLearn": ["spanish"]
+    "subcategoriesWantToLearn": ["spanish"],
+    "likesCount": 80,
+    "favoriteIds": []
   },
   {
     "id": "user-32",
@@ -381,7 +443,9 @@
     "gender": "female",
     "bio": "Танцую сальсу по вторникам и четвергам. Остальные пять дней сижу, и спина уже громко намекает.",
     "birthDate": "2001-02-26",
-    "subcategoriesWantToLearn": ["fitness", "yoga"]
+    "subcategoriesWantToLearn": ["fitness", "yoga"],
+    "likesCount": 67,
+    "favoriteIds": ["skill-39", "skill-46", "skill-2", "skill-9"]
   },
   {
     "id": "user-33",
@@ -393,7 +457,9 @@
     "gender": "male",
     "bio": "В отделе девятнадцать человек, половину я видел вживую от силы дважды.",
     "birthDate": "1984-03-27",
-    "subcategoriesWantToLearn": ["team-management", "project-management"]
+    "subcategoriesWantToLearn": ["team-management", "project-management"],
+    "likesCount": 104,
+    "favoriteIds": ["skill-40"]
   },
   {
     "id": "user-34",
@@ -405,7 +471,9 @@
     "gender": "female",
     "bio": "Развожу суккуленты на подоконнике и раздаю отростки всем подряд. Друзья говорят, что пора брать за это деньги.",
     "birthDate": "1996-04-28",
-    "subcategoriesWantToLearn": ["entrepreneurship", "plants"]
+    "subcategoriesWantToLearn": ["entrepreneurship", "plants"],
+    "likesCount": 141,
+    "favoriteIds": []
   },
   {
     "id": "user-35",
@@ -417,7 +485,9 @@
     "gender": "male",
     "bio": "Учусь на программиста, но большую часть недели вожу настолки для друзей. Механику придумываю легко, а на описании таверны застреваю на час.",
     "birthDate": "2005-05-01",
-    "subcategoriesWantToLearn": ["creative-writing"]
+    "subcategoriesWantToLearn": ["creative-writing"],
+    "likesCount": 178,
+    "favoriteIds": ["skill-42", "skill-49", "skill-5"]
   },
   {
     "id": "user-36",
@@ -429,7 +499,9 @@
     "gender": "female",
     "bio": "Двадцать лет веду биологию в школе. Дети за это время изменились сильно, а мои конспекты почти нет.",
     "birthDate": "1979-06-02",
-    "subcategoriesWantToLearn": ["teaching", "coaching"]
+    "subcategoriesWantToLearn": ["teaching", "coaching"],
+    "likesCount": 85,
+    "favoriteIds": ["skill-43", "skill-50", "skill-6", "skill-13"]
   },
   {
     "id": "user-37",
@@ -441,7 +513,9 @@
     "gender": "male",
     "bio": "После смены хочется просто лечь. Ложусь — и голова начинает заново прокручивать смену.",
     "birthDate": "1997-07-03",
-    "subcategoriesWantToLearn": ["mindfulness", "sleep"]
+    "subcategoriesWantToLearn": ["mindfulness", "sleep"],
+    "likesCount": 72,
+    "favoriteIds": []
   },
   {
     "id": "user-38",
@@ -453,7 +527,9 @@
     "gender": "female",
     "bio": "Пеку хлеб на закваске уже год, закваску зовут Борис. Теперь хочу разобраться с десертами.",
     "birthDate": "1993-08-04",
-    "subcategoriesWantToLearn": ["cooking"]
+    "subcategoriesWantToLearn": ["cooking"],
+    "likesCount": 109,
+    "favoriteIds": ["skill-45", "skill-1"]
   },
   {
     "id": "user-39",
@@ -465,7 +541,9 @@
     "gender": "male",
     "bio": "Внучка уговорила завести канал про рыбалку. Пишу туда раз в месяц и до сих пор не понял, читает ли кто-нибудь кроме неё.",
     "birthDate": "1966-09-05",
-    "subcategoriesWantToLearn": ["personal-brand", "video-editing"]
+    "subcategoriesWantToLearn": ["personal-brand", "video-editing"],
+    "likesCount": 146,
+    "favoriteIds": ["skill-46", "skill-2", "skill-9"]
   },
   {
     "id": "user-40",
@@ -477,7 +555,9 @@
     "gender": "female",
     "bio": "Работаю в подборе и просматриваю по сорок резюме в день. Своё последний раз трогала четыре года назад.",
     "birthDate": "2000-10-06",
-    "subcategoriesWantToLearn": ["resume", "english"]
+    "subcategoriesWantToLearn": ["resume", "english"],
+    "likesCount": 3,
+    "favoriteIds": []
   },
   {
     "id": "user-41",
@@ -489,7 +569,9 @@
     "gender": "male",
     "bio": "Бегаю вдоль пруда каждое утро, в любую погоду, уже второй год. Ем при этом кофе и что подвернётся.",
     "birthDate": "1994-11-07",
-    "subcategoriesWantToLearn": ["nutrition", "fitness"]
+    "subcategoriesWantToLearn": ["nutrition", "fitness"],
+    "likesCount": 90,
+    "favoriteIds": ["skill-48"]
   },
   {
     "id": "user-42",
@@ -501,7 +583,9 @@
     "gender": "female",
     "bio": "Собираю винтажную посуду по барахолкам и уже не помещаюсь в шкафы. Часть коробок живёт под кроватью.",
     "birthDate": "1988-12-08",
-    "subcategoriesWantToLearn": ["storage", "decor-diy"]
+    "subcategoriesWantToLearn": ["storage", "decor-diy"],
+    "likesCount": 77,
+    "favoriteIds": ["skill-49", "skill-5"]
   },
   {
     "id": "user-43",
@@ -513,7 +597,9 @@
     "gender": "male",
     "bio": "Всю жизнь был прорабом, теперь консультирую по стройке. Внуки объясняют мне телефон, я им — бетон.",
     "birthDate": "1971-01-09",
-    "subcategoriesWantToLearn": ["personal-brand", "teaching"]
+    "subcategoriesWantToLearn": ["personal-brand", "teaching"],
+    "likesCount": 114,
+    "favoriteIds": []
   },
   {
     "id": "user-44",
@@ -525,7 +611,9 @@
     "gender": "female",
     "bio": "Веду две группы английского для дошкольников. Заканчиваются они быстрее меня.",
     "birthDate": "2002-02-10",
-    "subcategoriesWantToLearn": ["work-life-balance", "teaching"]
+    "subcategoriesWantToLearn": ["work-life-balance", "teaching"],
+    "likesCount": 151,
+    "favoriteIds": ["skill-51", "skill-7", "skill-14", "skill-21"]
   },
   {
     "id": "user-45",
@@ -537,7 +625,9 @@
     "gender": "male",
     "bio": "Играю в шахматы онлайн по ночам. Рейтинг стоит на одном месте третий год, и я подозреваю, что дело не в дебютах.",
     "birthDate": "1980-03-11",
-    "subcategoriesWantToLearn": ["cognitive", "learning-skills"]
+    "subcategoriesWantToLearn": ["cognitive", "learning-skills"],
+    "likesCount": 8,
+    "favoriteIds": ["skill-1"]
   },
   {
     "id": "user-46",
@@ -549,7 +639,9 @@
     "gender": "female",
     "bio": "Впервые живу отдельно от родителей. Оказалось, квартира сама себя не убирает, а холодильник сам не наполняется.",
     "birthDate": "2007-04-12",
-    "subcategoriesWantToLearn": ["cleaning", "cooking"]
+    "subcategoriesWantToLearn": ["cleaning", "cooking"],
+    "likesCount": 95,
+    "favoriteIds": []
   },
   {
     "id": "user-47",
@@ -561,7 +653,9 @@
     "gender": "male",
     "bio": "Вдвоём с женой держим студию дизайна. Клиенты приходят только по сарафану, и это одновременно приятно и страшно.",
     "birthDate": "1992-05-13",
-    "subcategoriesWantToLearn": ["marketing", "sales"]
+    "subcategoriesWantToLearn": ["marketing", "sales"],
+    "likesCount": 82,
+    "favoriteIds": ["skill-3", "skill-10", "skill-17"]
   },
   {
     "id": "user-48",
@@ -573,7 +667,9 @@
     "gender": "female",
     "bio": "Каждое лето езжу к подруге под Лион и каждый раз объясняюсь жестами.",
     "birthDate": "1983-06-14",
-    "subcategoriesWantToLearn": ["french"]
+    "subcategoriesWantToLearn": ["french"],
+    "likesCount": 119,
+    "favoriteIds": ["skill-4", "skill-11", "skill-18", "skill-25"]
   },
   {
     "id": "user-49",
@@ -585,7 +681,9 @@
     "gender": "male",
     "bio": "Работаю в две смены, всё остальное время в гараже с мотоциклом. Остального времени, честно говоря, немного.",
     "birthDate": "1998-07-15",
-    "subcategoriesWantToLearn": ["time-management", "repair"]
+    "subcategoriesWantToLearn": ["time-management", "repair"],
+    "likesCount": 156,
+    "favoriteIds": []
   },
   {
     "id": "user-50",
@@ -597,7 +695,9 @@
     "gender": "female",
     "bio": "Ушла с завода и открыла швейную мастерскую в гараже. Шью хорошо, считаю плохо.",
     "birthDate": "1976-08-16",
-    "subcategoriesWantToLearn": ["home-finance", "entrepreneurship"]
+    "subcategoriesWantToLearn": ["home-finance", "entrepreneurship"],
+    "likesCount": 13,
+    "favoriteIds": ["skill-6", "skill-13"]
   },
   {
     "id": "user-51",
@@ -609,6 +709,8 @@
     "gender": "male",
     "bio": "Пишу музыку в наушниках по ночам, чтобы не будить соседей снизу. Из-за этого микс потом звучит совсем не так, как задумывалось.",
     "birthDate": "2003-09-17",
-    "subcategoriesWantToLearn": ["music", "video-editing"]
+    "subcategoriesWantToLearn": ["music", "video-editing"],
+    "likesCount": 100,
+    "favoriteIds": ["skill-7", "skill-14", "skill-21"]
   }
 ]

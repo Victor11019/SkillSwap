@@ -13,4 +13,6 @@ export interface User {
   bio: string
   birthDate: string | null
   subcategoriesWantToLearn: SubcategoryKey[]
+  likesCount: number
+  favoriteIds: string[]
 }

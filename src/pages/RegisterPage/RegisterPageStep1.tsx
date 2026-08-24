@@ -7,7 +7,6 @@ import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
 import { Logo } from '@/shared/ui/Logo';
 import styles from './RegisterPage.module.css';
-import classNames from 'classnames';
 
 /**
  * Страница регистрации, шаг 1.
@@ -55,16 +54,16 @@ export default function RegisterPageStep1() {
         </button>
       </div>
 
-      
+
       <div className={styles.stepWrapper}>
         <p className={styles.step}>Шаг 1 из 3</p>
         <div className={styles.indicator}>
-          <div className={classNames(styles.stepPicture, styles.active)}></div>
+          <div className={`${styles.stepPicture} ${styles.active}`}></div>
           <div className={styles.stepPicture}></div>
           <div className={styles.stepPicture}></div>
         </div>
       </div>
-      
+
 
       {/* Две колонки */}
       <div className={styles.columns}>
