@@ -2,7 +2,7 @@ import { forwardRef, type InputHTMLAttributes } from 'react'
 import styles from './Input.module.css'
 
 type InputVariant = 'text' | 'search'
-
+// удалила Omit<..., type>, чтобы можно было его использовать на странице регистрации
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   variant?: InputVariant
   // Текст ошибки валидации (react-hook-form/yup). Если задан, то поле подсвечивается
