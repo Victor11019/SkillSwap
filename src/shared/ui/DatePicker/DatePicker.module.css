@@ -11,7 +11,7 @@
 
   /* Справа — место под иконку календаря */
   padding: 10px 40px 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
@@ -19,21 +19,21 @@
 }
 
 .input:focus {
-  border-color: #7ab55c;
+  border-color: var(--color-primary);
 }
 
 .input:disabled {
-  background: #f5f5f5;
+  background: var(--color-bg-muted);
   cursor: not-allowed;
 }
 
 .error {
-  border-color: #e5484d;
+  border-color: var(--color-error);
 }
 
 .errorText {
   font-size: 12px;
-  color: #e5484d;
+  color: var(--color-error);
 }
 
 .calendarIcon {
@@ -50,15 +50,15 @@
 
 /* Точечные переопределения библиотечных классов react-datepicker под цвета проекта */
 .calendar :global(.react-datepicker__header) {
-  background-color: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .calendar :global(.react-datepicker__day--selected),
 .calendar :global(.react-datepicker__day--keyboard-selected) {
-  background-color: #7ab55c;
+  background-color: var(--color-primary);
 }
 
 .calendar :global(.react-datepicker__day:hover) {
-  background-color: #eaf3e2;
+  background-color: var(--color-primary-hover);
 }
