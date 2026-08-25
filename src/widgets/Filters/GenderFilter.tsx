@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useAppSelector, useAppDispatch } from '@/store/hooks'
+import { setGenderFilter, type GenderFilterOption } from '@/widgets/Filters/FiltersSlice'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
-
-type Gender = 'doesntMatter' | 'male' | 'female'
 
 const GENDER_OPTIONS = [
   { value: 'doesntMatter', label: 'Не имеет значения' },
@@ -10,7 +9,8 @@ const GENDER_OPTIONS = [
 ]
 
 export function GenderFilter() {
-  const [gender, setGender] = useState<Gender>('doesntMatter')
+  const gender = useAppSelector((state) => state.filters.genderFilter)
+  const dispatch = useAppDispatch()
 
   return (
     <RadioGroup
@@ -18,7 +18,7 @@ export function GenderFilter() {
       name="gender"
       options={GENDER_OPTIONS}
       value={gender}
-      onChange={(value) => setGender(value as Gender)}
+      onChange={(v) => dispatch(setGenderFilter(v as GenderFilterOption))}
     />
   )
 }
