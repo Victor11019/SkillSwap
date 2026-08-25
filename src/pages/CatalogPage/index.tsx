@@ -1,8 +1,6 @@
 import { Filters } from '@/widgets/Filters'
 import styles from './CatalogPage.module.css'
 import { Button } from '@/shared/ui/Button'
-import { Header } from '@/widgets/Header'
-import { Footer } from '@/widgets/Footer'
 import { CardSection } from '@/shared/ui/CardSection'
 import { SkillCard } from '@/widgets/SkillCard'
 
@@ -99,7 +97,6 @@ export default function CatalogPage() {
   }} />]
   return (
     <>
-      <Header />
       <main className={styles.main}>
         <aside className={styles.aside}>
           <Filters />
@@ -136,8 +133,6 @@ export default function CatalogPage() {
           <CardSection title='Рекомендуем' cardList={cardList} cardQuantity={4} />
         </div>
       </main>
-      <Footer />
     </>
-
   )
 }
