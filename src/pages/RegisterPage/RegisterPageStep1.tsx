@@ -71,11 +71,11 @@ export default function RegisterPageStep1() {
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-              <img src="public\images\Google.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
+              <img src="/images/Google.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
               Продолжить с Google
             </Button>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-               <img src="public\images\Apple.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
+               <img src="/images/Apple.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
               Продолжить с Apple
             </Button>
 
@@ -119,7 +119,7 @@ export default function RegisterPageStep1() {
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
-              src="public\images\light-bulb.png"
+              src="/images/light-bulb.png"
               alt="SkillSwap illustration"
               className={styles.welcomeImage}
             />

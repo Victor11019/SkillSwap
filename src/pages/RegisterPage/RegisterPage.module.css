@@ -67,12 +67,12 @@
   display: block;
   width: 60px;
   height: 4px;
-  background-color: var(--color-primary);
+  background-color: var(--color-border);
   border-radius: 8px;
 }
 
 .active {
-  background-color: var(--color-border);
+  background-color: var(--color-primary);
 }
 
 /* Две колонки */
