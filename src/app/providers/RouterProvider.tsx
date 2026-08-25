@@ -5,7 +5,7 @@ import { Footer } from '@/widgets/Footer';
 import { Header } from '@/widgets/Header';
 import styles from './RouterProvider.module.css';
 
-// Lazy-загрузка страниц
+// Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'));
 const SkillPage = lazy(() => import('@/pages/SkillPage'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
