@@ -15,23 +15,26 @@ type OptionType = {
   subcategories: ReadonlyArray<subOptionTypes>
 }
 
-interface SelectCheckboxRelativeProps extends Omit<UseControllerProps, 'name'> {
+interface SelectCheckboxRelativeProps {
   options: ReadonlyArray<OptionType>
-  isMulti?: boolean
+  error?: string
+  onCategoryChange?: (key: string | null) => void
+  onSubcategoryChange?: (key: string | null) => void
 }
 
-export const SelectCheckboxRelative = forwardRef<HTMLDivElement, SelectCheckboxRelativeProps>(({ control, name, options, isMulti = false }, ref) => {
-  const { field, fieldState } = useController({ name, control })
-
-  const value = field.value as string | string[] | null | undefined
-
+export const SelectCheckboxRelative = ({
+  options,
+  error,
+  onCategoryChange,
+  onSubcategoryChange,
+}: SelectCheckboxRelativeProps) => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null)
 
   const [isCategoryOpen, setIsCategoryOpen] = useState(false)
   const [isSubcategoryOpen, setIsSubcategoryOpen] = useState(false)
 
-  const findCategory = (key: string | null | undefined) =>
+  const findCategory = (key: string | null) =>
     key ? options.find((o) => o.key === key) : undefined
 
   const getSubcategoriesForCategory = () => {
@@ -62,19 +65,19 @@ export const SelectCheckboxRelative = forwardRef<HTMLDivElement, SelectCheckboxR
     console.log(' handleCategoryCheckbox', key)
 
     setSelectedCategory(key)
-    // onCategoryChange?.(key)
+    onCategoryChange?.(key)
     setIsCategoryOpen(false)
   }
 
   const handleSubcategoryCheckbox = (key: string) => {
     console.log('handleSubcategoryCheckbox', key)
     setSelectedSubcategory(key)
-    // onSubcategoryChange?.(key)
+    onSubcategoryChange?.(key)
 
     const resolvedCategoryKey = resolveCategoryFromSubcategory(key)
     if (resolvedCategoryKey && resolvedCategoryKey !== selectedCategory) {
       setSelectedCategory(resolvedCategoryKey)
-      // onCategoryChange?.(resolvedCategoryKey)
+      onCategoryChange?.(resolvedCategoryKey)
     }
 
     setIsSubcategoryOpen(false)
@@ -126,25 +129,27 @@ export const SelectCheckboxRelative = forwardRef<HTMLDivElement, SelectCheckboxR
         </div>
         {isSubcategoryOpen && (
           <div className={styles.categoryWrapper}>
-            {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory.slice(0, 10)).map((sub) => (
-              <label
-                key={sub.key}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '8px 12px',
-                  cursor: 'pointer',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={selectedSubcategory === sub.key}
-                  onChange={() => handleSubcategoryCheckbox(sub.key)}
-                  style={{ marginRight: '8px' }}
-                />
-                {sub.label}
-              </label>
-            ))}
+            {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory.slice(0, 10)).map(
+              (sub) => (
+                <label
+                  key={sub.key}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '8px 12px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedSubcategory === sub.key}
+                    onChange={() => handleSubcategoryCheckbox(sub.key)}
+                    style={{ marginRight: '8px' }}
+                  />
+                  {sub.label}
+                </label>
+              ),
+            )}
           </div>
         )}
 
@@ -153,6 +158,3 @@ export const SelectCheckboxRelative = forwardRef<HTMLDivElement, SelectCheckboxR
     </div>
   )
 }
-)
-
-SelectCheckboxRelative.displayName = 'SelectCheckboxRelative'
