@@ -1,27 +1,25 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { CityKey } from '@/shared/lib/cities'
 import type { SubcategoryKey } from '@/shared/lib/categories'
-
 export type SortByOption = 'newest' | 'oldest'
 export type GenderFilterOption = 'doesntMatter' | 'male' | 'female'
 export type TypeFilterOption = 'all' | 'wantToLearn' | 'wantToTeach'
-
 export type FiltersState = {
   sortBy: SortByOption
   genderFilter: GenderFilterOption
   cityFilter: CityKey[]
   typeFilter: TypeFilterOption
   categoryFilter: SubcategoryKey[]
+  search: string
 }
-
 const initialState: FiltersState = {
   sortBy: 'newest',
   genderFilter: 'doesntMatter',
   cityFilter: [],
   typeFilter: 'all',
   categoryFilter: [],
+  search: '',
 }
-
 const filtersSlice = createSlice({
   name: 'filters',
   initialState,
@@ -56,7 +54,6 @@ const filtersSlice = createSlice({
     toggleCategoryGroup(state, action: PayloadAction<SubcategoryKey[]>) {
       const subKeys = action.payload
       const allSelected = subKeys.every((key) => state.categoryFilter.includes(key))
-
       if (allSelected) {
         state.categoryFilter = state.categoryFilter.filter((key) => !subKeys.includes(key))
       } else {
@@ -67,12 +64,14 @@ const filtersSlice = createSlice({
         })
       }
     },
+    setSearch(state, action: PayloadAction<string>) {
+      state.search = action.payload
+    },
     resetFilters() {
       return initialState
     },
   },
 })
-
 export const {
   setSortBy,
   setGenderFilter,
@@ -80,16 +79,15 @@ export const {
   setTypeFilter,
   toggleCategoryFilter,
   toggleCategoryGroup,
+  setSearch,
   resetFilters,
 } = filtersSlice.actions
-
 // Счётчик для заголовка «Фильтры (N)»: каждый активный чекбокс — единица,
 // радио считается только когда уведено со значения по умолчанию.
-// Сортировка — не фильтр и в счётчик не входит.
+// Сортировка и поиск — не фильтры сайдбара и в счётчик не входят.
 export const selectActiveFiltersCount = (state: FiltersState): number =>
   (state.typeFilter !== initialState.typeFilter ? 1 : 0) +
   state.categoryFilter.length +
   (state.genderFilter !== initialState.genderFilter ? 1 : 0) +
   state.cityFilter.length
-
 export default filtersSlice.reducer
