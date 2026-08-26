@@ -4,6 +4,7 @@ import { ROUTES } from '@/shared/lib/constants'
 import { Footer } from '@/widgets/Footer'
 import { Header } from '@/widgets/Header'
 import styles from './RouterProvider.module.css'
+import { PrivateRoute } from '../PrivateRoute'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -40,16 +41,44 @@ export function AppRouter() {
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
             <Route path={ROUTES.ABOUT} element={<AboutPage />} />
 
-            {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
-            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-            <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
+            {/* Защищённые маршруты */}
+            <Route
+              path={ROUTES.PROFILE}
+              element={
+                <PrivateRoute>
+                  <ProfilePage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path={ROUTES.CREATE}
+              element={
+                <PrivateRoute>
+                  <CreateSkillPage />
+                </PrivateRoute>
+              }
+            />
 
             <Route path="*" element={<NotFoundPage error="404" />} />
           </Route>
 
           {/* Страницы без Layout (логин и регистрация) */}
-          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route
+            path={ROUTES.LOGIN}
+            element={
+              <PrivateRoute onlyUnAuth>
+                <LoginPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path={ROUTES.REGISTER}
+            element={
+              <PrivateRoute onlyUnAuth>
+                <RegisterPage />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </Suspense>
     </BrowserRouter>
