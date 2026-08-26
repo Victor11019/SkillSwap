@@ -72,6 +72,7 @@ export default function CatalogPage() {
       subcategories: filters.categoryFilter,
       gender: filters.genderFilter,
       cities: filters.cityFilter,
+      search: filters.search,
       sort: filters.sortBy,
       pageSize: 20,
     }).then((result) => {
