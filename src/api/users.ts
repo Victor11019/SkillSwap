@@ -15,7 +15,7 @@ export type UsersResult = {
   total: number
 }
 
-async function fetchAllUsers(): Promise<User[]> {
+export async function fetchAllUsers(): Promise<User[]> {
   const response = await fetch(`${BASE_URL}/users.json`)
   if (!response.ok) throw new Error('Failed to fetch users')
   return response.json()

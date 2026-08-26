@@ -17,7 +17,7 @@ export type SkillsResult = {
   total: number
 }
 
-async function fetchAllSkills(): Promise<Skill[]> {
+export async function fetchAllSkills(): Promise<Skill[]> {
   const response = await fetch(`${BASE_URL}/skills.json`)
   if (!response.ok) throw new Error('Failed to fetch skills')
   return response.json()
