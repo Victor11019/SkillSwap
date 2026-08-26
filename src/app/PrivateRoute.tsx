@@ -12,10 +12,10 @@ export const PrivateRoute: FC<PrivateRouteProps> = ({
   children
 }) => {
   const location = useLocation()
-  if (!onlyUnAuth && getAuthUser()) {
+  if (!onlyUnAuth && !getAuthUser()) {
     return <Navigate to='/login' state={{ from: location }} replace />
   }
-  if (onlyUnAuth && !getAuthUser()) {
+  if (onlyUnAuth && getAuthUser()) {
     return (
       <Navigate
         to={(location.state as { from?: Location })?.from?.pathname || '/'}
