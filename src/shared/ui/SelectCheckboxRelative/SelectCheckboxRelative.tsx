@@ -1,7 +1,7 @@
-import { useState, forwardRef, useRef, useMemo } from 'react'
-import { UseControllerProps, useController } from 'react-hook-form'
+import { useState, forwardRef, useRef, useMemo, type InputHTMLAttributes } from 'react'
 import styles from './SelectCheckboxRelative.module.css'
 import arrowDown from '@/shared/assets/images/chevron-down.svg'
+import { Checkbox } from '../Checkbox'
 import { useOutsideClickClose } from '@/shared/hooks/useOutsideClickClose'
 
 type subOptionTypes = {
@@ -15,146 +15,174 @@ type OptionType = {
   subcategories: ReadonlyArray<subOptionTypes>
 }
 
-interface SelectCheckboxRelativeProps {
-  options: ReadonlyArray<OptionType>
+interface SelectCheckboxRelativeProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'onChange' | 'value'
+> {
+  placeholder?: string
+  subPlaceholder?: string
   error?: string
-  onCategoryChange?: (key: string | null) => void
-  onSubcategoryChange?: (key: string | null) => void
+  options: ReadonlyArray<OptionType>
+  className?: string
+  value?: string[]
+  onChange?: (value: string[]) => void
+  label?: string
+  subLabel?: string
 }
 
-export const SelectCheckboxRelative = ({
-  options,
-  error,
-  onCategoryChange,
-  onSubcategoryChange,
-}: SelectCheckboxRelativeProps) => {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null)
+export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckboxRelativeProps>(
+  (
+    { options, error, value, onChange, label, subLabel, placeholder, subPlaceholder},
+    ref,
+  ) => {
+    const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+    // const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null)
 
-  const [isCategoryOpen, setIsCategoryOpen] = useState(false)
-  const [isSubcategoryOpen, setIsSubcategoryOpen] = useState(false)
+    const selectedSubcategory = value ?? []
 
-  const findCategory = (key: string | null) =>
-    key ? options.find((o) => o.key === key) : undefined
+    const [isCategoryOpen, setIsCategoryOpen] = useState(false)
+    const [isSubcategoryOpen, setIsSubcategoryOpen] = useState(false)
 
-  const getSubcategoriesForCategory = () => {
-    if (!selectedCategory) return []
-    const category = findCategory(selectedCategory)
-    return category ? category.subcategories : []
-  }
+    const findCategory = (key: string | null) =>
+      key ? options.find((o) => o.key === key) : undefined
 
-  const allSubcategory = useMemo(() => {
-    const result: subOptionTypes[] = []
-    for (const cat of options) {
-      result.push(...cat.subcategories)
+    const getSubcategoriesForCategory = () => {
+      if (!selectedCategory) return []
+      const category = findCategory(selectedCategory)
+      return category ? category.subcategories : []
     }
-    return result
-  }, [options])
 
-  const resolveCategoryFromSubcategory = (subKey: string | null) => {
-    if (!subKey) return null
-    for (const cat of options) {
-      if (cat.subcategories.some((s) => s.key === subKey)) {
-        return cat.key
+    const allSubcategory = useMemo(() => {
+      const result: subOptionTypes[] = []
+      for (const cat of options) {
+        result.push(...cat.subcategories)
+      }
+      return result
+    }, [options])
+
+    const resolveCategoryFromSubcategory = (subKey: string | null) => {
+      if (!subKey) return null
+      for (const cat of options) {
+        if (cat.subcategories.some((s) => s.key === subKey)) {
+          return cat.key
+        }
+      }
+      return null
+    }
+
+    const handleCategoryCheckbox = (key: string) => {
+      if (onChange) {
+        onChange([])
+      }
+      setSelectedCategory(key)
+      setIsCategoryOpen(false)
+    }
+
+    const handleSubcategoryCheckbox = (key: string) => {
+      const resolvedCategoryKey = resolveCategoryFromSubcategory(key)
+      if (resolvedCategoryKey && resolvedCategoryKey !== selectedCategory) {
+        setSelectedCategory(resolvedCategoryKey)
+      }
+
+      if (value && onChange) {
+        let nextValue: string[]
+        if (value.includes(key)) {
+          nextValue = value.filter((v) => v !== key)
+        } else {
+          nextValue = [...value, key]
+        }
+        onChange(nextValue)
       }
     }
-    return null
-  }
 
-  const handleCategoryCheckbox = (key: string) => {
-    console.log(' handleCategoryCheckbox', key)
+    const selectedCategoryLabel = selectedCategory
+      ? options.find((o) => o.key === selectedCategory)?.label
+      : ''
+    const selectedSubcategoryLabel = selectedSubcategory
+      ? getSubcategoriesForCategory().filter((s) => selectedSubcategory.includes(s.key))
+      : []
 
-    setSelectedCategory(key)
-    onCategoryChange?.(key)
-    setIsCategoryOpen(false)
-  }
+    return (
+      <div className={styles.categories}>
+        <div>
+          {label && (<label className={styles.label}>{label}</label>)}
 
-  const handleSubcategoryCheckbox = (key: string) => {
-    console.log('handleSubcategoryCheckbox', key)
-    setSelectedSubcategory(key)
-    onSubcategoryChange?.(key)
+          <div
+            onClick={() => setIsCategoryOpen((statusOpen) => !statusOpen)}
+            className={styles.inputMimic}
+          >
+            <>
+              {selectedCategoryLabel && (
+                <span className={styles.chip}>{selectedCategoryLabel}</span>
+              )}
 
-    const resolvedCategoryKey = resolveCategoryFromSubcategory(key)
-    if (resolvedCategoryKey && resolvedCategoryKey !== selectedCategory) {
-      setSelectedCategory(resolvedCategoryKey)
-      onCategoryChange?.(resolvedCategoryKey)
-    }
-
-    setIsSubcategoryOpen(false)
-  }
-
-  const selectedCategoryLabel = selectedCategory
-    ? options.find((o) => o.key === selectedCategory)?.label
-    : ''
-  const selectedSubcategoryLabel = selectedSubcategory
-    ? getSubcategoriesForCategory().find((s) => s.key === selectedSubcategory)?.label
-    : ''
-
-  return (
-    <div className={styles.categories}>
-      <div>
-        <label className={styles.categoriesLabel}>Категория</label>
-        <div
-          onClick={() => setIsCategoryOpen((statusOpen) => !statusOpen)}
-          className={styles.inputMimic}
-        >
-          <span>{selectedCategoryLabel || 'Выберите категорию'}</span>
-          <img src={arrowDown} alt="раскрыть список" className={styles.arrow} />
-        </div>
-        {isCategoryOpen && (
-          <div className={styles.categoryWrapper}>
-            {options.map((opt) => (
-              <label key={opt.key} className={styles.categoryLabel}>
-                <input
-                  type="checkbox"
-                  checked={selectedCategory === opt.key}
-                  onChange={() => handleCategoryCheckbox(opt.key)}
-                />
-                {opt.label}
-              </label>
-            ))}
+              {!selectedCategoryLabel && <span className={styles.preChip}>{placeholder}</span>}
+            </>
+            <img src={arrowDown} alt="раскрыть список" className={`${styles.arrow} ${isCategoryOpen ? `${styles.open}` : ''}`}/>
           </div>
-        )}
-      </div>
-      {selectedCategory}
-
-      <div>
-        <label className={styles.subCategoriesLabel}>Подкатегория</label>
-        <div
-          onClick={() => setIsSubcategoryOpen((statusOpen) => !statusOpen)}
-          className={styles.inputMimic}
-        >
-          <span>{selectedSubcategoryLabel || 'Выберите подкатегорию'}</span>
-          <img src={arrowDown} alt="раскрыть список" className={styles.arrow} />
-        </div>
-        {isSubcategoryOpen && (
-          <div className={styles.categoryWrapper}>
-            {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory.slice(0, 10)).map(
-              (sub) => (
-                <label
-                  key={sub.key}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '8px 12px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={selectedSubcategory === sub.key}
-                    onChange={() => handleSubcategoryCheckbox(sub.key)}
-                    style={{ marginRight: '8px' }}
+          {isCategoryOpen && (
+            <div className={styles.categoryWrapper}>
+              {options.map((opt) => (
+                <label key={opt.key} className={styles.categoryLabel}>
+                  <Checkbox
+                    checked={selectedCategory === opt.key}
+                    onChange={() => handleCategoryCheckbox(opt.key)}
+                    label={opt.label}
                   />
-                  {sub.label}
                 </label>
-              ),
-            )}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
 
-        {selectedSubcategory}
+        <div>
+          {subLabel && (<label className={styles.label}>{subLabel}</label>)}
+
+          <div
+            onClick={() => setIsSubcategoryOpen((statusOpen) => !statusOpen)}
+            className={styles.inputMimic}
+          >
+            {selectedSubcategoryLabel.length === 0 ? (
+              <span className={styles.preChip}>{subPlaceholder}</span>
+            ) : (
+              <>
+                {selectedSubcategoryLabel.slice(0, 2).map((sub) => (
+                  <span key={sub.key} className={styles.chip}>
+                    {sub.label}
+                  </span>
+                ))}
+
+                {selectedSubcategoryLabel.length > 2 && (
+                  <span className={styles.chip}>+{selectedSubcategoryLabel.length - 2}</span>
+                )}
+              </>
+            )}
+
+            <img src={arrowDown} alt="раскрыть список" className={`${styles.arrow} ${isSubcategoryOpen ? `${styles.open}` : ''}`} />
+          </div>
+          {isSubcategoryOpen && (
+            <div className={styles.categoryWrapper}>
+              {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory.slice(0, 10)).map(
+                (sub) => (
+                  <label
+                    key={sub.key}
+                    className={styles.categoryLabel}
+                  >
+                    <Checkbox
+                      checked={selectedSubcategory.includes(sub.key)}
+                      onChange={() => handleSubcategoryCheckbox(sub.key)}
+                      label={sub.label}
+                    />
+                  </label>
+                ),
+              )}
+            </div>
+          )}
+          {error && <span className={styles.errorText}>{error}</span>}
+        </div>
       </div>
-    </div>
-  )
-}
+    )
+  },
+)
+
+SelectCheckboxRelative.displayName = 'SelectCheckboxRelative'
