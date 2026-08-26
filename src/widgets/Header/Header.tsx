@@ -17,7 +17,7 @@ import type { User } from '@/entities/user/model/types'
 // для авторизованного состояния используется только необходимое Header и поле User
 type HeaderProps = {
   isAuthenticated?: boolean
-  user?: Pick<User, 'name' | 'avatarUrl' | 'likesCount'>
+  user?: Pick<User, 'name' | 'avatarUrl'>
 }
 
 export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
@@ -115,7 +115,6 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
               {/* Избранное и лайксКаунт*/}
               <div className={styles.likes}>
                 <Like onClick={handleFavoritesClick} />
-                <span className={styles.likesCount}>{user.likesCount}</span>
               </div>
               <span className={styles.userName}>{user.name}</span>
               <Avatar avatarUrl={user.avatarUrl} name={user.name} size="small" />

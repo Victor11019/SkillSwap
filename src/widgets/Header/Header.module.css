@@ -181,13 +181,3 @@
   border-radius: 50%;
   background-color: var(--color-notification);
 }
-
-.likes {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.likesCount {
-  white-space: nowrap;
-}
