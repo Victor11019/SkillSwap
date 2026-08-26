@@ -1,0 +1,21 @@
+.main {
+  display: grid;
+  grid-template-columns: 324px 1fr;
+  grid-template-rows: repeat(2, auto);
+  justify-content: center;
+  padding: 36px;
+  gap: 24px;
+}
+
+.aside {
+  max-inline-size: 324px;
+  grid-row-start: 2;
+}
+
+.sectionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  grid-row-start: 2;
+  grid-column-start: 2;
+}

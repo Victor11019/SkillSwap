@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { setSortBy, type SortByOption } from './FiltersSlice'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
-
-type Options = 'newest' | 'oldest'
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Сначала новые' },
@@ -9,7 +8,8 @@ const SORT_OPTIONS = [
 ]
 
 export function SortSkills() {
-  const [option, setOption] = useState<Options>('newest')
+  const option = useAppSelector((state) => state.filters.sortBy)
+  const dispatch = useAppDispatch()
 
   return (
     <RadioGroup
@@ -17,7 +17,7 @@ export function SortSkills() {
       name="sort"
       options={SORT_OPTIONS}
       value={option}
-      onChange={(value) => setOption(value as Options)}
+      onChange={(v) => dispatch(setSortBy(v as SortByOption))}
     />
   )
 }
