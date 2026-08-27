@@ -34,7 +34,22 @@ interface SelectCheckboxRelativeProps extends Omit<
 }
 
 export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckboxRelativeProps>(
-  ({ options, error, value, onChange, label, subLabel, placeholder, subPlaceholder, labelMargin, height, itemMargin }, ref) => {
+  (
+    {
+      options,
+      error,
+      value,
+      onChange,
+      label,
+      subLabel,
+      placeholder,
+      subPlaceholder,
+      labelMargin,
+      height,
+      itemMargin,
+    },
+    ref,
+  ) => {
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
     // const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null)
 
@@ -117,13 +132,17 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
 
     return (
       <div className={styles.categories}>
-        {label && <label style={{marginBottom: labelMargin}} className={styles.label}>{label}</label>}
-        <div style={{marginBottom: itemMargin}} className={styles.wrapper} ref={rootRefCategory}>
+        {label && (
+          <label style={{ marginBottom: labelMargin }} className={styles.label}>
+            {label}
+          </label>
+        )}
+        <div style={{ marginBottom: itemMargin }} className={styles.wrapper} ref={rootRefCategory}>
           <div className={styles.inputWrapper}>
             <div
               onClick={() => setIsCategoryOpen((statusOpen) => !statusOpen)}
               className={`${styles.inputMimic} ${isCategoryOpen ? `${styles.open}` : ''}`}
-              style={{height: height}}
+              style={{ height: height }}
             >
               <>
                 {selectedCategoryLabel && (
@@ -138,31 +157,37 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
                 className={`${styles.arrow} ${isCategoryOpen ? `${styles.open}` : ''}`}
               />
             </div>
+            {isCategoryOpen && (
+              <div
+                className={`${styles.listOptionsWrapper} ${isCategoryOpen ? `${styles.open}` : ''}`}
+              >
+                <div className={styles.listOptions}>
+                  {options.map((opt) => (
+                    <label key={opt.key} className={styles.categoryLabel}>
+                      <Checkbox
+                        checked={selectedCategory === opt.key}
+                        onChange={() => handleCategoryCheckbox(opt.key)}
+                        label={opt.label}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          {isCategoryOpen && (
-            <div
-              className={`${styles.listOptionsWrapper} ${isCategoryOpen ? `${styles.open}` : ''}`}
-            >
-              {options.map((opt) => (
-                <label key={opt.key} className={styles.categoryLabel}>
-                  <Checkbox
-                    checked={selectedCategory === opt.key}
-                    onChange={() => handleCategoryCheckbox(opt.key)}
-                    label={opt.label}
-                  />
-                </label>
-              ))}
-            </div>
-          )}
         </div>
 
-        {subLabel && <label style={{marginBottom: labelMargin}} className={styles.label}>{subLabel}</label>}
+        {subLabel && (
+          <label style={{ marginBottom: labelMargin }} className={styles.label}>
+            {subLabel}
+          </label>
+        )}
         <div className={styles.wrapper} ref={rootRefSubcategory}>
-          <div style={{marginBottom: itemMargin}} className={styles.inputWrapper}>
+          <div style={{ marginBottom: itemMargin }} className={styles.inputWrapper}>
             <div
               onClick={() => setIsSubcategoryOpen((statusOpen) => !statusOpen)}
               className={`${styles.inputMimic} ${isSubcategoryOpen ? `${styles.open}` : ''}`}
-              style={{height: height}}
+              style={{ height: height }}
             >
               {selectedSubcategoryLabel.length === 0 ? (
                 <span className={styles.preChip}>{subPlaceholder}</span>
@@ -188,9 +213,11 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
             </div>
           </div>
           {isSubcategoryOpen && (
-            <div className={`${styles.listOptionsWrapper} ${isSubcategoryOpen ? `${styles.open}` : ''}`}>
-              {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory.slice(0, 10)).map(
-                (sub) => (
+            <div
+              className={`${styles.listOptionsWrapper} ${isSubcategoryOpen ? `${styles.open}` : ''}`}
+            >
+              <div className={styles.listOptions}>
+                {(selectedCategory ? getSubcategoriesForCategory() : allSubcategory).map((sub) => (
                   <label key={sub.key} className={styles.categoryLabel}>
                     <Checkbox
                       checked={selectedSubcategory.includes(sub.key)}
@@ -198,8 +225,8 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
                       label={sub.label}
                     />
                   </label>
-                ),
-              )}
+                ))}
+              </div>
             </div>
           )}
           {error && <span className={styles.errorText}>{error}</span>}
