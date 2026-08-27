@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+.progressWrapper {
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressBar {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.progressSegment {
+  width: 60px;
+  height: 4px;
+  border-radius: 8px;
+  background-color: var(--color-step-inactive);
+}
+
+.progressSegmentActive {
+  background-color: var(--color-primary);
+}
+
+.progressLabel {
+  font-size: 24px;
+  line-height: 1.16;
+  color: var(--color-text);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.step {
+  display: flex;
+  gap: 24px;
+}
+
+.grid {
+  display: grid;
+  width: 100%;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1136px;
+}

@@ -2,10 +2,9 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import { registerStep1Schema, type RegisterStep1Values } from '@/shared/lib/validation';
-import { ROUTES } from '@/shared/lib/constants';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
-import { Logo } from '@/shared/ui/Logo';
+// import { Logo } from '@/shared/ui/Logo';
 import styles from './RegisterPage.module.css';
 
 /**
@@ -36,33 +35,33 @@ export default function RegisterPageStep1() {
 
   const onSubmit = (data: RegisterStep1Values) => {
     console.log('Данные шага 1:', data);
-    // TODO: заменить на реальный переход, когда появится страница шага 2
-    alert('Переход на шаг 2 (заглушка)');
+    // TODO: сделать слайс для сохранения данных шага
+    navigate('step-2');
   };
 
-  const handleClose = () => {
-    navigate(ROUTES.HOME);
-  };
+  // const handleClose = () => {
+  //   navigate(ROUTES.HOME);
+  // };
 
   return (
     <div className={styles.page}>
       {/* Верхняя строка: логотип и крестик */}
-      <div className={styles.topBar}>
+      {/* <div className={styles.topBar}>
         <Logo />
         <button className={styles.closeButton} onClick={handleClose} aria-label="Закрыть">
          Закрыть ✕
         </button>
-      </div>
+      </div> */}
 
 
-      <div className={styles.stepWrapper}>
+      {/* <div className={styles.stepWrapper}>
         <p className={styles.step}>Шаг 1 из 3</p>
         <div className={styles.indicator}>
           <div className={`${styles.stepPicture} ${styles.active}`}></div>
           <div className={styles.stepPicture}></div>
           <div className={styles.stepPicture}></div>
         </div>
-      </div>
+      </div> */}
 
 
       {/* Две колонки */}
