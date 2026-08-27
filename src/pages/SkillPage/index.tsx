@@ -1,16 +1,24 @@
 import { useParams } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
 import { fetchSkillById } from '@/api/skills'
 import { fetchUserById } from '@/api/users'
+import { fetchCatalogSkills, type CatalogItem } from '@/api/catalog'
 import type { Skill } from '@/entities/skill/model/types'
 import type { User } from '@/entities/user/model/types'
+import { CATEGORIES, getCategoryBySubcategory } from '@/shared/lib/categories'
 import { AuthorBlock } from '@/widgets/AuthorBlock'
 import { SkillTag } from '@/shared/ui/SkillTag'
+import { SkillCard } from '@/widgets/SkillCard'
+import { Button } from '@/shared/ui/Button'
+import { Like } from '@/shared/ui/Like'
+import { Toast } from '@/shared/ui/Toast'
 import styles from './SkillPage.module.css'
 import { Gallery } from '@/widgets/Gallery'
 import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
 import { toggleFavorite, applyFavoriteOverride } from '@/entities/user/model/favoriteOverrides'
-import { Like } from '@/shared/ui/Like'
+import shareIcon from './share.svg'
+import moreIcon from './more.svg'
 
 export default function SkillPage() {
   const { id } = useParams()
@@ -20,6 +28,33 @@ export default function SkillPage() {
 
   const [author, setAuthor] = useState<User | null>(null)
   const [authorLoading, setAuthorLoading] = useState(true)
+
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
+
+  const [similar, setSimilar] = useState<CatalogItem[]>([])
+
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
+
+  const [similarRef, similarApi] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' })
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+
+  const onSimilarSelect = useCallback(() => {
+    if (!similarApi) return
+    setCanScrollPrev(similarApi.canScrollPrev())
+    setCanScrollNext(similarApi.canScrollNext())
+  }, [similarApi])
+
+  useEffect(() => {
+    if (!similarApi) return
+    onSimilarSelect()
+    similarApi.on('select', onSimilarSelect)
+    similarApi.on('reInit', onSimilarSelect)
+    return () => {
+      similarApi.off('select', onSimilarSelect)
+      similarApi.off('reInit', onSimilarSelect)
+    }
+  }, [similarApi, onSimilarSelect])
 
   useEffect(() => {
     if (!id) return
@@ -39,6 +74,37 @@ export default function SkillPage() {
     })
   }, [skill])
 
+  useEffect(() => {
+    const authUser = ensureMockAuthUser()
+    fetchUserById(authUser.id).then((found) => {
+      setCurrentUser(found ? applyFavoriteOverride(found) : null)
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!skill) return
+
+    fetchCatalogSkills({ subcategories: [skill.subcategory], pageSize: 5 }).then((result) => {
+      setSimilar(result.items.filter((item) => item.skill.id !== skill.id))
+    })
+  }, [skill])
+
+  const handleFavoriteClick = () => {
+    if (!currentUser || !skill) return
+    const updatedFavoriteIds = toggleFavorite(currentUser.id, skill.id, currentUser.favoriteIds)
+    setCurrentUser({ ...currentUser, favoriteIds: updatedFavoriteIds })
+  }
+
+  const handleShareClick = () => {
+    navigator.clipboard.writeText(window.location.href)
+    setToastMessage('Ссылка скопирована')
+  }
+
+  const handleProposeClick = () => {
+    // моковый обмен: реального подтверждения от второго участника не будет
+    setToastMessage('Предложение отправлено')
+  }
+
   if (skillLoading)
     return (
       <main className={styles.page}>
@@ -53,38 +119,143 @@ export default function SkillPage() {
       </main>
     )
 
+  const skillCategory = getCategoryBySubcategory(skill.subcategory)
+  const categoryData = CATEGORIES.find((c) => c.key === skillCategory)
+  const subcategoryLabel = categoryData?.subcategories.find((s) => s.key === skill.subcategory)?.label
+
+  const visibleWantToLearn = author?.subcategoriesWantToLearn[0]
+  const hiddenWantToLearnCount = (author?.subcategoriesWantToLearn.length ?? 0) - 1
+
   return (
     <main className={styles.page}>
-      <div className={styles.card}>
-        <aside className={styles.aside}>
-          {authorLoading ? (
-            <p className={styles.status}>Загрузка автора...</p>
-          ) : (
-            author && (
-              <AuthorBlock
-                name={author.name}
-                avatarUrl={author.avatarUrl}
-                city={author.city}
-                birthDate={author.birthDate}
-                bio={author.bio}
-                variant="full"
-              />
-            )
-          )}
-        </aside>
+      <div className={styles.pageInner}>
+        <div className={styles.cards}>
+          <aside className={styles.authorCard}>
+            {authorLoading ? (
+              <p className={styles.status}>Загрузка автора...</p>
+            ) : (
+              author && (
+                <>
+                  <AuthorBlock
+                    name={author.name}
+                    avatarUrl={author.avatarUrl}
+                    city={author.city}
+                    birthDate={author.birthDate}
+                    bio={author.bio}
+                    variant="full"
+                  />
 
-        <div className={styles.content}>
-          <h1 className={styles.title}>{skill.title}</h1>
+                  <div className={styles.authorSection}>
+                    <h3 className={styles.authorSectionTitle}>Может научить</h3>
+                    <div className={styles.authorTags}>
+                      <SkillTag
+                        title="card"
+                        category={skillCategory}
+                        subCategory={skill.subcategory}
+                        label={skill.title}
+                      />
+                    </div>
+                  </div>
 
-          <Gallery images={skill.images} className={styles.gallery} />
+                  {visibleWantToLearn && (
+                    <div className={styles.authorSection}>
+                      <h3 className={styles.authorSectionTitle}>Хочет научиться</h3>
+                      <div className={styles.authorTags}>
+                        <SkillTag
+                          title="card"
+                          category={getCategoryBySubcategory(visibleWantToLearn)}
+                          subCategory={visibleWantToLearn}
+                        />
+                        {hiddenWantToLearnCount > 0 && (
+                          <SkillTag title="more" count={hiddenWantToLearnCount} />
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )
+            )}
+          </aside>
 
-          <div className={styles.tagsList}>
-            {skill.tags.map((tag) => (
-              <SkillTag key={tag} title={'card'} label={tag} />
-            ))}
+          <div className={styles.contentCard}>
+            <div className={styles.titleRow}>
+              <h1 className={styles.title}>{skill.title}</h1>
+
+              <div className={styles.actions}>
+                <Like
+                  active={currentUser?.favoriteIds.includes(skill.id) ?? false}
+                  onClick={handleFavoriteClick}
+                />
+
+                <Button variant="icon" aria-label="Поделиться" onClick={handleShareClick}>
+                  <img src={shareIcon} alt="" width={24} height={24} />
+                </Button>
+
+                {/* просто иконка, не кнопка — поведения для неё пока не задано нет в ТЗ #72 */}
+                <img src={moreIcon} alt="" width={24} height={24} />
+              </div>
+            </div>
+
+            <p className={styles.category}>
+              {categoryData?.label} / {subcategoryLabel}
+            </p>
+
+            <div className={styles.body}>
+              <div className={styles.textColumn}>
+                <p className={styles.description}>{skill.description}</p>
+
+                <Button variant="primary" className={styles.proposeButton} onClick={handleProposeClick}>
+                  Предложить обмен
+                </Button>
+              </div>
+
+              <Gallery images={skill.images} className={styles.gallery} />
+            </div>
           </div>
         </div>
+
+        {similar.length > 0 && (
+          <section className={styles.similarSection}>
+            <div className={styles.similarHeader}>
+              <h2 className={styles.similarTitle}>Похожие предложения</h2>
+            </div>
+
+            <div className={styles.similarViewport} ref={similarRef}>
+              <div className={styles.similarContainer}>
+                {similar.slice(0, 4).map(({ skill: similarSkill, author: similarAuthor }) => (
+                  <div key={similarSkill.id} className={styles.similarSlide}>
+                    <SkillCard skill={similarSkill} author={similarAuthor} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {canScrollPrev && (
+              <button
+                type="button"
+                className={`${styles.similarNav} ${styles.similarNavPrev}`}
+                onClick={() => similarApi?.scrollPrev()}
+                aria-label="Предыдущие предложения"
+              >
+                ‹
+              </button>
+            )}
+
+            {canScrollNext && (
+              <button
+                type="button"
+                className={`${styles.similarNav} ${styles.similarNavNext}`}
+                onClick={() => similarApi?.scrollNext()}
+                aria-label="Следующие предложения"
+              >
+                ›
+              </button>
+            )}
+          </section>
+        )}
       </div>
+
+      {toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage(null)} />}
     </main>
   )
 }
