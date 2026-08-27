@@ -19,3 +19,22 @@
   grid-row-start: 2;
   grid-column-start: 2;
 }
+
+.catalogResults {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loadMoreTrigger {
+  display: flex;
+  min-block-size: 1px;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+}
