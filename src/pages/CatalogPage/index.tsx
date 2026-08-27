@@ -3,7 +3,8 @@ import { Filters } from '@/widgets/Filters'
 import styles from './CatalogPage.module.css'
 import { Button } from '@/shared/ui/Button'
 import { CardSection } from '@/shared/ui/CardSection'
-import { SkillCard } from '@/widgets/SkillCard'
+// ИЗМЕНЕНО: импорт SkillCard больше не нужен, CardSection рендерит сам
+// import { SkillCard } from '@/widgets/SkillCard'
 import { useAppSelector } from '@/store/hooks'
 import { fetchUserById } from '@/api/users'
 import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
@@ -14,7 +15,8 @@ import { useCatalogPagination } from './model/useCatalogPagination'
 
 // временный стаб для секций, которые пока не подключены к реальным данным
 // (Популярное / Новое / Рекомендуем — отдельная задача, вне рамок #96)
-const stubAuthor = {
+// ИЗМЕНЕНО: массив навыков с уникальными id (чтобы избежать дублирования ключей)
+const stubAuthor: User = {
   id: 'user-1',
   name: 'Анна Смирнова',
   email: 'anna.smirnova@example.com',
@@ -29,20 +31,59 @@ const stubAuthor = {
   favoriteIds: [],
 } as User
 
-const stubSkill = {
-  id: 'skill-1',
-  title: 'Управление командой: базовые практики',
-  description: 'Как ставить задачи, давать обратную связь, мотивировать и выстраивать процессы в команде.',
-  subcategory: 'team-management',
-  tags: ['управление', 'команда', 'менеджмент', 'эффективность'],
-  images: ['/imgSkills/skill-1/skill-1-1.png', '/imgSkills/skill-1/skill-1-2.png'],
-  authorId: 'user-1',
-  createdAt: '2024-08-10T10:00:00Z',
-} as Skill
+const stubSkills: Skill[] = [
+  {
+    id: 'skill-1',
+    title: 'Управление командой: базовые практики',
+    description: 'Как ставить задачи, давать обратную связь, мотивировать и выстраивать процессы в команде.',
+    subcategory: 'team-management',
+    tags: ['управление', 'команда', 'менеджмент', 'эффективность'],
+    images: ['/imgSkills/skill-1/skill-1-1.png', '/imgSkills/skill-1/skill-1-2.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-10T10:00:00Z',
+  },
+  {
+    id: 'skill-2',
+    title: 'Английский для путешествий',
+    description: 'Научу говорить на английском в поездках.',
+    subcategory: 'english',
+    tags: ['английский', 'путешествия'],
+    images: ['/imgSkills/skill-2/skill-2-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-12T10:00:00Z',
+  },
+  {
+    id: 'skill-3',
+    title: 'Фотография на смартфон',
+    description: 'Как делать крутые кадры на телефон.',
+    subcategory: 'photography',
+    tags: ['фото', 'смартфон'],
+    images: ['/imgSkills/skill-3/skill-3-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-15T10:00:00Z',
+  },
+  {
+    id: 'skill-4',
+    title: 'Йога для начинающих',
+    description: 'Базовые асаны и дыхательные практики.',
+    subcategory: 'yoga',
+    tags: ['йога', 'здоровье'],
+    images: ['/imgSkills/skill-4/skill-4-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-18T10:00:00Z',
+  },
+]
 
-const stubCardList = [1, 2, 3, 4].map((key) => (
-  <SkillCard key={key} author={stubAuthor} skill={stubSkill} />
-))
+// ИЗМЕНЕНО: заглушка теперь — массив данных, а не JSX-элементы
+const stubCardData: Array<{ skill: Skill; author: User }> = stubSkills.map((skill) => ({
+  skill,
+  author: stubAuthor,
+}))
+
+// ЗАКОММЕНТИРОВАЛА потому что это старая заглушка (она не подходит для CardSection)
+// const stubCardList = [1, 2, 3, 4].map((key) => (
+//   <SkillCard key={key} author={stubAuthor} skill={stubSkill} />
+// ))
 
 export default function CatalogPage() {
   const filters = useAppSelector((state) => state.filters)
@@ -58,8 +99,6 @@ export default function CatalogPage() {
 
   const [currentUser, setCurrentUser] = useState<User | null>(null)
 
-  // текущий пользователь — нужен для отметки избранного.
-  // LoginPage ещё нет, поэтому используем мок-бутстрап (см. ensureMockAuthUser)
   useEffect(() => {
     const authUser = ensureMockAuthUser()
     fetchUserById(authUser.id).then((found) => {
@@ -73,15 +112,20 @@ export default function CatalogPage() {
     setCurrentUser({ ...currentUser, favoriteIds: updatedFavoriteIds })
   }
 
-  const cardList = items.map(({ skill, author }) => (
-    <SkillCard
-      key={skill.id}
-      skill={skill}
-      author={author}
-      isFavorite={currentUser?.favoriteIds.includes(skill.id) ?? false}
-      onFavoriteClick={() => handleFavoriteClick(skill.id)}
-    />
-  ))
+  // ИЗМЕНЕНО: cardList — массив данных с полями skill, author, isFavorite, onFavoriteClick
+  const cardList = items.map(({ skill, author }) => ({
+    skill,
+    author,
+    isFavorite: currentUser?.favoriteIds.includes(skill.id) ?? false,
+    onFavoriteClick: () => handleFavoriteClick(skill.id),
+  }))
+
+  // ИЗМЕНЕНО: для заглушек тоже формируем массив с isFavorite и onFavoriteClick (пока неактивны)
+  const stubCardListWithFavorites = stubCardData.map((item) => ({
+    ...item,
+    isFavorite: false,
+    onFavoriteClick: undefined,
+  }))
 
   return (
     <>
@@ -97,7 +141,9 @@ export default function CatalogPage() {
               <>
                 <CardSection
                   title={`Подходящие предложения: ${total}`}
-                  cardList={cardList}
+                  
+                  // теперь массив данных
+                  cardList={cardList}               
                   cardQuantity={cardList.length}
                 >
                   <Button variant='secondary'>
@@ -123,7 +169,9 @@ export default function CatalogPage() {
               </>
             )}
           </div>
-          <CardSection title='Популярное' cardList={stubCardList} cardQuantity={3}>
+
+          {/* ИЗМЕНЕНО: используем stubCardListWithFavorites вместо stubCardList */}
+          <CardSection title='Популярное' cardList={stubCardListWithFavorites} cardQuantity={3}>
             <Button variant='secondary'>
               Смотреть все
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -131,7 +179,8 @@ export default function CatalogPage() {
               </svg>
             </Button>
           </CardSection>
-          <CardSection title='Новое' cardList={stubCardList} cardQuantity={3}>
+
+          <CardSection title='Новое' cardList={stubCardListWithFavorites} cardQuantity={3}>
             <Button variant='secondary'>
               Смотреть все
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -139,9 +188,11 @@ export default function CatalogPage() {
               </svg>
             </Button>
           </CardSection>
-          <CardSection title='Рекомендуем' cardList={stubCardList} cardQuantity={4} />
+
+          <CardSection title='Рекомендуем' cardList={stubCardListWithFavorites} cardQuantity={4} />
         </div>
       </main>
     </>
   )
 }
+
