@@ -37,7 +37,6 @@ describe('loginSchema', () => {
   })
 })
 
-
 describe('registerStep2Schema', () => {
   it('требует хотя бы одну подкатегорию «хочу научиться»', async () => {
     await expect(
@@ -46,22 +45,29 @@ describe('registerStep2Schema', () => {
         birthDate: '2000-01-01',
         gender: 'female',
         city: 'moscow',
-        subcategoriesWantToLearn: [],
-      })
-    ).rejects.toThrow('Выберите хотя бы одну категорию')
+        categorySubCategory: {
+          category: 'languages',
+          subCategory: [],
+        },
+      }),
+    ).rejects.toThrow('Выберите хотя бы одну подкатегорию')
   })
 
   it('отклоняет пользователей младше 14 лет', async () => {
     const almostFourteen = new Date()
     almostFourteen.setFullYear(almostFourteen.getFullYear() - 13)
+
     await expect(
       registerStep2Schema.validate({
         name: 'Аня',
         birthDate: almostFourteen.toISOString(),
         gender: 'female',
         city: 'moscow',
-        subcategoriesWantToLearn: ['english'],
-      })
+        categorySubCategory: {
+          category: 'languages',
+          subCategory: ['english'],
+        },
+      }),
     ).rejects.toThrow('доступна с 14 лет')
   })
 })
@@ -70,21 +76,26 @@ describe('registerStep3Schema — каскад категория/подкате
   it('пропускает подкатегорию, принадлежащую категории', async () => {
     const result = await registerStep3Schema.validate({
       title: 'Английский для собеседований',
-      category: 'languages',
-      subCategory: 'english',
+      categorySubCategory: {
+        category: 'languages',
+        subCategory: ['english'],
+      },
       description: 'Подготовка к интервью на английском языке.',
     })
-    expect(result.subCategory).toBe('english')
+
+    expect(result.categorySubCategory.subCategory).toEqual(['english'])
   })
 
   it('отклоняет подкатегорию из другой категории', async () => {
     await expect(
       registerStep3Schema.validate({
         title: 'Английский для собеседований',
-        category: 'languages',
-        subCategory: 'yoga', // подкатегория из "health", а не "languages"
+        categorySubCategory: {
+          category: 'languages',
+          subCategory: ['yoga'],
+        },
         description: 'Подготовка к интервью на английском языке.',
-      })
-    ).rejects.toThrow('не соответствует категории')
+      }),
+    ).rejects.toThrow('Подкатегория не соответствует категории')
   })
 })

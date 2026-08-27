@@ -76,8 +76,30 @@ export const birthDateSchema = yup
 
 export const subcategoriesWantToLearnSchema = yup
   .array(yup.mixed<SubcategoryKey>().oneOf(SUBCATEGORY_KEYS).required())
-  .min(1, 'Выберите хотя бы одну категорию')
+  .min(1, 'Выберите хотя бы одну подкатегорию')
   .required()
+
+export const subcategoriesCanToLearnSchema = yup
+  .array(yup.mixed<SubcategoryKey>().oneOf(SUBCATEGORY_KEYS).required())
+  .min(1, 'Выберите хотя бы одну подкатегорию')
+  .max(1, 'Можно выбрать только одну подкатегорию')
+  .required()
+  .test(
+    'belongs-to-category',
+    'Подкатегория не соответствует категории',
+    function (value) {
+      const { category } = this.parent as { category?: CategoryKey }
+
+      if (!category || !value || value.length === 0) return true
+
+      const foundCategory = CATEGORIES.find((item) => item.key === category)
+      if (!foundCategory) return true
+
+      return value.every((subKey) =>
+        foundCategory.subcategories.some((sub) => sub.key === subKey)
+      )
+    }
+  )
 
 export const categorySchema = yup
   .mixed<CategoryKey>()
@@ -131,15 +153,20 @@ export const registerStep2Schema = yup.object({
   birthDate: birthDateSchema,
   gender: genderSchema,
   city: citySchema,
-  subcategoriesWantToLearn: subcategoriesWantToLearnSchema,
+  categorySubCategory: yup.object({
+    category: categorySchema,
+    subCategory: subcategoriesWantToLearnSchema,
+  }),
 })
 export type RegisterStep2Values = yup.InferType<typeof registerStep2Schema>
 
 /** Регистрация, шаг 3: название навыка, категория/подкатегория, описание */
 export const registerStep3Schema = yup.object({
   title: skillTitleSchema,
-  category: categorySchema,
-  subCategory: subCategorySchema,
+  categorySubCategory: yup.object({
+    category: categorySchema,
+    subCategory: subcategoriesCanToLearnSchema,
+  }),
   description: skillDescriptionSchema,
 })
 export type RegisterStep3Values = yup.InferType<typeof registerStep3Schema>

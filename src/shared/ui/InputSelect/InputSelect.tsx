@@ -84,18 +84,18 @@ export const InputSelect = forwardRef<HTMLInputElement, InputSelectProps>(
       <div className={styles.wrapper}>
         <div className={styles.inputWrapper} ref={rootRef} onClick={handleInputClick}>
           {value != null ? (
-            <button onClick={clearSelect} type="button" className={styles.close}>
+            <button onClick={clearSelect} type="button" className={`${styles.close} ${isOpen ? `${styles.open}` : ''}`}>
               <img src={cross} alt="удалить значение" />
             </button>
           ) : (
-            <img src={arrowDown} alt="раскрыть список" className={styles.arrow} />
+            <img src={arrowDown} alt="раскрыть список" className={`${styles.arrow} ${isOpen ? `${styles.open}` : ''}`} />
           )}
 
           <input
             ref={ref}
             id={id}
             type="text"
-            className={classes}
+            className={`${classes} ${isOpen ? `${styles.open}` : ''}`}
             disabled={disabled}
             aria-invalid={Boolean(error)}
             placeholder={placeholder}
@@ -106,7 +106,7 @@ export const InputSelect = forwardRef<HTMLInputElement, InputSelectProps>(
           />
 
           {isOpen && filtered.length > 0 && (
-            <div className={styles.listOptionsWrapper}>
+            <div className={`${styles.listOptionsWrapper} ${isOpen ? `${styles.open}` : ''}`}>
               <ul className={styles.listOptions}>
                 {filtered.map((option) => (
                   <li

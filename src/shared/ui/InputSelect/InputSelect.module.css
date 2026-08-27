@@ -16,8 +16,12 @@
   border-radius: 12px;
   font-size: 14px;
   outline: none;
-  z-index: 1000;
+  z-index: 10;
   position: relative;
+}
+
+.input.open {
+  z-index: 100;
 }
 
 /* .input:focus {
@@ -43,7 +47,12 @@
   transition:
     transform 0.2s ease-in-out,
     margin-top 0.2s ease-in-out;
-  z-index: 1001;
+  z-index: 11;
+}
+
+.arrow.open,
+.close.open {
+  z-index: 101;
 }
 
 .close:hover {
@@ -63,13 +72,16 @@
   overflow: hidden;
 }
 
+.listOptionsWrapper.open {
+  z-index: 15;
+}
+
 .listOptions {
   padding: 0;
   max-height: 120px;
   overflow-y: auto;
   margin: 0;
   list-style: none;
-  z-index: 1;
   border-radius: 12px;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
