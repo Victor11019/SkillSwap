@@ -84,6 +84,22 @@ export const subcategoriesCanToLearnSchema = yup
   .min(1, 'Выберите хотя бы одну подкатегорию')
   .max(1, 'Можно выбрать только одну подкатегорию')
   .required()
+  .test(
+    'belongs-to-category',
+    'Подкатегория не соответствует категории',
+    function (value) {
+      const { category } = this.parent as { category?: CategoryKey }
+
+      if (!category || !value || value.length === 0) return true
+
+      const foundCategory = CATEGORIES.find((item) => item.key === category)
+      if (!foundCategory) return true
+
+      return value.every((subKey) =>
+        foundCategory.subcategories.some((sub) => sub.key === subKey)
+      )
+    }
+  )
 
 export const categorySchema = yup
   .mixed<CategoryKey>()

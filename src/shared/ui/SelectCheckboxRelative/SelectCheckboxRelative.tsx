@@ -146,7 +146,7 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
       : []
 
     return (
-      <div className={styles.categories}>
+      <div ref={ref} className={styles.categories}>
         {label && (
           <label style={{ marginBottom: labelMargin }} className={styles.label}>
             {label}
