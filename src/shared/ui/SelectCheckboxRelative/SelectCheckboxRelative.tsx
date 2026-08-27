@@ -4,6 +4,8 @@ import arrowDown from '@/shared/assets/images/chevron-down.svg'
 import { Checkbox } from '../Checkbox'
 import { useOutsideClickClose } from '@/shared/hooks/useOutsideClickClose'
 
+type TMode = 'singleSub' | 'multipleSub'
+
 type subOptionTypes = {
   key: string
   label: string
@@ -15,29 +17,37 @@ type OptionType = {
   subcategories: ReadonlyArray<subOptionTypes>
 }
 
+type TValue = {
+  category: string,
+  subCategory: string[],
+}
+
 interface SelectCheckboxRelativeProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'onChange' | 'value'
 > {
   placeholder?: string
   subPlaceholder?: string
-  error?: string
+  categoryError?: string;
+  subCategoryError?: string;
   options: ReadonlyArray<OptionType>
   className?: string
-  value?: string[]
-  onChange?: (value: string[]) => void
+  value?: TValue
+  onChange?: (value: TValue) => void
   label?: string
   subLabel?: string
   labelMargin: number
   height: number
   itemMargin: number
+  mode: TMode
 }
 
 export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckboxRelativeProps>(
   (
     {
       options,
-      error,
+      categoryError,
+      subCategoryError,
       value,
       onChange,
       label,
@@ -47,13 +57,13 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
       labelMargin,
       height,
       itemMargin,
+      mode
     },
     ref,
   ) => {
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
-    // const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null)
 
-    const selectedSubcategory = value ?? []
+    const selectedCategory = value?.category ?? ''
+    const selectedSubcategory = value?.subCategory ?? []
 
     const [isCategoryOpen, setIsCategoryOpen] = useState(false)
     const [isSubcategoryOpen, setIsSubcategoryOpen] = useState(false)
@@ -99,27 +109,32 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
     }
 
     const handleCategoryCheckbox = (key: string) => {
-      if (onChange) {
-        onChange([])
+       if (onChange) {
+        onChange({ category: key, subCategory: [] })
       }
-      setSelectedCategory(key)
       setIsCategoryOpen(false)
     }
 
     const handleSubcategoryCheckbox = (key: string) => {
       const resolvedCategoryKey = resolveCategoryFromSubcategory(key)
-      if (resolvedCategoryKey && resolvedCategoryKey !== selectedCategory) {
-        setSelectedCategory(resolvedCategoryKey)
+      const newCategory = resolvedCategoryKey ?? selectedCategory
+
+      let nextSubCategories: string[]
+      if (mode === 'singleSub') {
+        nextSubCategories = [key]
+      } else {
+        if (selectedSubcategory.includes(key)) {
+          nextSubCategories = selectedSubcategory.filter((v) => v !== key)
+        } else {
+          nextSubCategories = [...selectedSubcategory, key]
+        }
       }
 
-      if (value && onChange) {
-        let nextValue: string[]
-        if (value.includes(key)) {
-          nextValue = value.filter((v) => v !== key)
-        } else {
-          nextValue = [...value, key]
-        }
-        onChange(nextValue)
+      if (onChange) {
+        onChange({
+          category: newCategory,
+          subCategory: nextSubCategories,
+        })
       }
     }
 
@@ -175,6 +190,7 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
               </div>
             )}
           </div>
+          {categoryError && <span className={styles.errorText}>{categoryError}</span>}
         </div>
 
         {subLabel && (
@@ -182,8 +198,8 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
             {subLabel}
           </label>
         )}
-        <div className={styles.wrapper} ref={rootRefSubcategory}>
-          <div style={{ marginBottom: itemMargin }} className={styles.inputWrapper}>
+        <div style={{ marginBottom: itemMargin }} className={styles.wrapper} ref={rootRefSubcategory}>
+          <div className={styles.inputWrapper}>
             <div
               onClick={() => setIsSubcategoryOpen((statusOpen) => !statusOpen)}
               className={`${styles.inputMimic} ${isSubcategoryOpen ? `${styles.open}` : ''}`}
@@ -229,7 +245,7 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
               </div>
             </div>
           )}
-          {error && <span className={styles.errorText}>{error}</span>}
+          {subCategoryError && <span className={styles.errorText}>{subCategoryError}</span>}
         </div>
       </div>
     )
