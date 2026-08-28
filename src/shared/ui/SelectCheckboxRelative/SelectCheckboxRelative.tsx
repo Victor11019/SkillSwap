@@ -156,6 +156,16 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
           <div className={styles.inputWrapper}>
             <div
               onClick={() => setIsCategoryOpen((statusOpen) => !statusOpen)}
+              onKeyDown={(e) => {
+                // тут только Enter/Space - как у обычного select'а, стрелки не сделал
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setIsCategoryOpen((statusOpen) => !statusOpen)
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isCategoryOpen}
               className={`${styles.inputMimic} ${isCategoryOpen ? `${styles.open}` : ''}`}
               style={{ height: height }}
             >
@@ -202,6 +212,15 @@ export const SelectCheckboxRelative = forwardRef<HTMLInputElement, SelectCheckbo
           <div className={styles.inputWrapper}>
             <div
               onClick={() => setIsSubcategoryOpen((statusOpen) => !statusOpen)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setIsSubcategoryOpen((statusOpen) => !statusOpen)
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isSubcategoryOpen}
               className={`${styles.inputMimic} ${isSubcategoryOpen ? `${styles.open}` : ''}`}
               style={{ height: height }}
             >

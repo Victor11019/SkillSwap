@@ -79,7 +79,8 @@ export const subcategoriesWantToLearnSchema = yup
   .min(1, 'Выберите хотя бы одну подкатегорию')
   .required()
 
-export const subcategoriesCanToLearnSchema = yup
+// не "wantToLearn" — это подкатегория самого навыка, который человек предлагает преподавать
+export const skillSubcategorySchema = yup
   .array(yup.mixed<SubcategoryKey>().oneOf(SUBCATEGORY_KEYS).required())
   .min(1, 'Выберите хотя бы одну подкатегорию')
   .max(1, 'Можно выбрать только одну подкатегорию')
@@ -122,7 +123,7 @@ export const skillTitleSchema = yup
   .trim()
   .required('Введите название навыка')
   .min(3, 'Минимум 3 символа')
-  .max(80, 'Максимум 80 символов')
+  .max(50, 'Максимум 50 символов') // по ТЗ п.3.8 - было 80, поправил
 
 export const skillDescriptionSchema = yup
   .string()
@@ -165,7 +166,7 @@ export const registerStep3Schema = yup.object({
   title: skillTitleSchema,
   categorySubCategory: yup.object({
     category: categorySchema,
-    subCategory: subcategoriesCanToLearnSchema,
+    subCategory: skillSubcategorySchema,
   }),
   description: skillDescriptionSchema,
 })
