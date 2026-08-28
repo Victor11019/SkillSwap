@@ -14,7 +14,6 @@ import { Select } from '@/shared/ui/Select'
 import { InputSelect } from '@/shared/ui/InputSelect'
 import { SelectCheckboxRelative } from '@/shared/ui/SelectCheckboxRelative'
 
-
 import { CITIES } from '@/shared/lib/cities'
 import { CATEGORIES } from '@/shared/lib/categories'
 
@@ -36,7 +35,7 @@ export default function RegisterPageStep2() {
   const onSubmit = (data: RegisterStep2Values) => {
     console.log('Данные шага 1:', data)
     // TODO: сделать сохранение данных шага в slice, когда будет готов сам слайс
-   navigate('step-3')
+    navigate('step-3')
   }
   return (
     <div className={styles.page}>
@@ -44,7 +43,18 @@ export default function RegisterPageStep2() {
         {/* Левая колонка — форма */}
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-            <AvatarUpload />
+            <Controller
+              name="avatar"
+              control={control}
+              render={({ field }) => (
+                <AvatarUpload
+                  error={errors.avatar?.message}
+                  {...register('avatar')}
+                  onChange={(file) => field.onChange(file)}
+                />
+              )}
+            />
+
             <div className={styles.field}>
               <label htmlFor="name" className={styles.label}>
                 Имя
@@ -139,19 +149,28 @@ export default function RegisterPageStep2() {
                     labelMargin={8}
                     height={48}
                     itemMargin={16}
-                    mode='multipleSub'
+                    mode="multipleSub"
                   />
                 )}
               />
             </div>
-            <Button
-              variant="primary"
-              type="submit"
-              disabled={!isValid}
-              className={styles.submitButton}
-            >
-              Далее
-            </Button>
+            <div className={styles.wrapperfield}>
+              <Button
+                onClick={() => navigate(-1)}
+                variant="secondary"
+                className={styles.submitButton}
+              >
+                Назад
+              </Button>
+              <Button
+                variant="primary"
+                type="submit"
+                disabled={!isValid}
+                className={styles.submitButton}
+              >
+                Далее
+              </Button>
+            </div>
           </form>
         </div>
         <div className={styles.welcomeColumn}>

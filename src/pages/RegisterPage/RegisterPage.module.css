@@ -88,15 +88,12 @@
   flex: 1 1 50%;
   background-color: var(--color-bg);
   max-width: 556px;
-  max-height: 692px;
   border-radius: 8px;
-
 }
 
 .welcomeColumn {
   flex: 1 1 50%;
   max-width: 556px;
-  max-height: 692px;
   display: flex;
   flex-direction: column;
   justify-content: center;

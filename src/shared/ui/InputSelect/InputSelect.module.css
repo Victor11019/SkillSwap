@@ -24,10 +24,6 @@
   z-index: 100;
 }
 
-/* .input:focus {
-  border-color: var(--color-primary);
-} */
-
 .input:disabled {
   background: var(--color-bg-muted);
   cursor: not-allowed;
