@@ -11,6 +11,9 @@ import styles from './Header.module.css'
 import { SkillsFlyout } from '@/shared/ui/SkillsFlyout'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { setSearch } from '@/widgets/Filters/FiltersSlice'
+// #90: панель уведомлений по колокольчику
+import { NotificationsPanel } from '@/widgets/NotificationsPanel'
+import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
 
 const SEARCH_DEBOUNCE_MS = 400
 
@@ -28,6 +31,10 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
 
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false)
   const anchorRef = useRef<HTMLAnchorElement>(null)
+
+  // #90: панель уведомлений по колокольчику
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const notificationsAnchorRef = useRef<HTMLButtonElement>(null)
 
   // локальный текст инпута — обновляется сразу при вводе,
   // а в стор (и дальше в фильтрацию каталога) улетает с задержкой
@@ -67,9 +74,9 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
   const handleRegisterClick = () => {
     navigate(ROUTES.REGISTER)
   }
-  // временная заглушка. до реализации панели уведомлений
+  // #90: было временной заглушкой (console.log) — теперь открывает NotificationsPanel
   const handleNotificationsClick = () => {
-    console.log('уведомления')
+    setIsNotificationsOpen((open) => !open)
   }
 
   const handleFavoritesClick = () => {
@@ -109,6 +116,7 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
             <div className={styles.user}>
               <button
                 type="button"
+                ref={notificationsAnchorRef}
                 className={styles.notificationButton}
                 onClick={handleNotificationsClick}
                 aria-label="Уведомления"
@@ -162,6 +170,15 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
           anchorRef={anchorRef}
           placement="under-header"
         />
+        {/* #90: панель уведомлений, открывается по колокольчику выше */}
+        {isAuthenticated && (
+          <NotificationsPanel
+            isOpen={isNotificationsOpen}
+            onClose={() => setIsNotificationsOpen(false)}
+            anchorRef={notificationsAnchorRef}
+            userId={ensureMockAuthUser().id}
+          />
+        )}
       </div>
     </header>
   )
