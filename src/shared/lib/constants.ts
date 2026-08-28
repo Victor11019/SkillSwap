@@ -28,6 +28,7 @@ export const SKILL_CATEGORIES = [
 
 export const LOCAL_STORAGE_KEYS = {
   AUTH_USER: 'skillswap_auth_user',
+  REAL_AUTH: 'skillswap_real_auth',
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   NOTIFICATIONS: 'skillswap_notifications',
