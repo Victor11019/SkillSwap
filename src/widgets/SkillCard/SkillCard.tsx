@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 
 import type { Skill } from '@/entities/skill/model/types'
 import type { User } from '@/entities/user/model/types'
-import { CATEGORIES } from '@/shared/lib/categories'
+import { getCategoryBySubcategory } from '@/shared/lib/categories'
 import { ROUTES } from '@/shared/lib/constants'
 import { AuthorBlock } from '@/widgets/AuthorBlock'
 import { SkillTag } from '@/shared/ui/SkillTag'
@@ -18,11 +18,6 @@ interface SkillCardProps {
   isFavorite?: boolean
   onFavoriteClick?: () => void
 }
-
-const getCategoryBySubcategory = (subcategory: string) =>
-  CATEGORIES.find((category) =>
-    category.subcategories.some((item) => item.key === subcategory)
-  )?.key
 
 export function SkillCard({
   skill,

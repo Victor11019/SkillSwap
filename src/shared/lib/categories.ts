@@ -89,3 +89,9 @@ type CategoryItem = typeof CATEGORIES[number]
 
 export type CategoryKey = CategoryItem['key']
 export type SubcategoryKey = CategoryItem['subcategories'][number]['key']
+
+/** Находит родительскую категорию по ключу подкатегории (используется для цвета тега) */
+export const getCategoryBySubcategory = (subcategory: string): CategoryKey | undefined =>
+  CATEGORIES.find((category) =>
+    category.subcategories.some((item) => item.key === subcategory)
+  )?.key

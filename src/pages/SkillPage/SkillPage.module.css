@@ -1,0 +1,203 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 36px;
+  background-color: var(--color-bg-secondary);
+  min-height: 100%;
+}
+
+.pageInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.status {
+  color: var(--color-text-secondary);
+}
+
+/* Раньше автор и контент были одной .card с разделительной линией —
+   в макете это два отдельных блока рядом, с зазором между ними */
+.cards {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.authorCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 324px;
+  flex-shrink: 0;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.authorSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.authorSectionTitle {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.authorTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.contentCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.category {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Текст+кнопка слева, галерея справа — как в макете, а не колонкой друг под другом */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  align-items: start;
+  gap: var(--space-xl);
+}
+
+.textColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+.proposeButton {
+  align-self: flex-start;
+}
+
+.gallery {
+  min-width: 0;
+}
+
+/* «Похожие предложения»: карусель, а не статичная сетка (см. #72) —
+   переиспользуем CardSection в другом месте нельзя, им же пользуется каталог */
+.similarSection {
+  position: relative;
+}
+
+.similarHeader {
+  margin-bottom: var(--space-lg);
+}
+
+.similarTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.similarViewport {
+  overflow: hidden;
+}
+
+.similarContainer {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.similarSlide {
+  flex: 0 0 auto;
+}
+
+.similarNav {
+  position: absolute;
+  top: calc(50% + var(--space-lg) / 2);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.similarNavPrev {
+  left: calc(var(--space-lg) * -1);
+}
+
+.similarNavNext {
+  right: calc(var(--space-lg) * -1);
+}
+
+@media (width <= 768px) {
+  .cards {
+    flex-direction: column;
+  }
+
+  .authorCard {
+    width: 100%;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .similarNavPrev,
+  .similarNavNext {
+    display: none;
+  }
+}
