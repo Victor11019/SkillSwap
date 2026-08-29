@@ -1,0 +1,32 @@
+.avatarWrapper {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.imageButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.previewImage,
+.uploadIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+.addIcon {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}

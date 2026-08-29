@@ -2,26 +2,10 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import { registerStep1Schema, type RegisterStep1Values } from '@/shared/lib/validation';
-import { ROUTES } from '@/shared/lib/constants';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
-import { Logo } from '@/shared/ui/Logo';
 import styles from './RegisterPage.module.css';
 
-/**
- * Страница регистрации, шаг 1.
- *
- * Содержит форму с email и паролем, валидацию через yup + react-hook-form.
- * Структура:
- * - Верхняя строка: логотип (слева), крестик (справа)
- * - Отдельная строка: "Шаг 1 из 3" по центру
- * - Две колонки:
- *   - Левая: форма (кнопки соцсетей, поля, кнопка "Далее")
- *   - Правая: приветствие с картинкой
- *
- * Валидация: registerStep1Schema (email + password), кастомные сообщения об ошибках.
- * При валидной форме кнопка "Далее" активируется, по сабмиту происходит переход на шаг 2 (пока заглушка).
- */
 export default function RegisterPageStep1() {
   const navigate = useNavigate();
 
@@ -36,34 +20,12 @@ export default function RegisterPageStep1() {
 
   const onSubmit = (data: RegisterStep1Values) => {
     console.log('Данные шага 1:', data);
-    // TODO: заменить на реальный переход, когда появится страница шага 2
-    alert('Переход на шаг 2 (заглушка)');
-  };
-
-  const handleClose = () => {
-    navigate(ROUTES.HOME);
+    // TODO: сделать слайс для сохранения данных шага
+    navigate('step-2');
   };
 
   return (
     <div className={styles.page}>
-      {/* Верхняя строка: логотип и крестик */}
-      <div className={styles.topBar}>
-        <Logo />
-        <button className={styles.closeButton} onClick={handleClose} aria-label="Закрыть">
-         Закрыть ✕
-        </button>
-      </div>
-
-
-      <div className={styles.stepWrapper}>
-        <p className={styles.step}>Шаг 1 из 3</p>
-        <div className={styles.indicator}>
-          <div className={`${styles.stepPicture} ${styles.active}`}></div>
-          <div className={styles.stepPicture}></div>
-          <div className={styles.stepPicture}></div>
-        </div>
-      </div>
-
 
       {/* Две колонки */}
       <div className={styles.columns}>

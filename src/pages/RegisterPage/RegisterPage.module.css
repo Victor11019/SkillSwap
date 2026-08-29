@@ -25,11 +25,11 @@
   color: var(--color-text);
   transition: color 0.2s;
   padding: 0;
-  background-color: var(--color-bg); 
+  background-color: var(--color-bg);
   border-radius: 8px;
   width: 147px;
   height: 48px;
-  
+
 }
 
 .closeButton:hover {
@@ -51,7 +51,7 @@
 
 .step {
   font-size: var(--font-size-lg);
-  color: var(--color-text); 
+  color: var(--color-text);
   margin: 0;
 }
 
@@ -88,15 +88,12 @@
   flex: 1 1 50%;
   background-color: var(--color-bg);
   max-width: 556px;
-  max-height: 692px;
   border-radius: 8px;
-
 }
 
 .welcomeColumn {
   flex: 1 1 50%;
   max-width: 556px;
-  max-height: 692px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -173,10 +170,17 @@
   right: 0;
 }
 
+.wrapperfield {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
 .field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 
 .label {

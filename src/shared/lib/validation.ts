@@ -101,6 +101,17 @@ export const subcategoriesCanToLearnSchema = yup
     }
   )
 
+export const avatarSchema = yup
+  .mixed<File>()
+  .required('Пожалуйста, загрузите аватар')
+  .test('is-file', 'Значение должно быть файлом', (value) => value instanceof File)
+  .test('file-size', 'Файл не должен быть больше 5 МБ', (value) =>
+    value?.size <= 5 * 1024 * 1024
+  )
+  .test('file-type', 'Только изображения', (value) =>
+    ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(value?.type ?? '')
+  )
+
 export const categorySchema = yup
   .mixed<CategoryKey>()
   .oneOf(CATEGORY_KEYS, 'Выберите категорию')
@@ -149,6 +160,7 @@ export type RegisterStep1Values = yup.InferType<typeof registerStep1Schema>
 
 /** Регистрация, шаг 2: имя, дата рождения, пол, город, «хочу научиться» */
 export const registerStep2Schema = yup.object({
+  avatar: avatarSchema,
   name: nameSchema,
   birthDate: birthDateSchema,
   gender: genderSchema,
