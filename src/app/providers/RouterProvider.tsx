@@ -7,7 +7,7 @@ import styles from './RouterProvider.module.css'
 import { PrivateRoute } from '../PrivateRoute'
 import { AuthLayout } from '@/widgets/AuthLayout'
 import { fetchUserById } from '@/api/users'
-import { AUTH_CHANGED_EVENT, getAuthUser } from '@/features/auth/model/authUtils'
+import { AUTH_CHANGED_EVENT, getAuthUser, isRealAuth } from '@/features/auth/model/authUtils'
 import type { User } from '@/entities/user/model/types'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
@@ -45,7 +45,7 @@ export function AppRouter() {
   const syncAuthUser = async () => {
     const authUser = getAuthUser()
 
-    if (!authUser) {
+    if (!authUser || !isRealAuth()) {
       setUser(null)
       return
     }
