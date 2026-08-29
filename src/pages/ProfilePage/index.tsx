@@ -6,6 +6,7 @@ import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
 import { PersonalDataForm } from './PersonalDataForm'
 import { IncomingRequests } from './IncomingRequests'
 import { MySkills } from './MySkills'
+import { MyExchanges } from './MyExchanges'
 import requestIcon from './icons/request.svg'
 import messageIcon from './icons/message-text.svg'
 import likeIcon from './icons/like.svg'
@@ -13,7 +14,7 @@ import ideaIcon from './icons/idea.svg'
 import userIcon from './icons/user.svg'
 import styles from './ProfilePage.module.css'
 
-type TabKey = 'requests' | 'personalData' | 'mySkills'
+type TabKey = 'requests' | 'personalData' | 'mySkills' | 'myExchanges'
 
 type SidebarItem = {
   label: string
@@ -21,12 +22,12 @@ type SidebarItem = {
   tabKey?: TabKey
 }
 
-// «Мои обмены», «Избранное» по-прежнему не реализуются даже
+// «Избранное» по-прежнему не реализуются даже
 // как заглушки с логикой — только статичный пункт меню (см. кикофф,
-// «Открытые вопросы»). «Заявки» и «Личные данные» и «Мои навыки» — уже рабочие вкладки.
+// «Открытые вопросы»). «Заявки» и «Личные данные» и «Мои навыки» «Мои обмены», — уже рабочие вкладки.
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { label: 'Заявки', icon: requestIcon, tabKey: 'requests' },
-  { label: 'Мои обмены', icon: messageIcon },
+  { label: 'Мои обмены', icon: messageIcon, tabKey: 'myExchanges' },
   { label: 'Избранное', icon: likeIcon },
   { label: 'Мои навыки', icon: ideaIcon, tabKey: 'mySkills' },
   { label: 'Личные данные', icon: userIcon, tabKey: 'personalData' },
@@ -89,6 +90,7 @@ export default function ProfilePage() {
           )}
           {user && activeTab === 'requests' && <IncomingRequests user={user} />}
           {user && activeTab === 'mySkills' && <MySkills user={user} />}
+          {user && activeTab === 'myExchanges' && <MyExchanges user={user} />}
         </section>
       </div>
     </main>
