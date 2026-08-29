@@ -17,6 +17,8 @@ import styles from './SkillPage.module.css'
 import { Gallery } from '@/widgets/Gallery'
 import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
 import { toggleFavorite, applyFavoriteOverride } from '@/entities/user/model/favoriteOverrides'
+// #90: уведомление автору навыка по клику «Предложить обмен»
+import { createNotification } from '@/entities/notification/model/notifications'
 import shareIcon from './share.svg'
 import moreIcon from './more.svg'
 
@@ -102,6 +104,9 @@ export default function SkillPage() {
 
   const handleProposeClick = () => {
     // моковый обмен: реального подтверждения от второго участника не будет
+    // #90: плюс уведомление автору навыка, чтобы он увидел предложение в панели уведомлений
+    if (!skill || !currentUser) return
+    createNotification(skill.authorId, `${currentUser.name} предложил(а) обмен на «${skill.title}»`, skill.id)
     setToastMessage('Предложение отправлено')
   }
 
