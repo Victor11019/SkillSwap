@@ -1,6 +1,15 @@
 import type { AuthUser } from '@/shared/types'
 import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
 
+/** событие синхронизации состояния авторизации
+ */
+export const AUTH_CHANGED_EVENT = 'auth-changed'
+
+/** ф-я уведомляет об изменении пользователя в localStorage */
+function notifyAuthChanged(): void {
+  window.dispatchEvent(new Event(AUTH_CHANGED_EVENT))
+}
+
 /** Читает текущего авторизованного пользователя из localStorage */
 export function getAuthUser(): AuthUser | null {
   try {
@@ -19,8 +28,12 @@ export function isRealAuth(): boolean {
 /** Сохраняет пользователя и mock-токен в localStorage */
 export function saveAuthUser(user: Omit<AuthUser, 'token'>): AuthUser {
   const authUser: AuthUser = { ...user, token: 'mock_token_' + user.id }
+
   localStorage.setItem(LOCAL_STORAGE_KEYS.AUTH_USER, JSON.stringify(authUser))
   localStorage.setItem(LOCAL_STORAGE_KEYS.REAL_AUTH, 'true')
+
+  notifyAuthChanged()
+
   return authUser
 }
 
@@ -28,6 +41,8 @@ export function saveAuthUser(user: Omit<AuthUser, 'token'>): AuthUser {
 export function clearAuthUser(): void {
   localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
   localStorage.removeItem(LOCAL_STORAGE_KEYS.REAL_AUTH)
+
+  notifyAuthChanged()
 }
 
 const MOCK_CURRENT_USER_ID = 'user-1'
@@ -50,6 +65,8 @@ export function ensureMockAuthUser(): AuthUser {
   }
 
   localStorage.setItem(LOCAL_STORAGE_KEYS.AUTH_USER, JSON.stringify(mockUser))
+
+  notifyAuthChanged()
 
   return mockUser
 }
