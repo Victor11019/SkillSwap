@@ -5,6 +5,7 @@ import type { User } from '@/entities/user/model/types'
 import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
 import { PersonalDataForm } from './PersonalDataForm'
 import { IncomingRequests } from './IncomingRequests'
+import { MySkills } from './MySkills'
 import requestIcon from './icons/request.svg'
 import messageIcon from './icons/message-text.svg'
 import likeIcon from './icons/like.svg'
@@ -12,7 +13,7 @@ import ideaIcon from './icons/idea.svg'
 import userIcon from './icons/user.svg'
 import styles from './ProfilePage.module.css'
 
-type TabKey = 'requests' | 'personalData'
+type TabKey = 'requests' | 'personalData' | 'mySkills'
 
 type SidebarItem = {
   label: string
@@ -20,14 +21,14 @@ type SidebarItem = {
   tabKey?: TabKey
 }
 
-// «Мои обмены», «Избранное» и «Мои навыки» по-прежнему не реализуются даже
+// «Мои обмены», «Избранное» по-прежнему не реализуются даже
 // как заглушки с логикой — только статичный пункт меню (см. кикофф,
-// «Открытые вопросы»). «Заявки» и «Личные данные» — уже рабочие вкладки.
+// «Открытые вопросы»). «Заявки» и «Личные данные» и «Мои навыки» — уже рабочие вкладки.
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { label: 'Заявки', icon: requestIcon, tabKey: 'requests' },
   { label: 'Мои обмены', icon: messageIcon },
   { label: 'Избранное', icon: likeIcon },
-  { label: 'Мои навыки', icon: ideaIcon },
+  { label: 'Мои навыки', icon: ideaIcon, tabKey: 'mySkills' },
   { label: 'Личные данные', icon: userIcon, tabKey: 'personalData' },
 ]
 
@@ -60,11 +61,17 @@ export default function ProfilePage() {
               {SIDEBAR_ITEMS.map((item) => (
                 <li
                   key={item.label}
-                  className={item.tabKey === activeTab ? styles.sidebarItemActive : styles.sidebarItem}
+                  className={
+                    item.tabKey === activeTab ? styles.sidebarItemActive : styles.sidebarItem
+                  }
                   role={item.tabKey ? 'button' : undefined}
                   tabIndex={item.tabKey ? 0 : undefined}
                   onClick={item.tabKey ? () => setActiveTab(item.tabKey as TabKey) : undefined}
-                  onKeyDown={item.tabKey ? (event) => handleTabKeyDown(event, item.tabKey as TabKey) : undefined}
+                  onKeyDown={
+                    item.tabKey
+                      ? (event) => handleTabKeyDown(event, item.tabKey as TabKey)
+                      : undefined
+                  }
                 >
                   <img src={item.icon} alt="" className={styles.sidebarIcon} />
                   {item.label}
@@ -77,8 +84,11 @@ export default function ProfilePage() {
         <section className={styles.content}>
           {isLoading && <p>Загрузка...</p>}
           {!isLoading && !user && <p>Не удалось загрузить профиль</p>}
-          {user && activeTab === 'personalData' && <PersonalDataForm user={user} onSaved={setUser} />}
+          {user && activeTab === 'personalData' && (
+            <PersonalDataForm user={user} onSaved={setUser} />
+          )}
           {user && activeTab === 'requests' && <IncomingRequests user={user} />}
+          {user && activeTab === 'mySkills' && <MySkills user={user} />}
         </section>
       </div>
     </main>
