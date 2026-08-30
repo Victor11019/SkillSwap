@@ -2,12 +2,16 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import { registerStep1Schema, type RegisterStep1Values } from '@/shared/lib/validation';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { setStep1 } from './model/registrationSlice';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
 import styles from './RegisterPage.module.css';
 
 export default function RegisterPageStep1() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const savedStep1 = useAppSelector((state) => state.registration.step1);
 
   const {
     register,
@@ -16,11 +20,11 @@ export default function RegisterPageStep1() {
   } = useForm<RegisterStep1Values>({
     resolver: yupResolver(registerStep1Schema),
     mode: 'onChange',
+    defaultValues: savedStep1 ?? undefined,
   });
 
   const onSubmit = (data: RegisterStep1Values) => {
-    console.log('Данные шага 1:', data);
-    // TODO: сделать слайс для сохранения данных шага
+    dispatch(setStep1(data));
     navigate('step-2');
   };
 
