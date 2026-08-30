@@ -105,6 +105,7 @@ export function MyExchanges({ user }: MyExchangesProps) {
     <>
       <h2>Исходящие заявки</h2>
 
+      {outgoingRequests.length === 0 && <p>Исходящих заявок нет</p>}
       {outgoingRequests.map((request) => (
         <div key={request.id}>
           <p>{request.skillTitle}</p>
@@ -115,6 +116,7 @@ export function MyExchanges({ user }: MyExchangesProps) {
 
       <h2>Активные обмены</h2>
 
+      {activeExchanges.length === 0 && <p>Активных обменов нет</p>}
       {activeExchanges.map((request) => (
         <div key={request.id}>
           <p>{request.skillTitle}</p>
