@@ -1,19 +1,32 @@
 import { isRealAuth } from '@/features/auth/model/authUtils'
-import { FC, ReactElement } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
+import { ROUTES } from '@/shared/lib/constants'
+import type { FC, ReactElement } from 'react'
+import { Navigate, useLocation, type Location } from 'react-router-dom'
 
 interface PrivateRouteProps {
   onlyUnAuth?: boolean
   children: ReactElement
 }
 
+type RouteState = {
+  from?: Location
+}
+
+function getReturnPath(from?: Location): string {
+  return from ? `${from.pathname}${from.search}${from.hash}` : ROUTES.HOME
+}
+
 export const PrivateRoute: FC<PrivateRouteProps> = ({ onlyUnAuth = false, children }) => {
   const location = useLocation()
+
   if (!onlyUnAuth && !isRealAuth()) {
-    return <Navigate to="/login" state={{ from: location }} replace />
+    return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />
   }
+
   if (onlyUnAuth && isRealAuth()) {
-    return <Navigate to={(location.state as { from?: Location })?.from?.pathname || '/'} replace />
+    const from = (location.state as RouteState | null)?.from
+    return <Navigate to={getReturnPath(from)} replace />
   }
+
   return children
 }

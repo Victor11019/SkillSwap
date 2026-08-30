@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants'
 import { Logo } from '@/shared/ui/Logo'
 import { Input } from '@/shared/ui/Input'
@@ -26,6 +26,7 @@ type HeaderProps = {
 
 export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useAppDispatch()
   const reduxSearch = useAppSelector((state) => state.filters.search)
 
@@ -69,7 +70,7 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
     setIsFlyoutOpen((open) => !open)
   }
   const handleLoginClick = () => {
-    navigate(ROUTES.LOGIN)
+    navigate(ROUTES.LOGIN, { state: { from: location } })
   }
   const handleRegisterClick = () => {
     navigate(ROUTES.REGISTER)
