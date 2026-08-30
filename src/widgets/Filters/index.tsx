@@ -13,7 +13,7 @@ export function Filters() {
       <TypeFilter />
       <CategoryFilter />
       <GenderFilter />
-      <CityFilter />
+      <CityFilter direction='column'/>
       <SortSkills />
     </div>
   )
