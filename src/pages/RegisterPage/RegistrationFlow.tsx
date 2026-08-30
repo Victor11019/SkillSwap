@@ -6,7 +6,6 @@ export default function RegistrationFlow() {
   let currentStep: 1 | 2 | 3 = 1
   if (pathname.endsWith('step-2')) currentStep = 2
   else if (pathname.endsWith('step-3')) currentStep = 3
-  //TODO сделать логику шагов через слайс. Через роутер не надежно
   return (
     <div className={styles.container}>
       <div className={styles.progressWrapper}>

@@ -5,6 +5,9 @@ import { registerStep2Schema, type RegisterStep2Values } from '@/shared/lib/vali
 
 import { birthDateValueToDate, dateToBirthDateValue } from '@/shared/lib/helpers'
 
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { setStep2 } from './model/registrationSlice'
+
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import { AvatarUpload } from '@/shared/ui/AvatarUpload'
@@ -21,6 +24,8 @@ import styles from './RegisterPage.module.css'
 
 export default function RegisterPageStep2() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const savedStep2 = useAppSelector((state) => state.registration.step2)
 
   const {
     register,
@@ -30,11 +35,11 @@ export default function RegisterPageStep2() {
   } = useForm<RegisterStep2Values>({
     resolver: yupResolver(registerStep2Schema),
     mode: 'onChange',
+    defaultValues: savedStep2 ?? undefined,
   })
 
   const onSubmit = (data: RegisterStep2Values) => {
-    console.log('Данные шага 1:', data)
-    // TODO: сделать сохранение данных шага в slice, когда будет готов сам слайс
+    dispatch(setStep2(data))
     navigate('step-3')
   }
   return (
