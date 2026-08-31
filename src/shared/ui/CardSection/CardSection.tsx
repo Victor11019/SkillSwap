@@ -11,6 +11,7 @@ interface CardSectionProps {
     author: User;
     isFavorite?: boolean;
     onFavoriteClick?: () => void;
+    requestSenderName?: string;
   }>;
   children?: React.ReactNode;
   cardQuantity?: number;
@@ -33,13 +34,14 @@ export const CardSection = ({
         {children}
       </div>
       <div className={styles.cardContainer}>
-        {displayedCards.map(({ skill, author, isFavorite, onFavoriteClick }) => (
+        {displayedCards.map(({ skill, author, isFavorite, onFavoriteClick, requestSenderName }) => (
           <div key={skill.id}>
             <SkillCard
               skill={skill}
               author={author}
               isFavorite={isFavorite}
               onFavoriteClick={onFavoriteClick}
+              requestSenderName={requestSenderName}
             />
           </div>
         ))}
@@ -47,7 +49,6 @@ export const CardSection = ({
     </section>
   );
 };
-
 
 //Предыдущий код для сравнения (можно удалить потом)
 // interface CardSectionProps {
@@ -57,14 +58,12 @@ export const CardSection = ({
 //   cardQuantity: number
 // }
 
-
 // export const CardSection = ({
 //   title,
 //   cardList,
 //   children,
 //   cardQuantity,
 // }: CardSectionProps) => {
-
 
 //   return (
 //     <section className={styles.section}>
