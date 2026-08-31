@@ -13,9 +13,6 @@ import type { User } from '@/entities/user/model/types'
 import type { Skill } from '@/entities/skill/model/types'
 import { useCatalogPagination } from './model/useCatalogPagination'
 import { getIncomingRequests } from '@/entities/request/model/requests'
-import { RequestBanner } from '@/widgets/SkillCard/RequestBanner'
-import { ROUTES } from '@/shared/lib/constants'
-import { useNavigate } from 'react-router-dom'
 
 // временный стаб для секций, которые пока не подключены к реальным данным
 // (Популярное / Новое / Рекомендуем — отдельная задача, вне рамок #96)
@@ -118,12 +115,20 @@ export default function CatalogPage() {
 
     Promise.all(
       pendingRequests.map(async (request) => {
-        const sender = await fetchUserById(request.fromUserId)
+        try {
+          const sender = await fetchUserById(request.fromUserId)
 
-        return {
-          id: request.id,
-          senderName: sender?.name.split(' ')[0] ?? 'Пользователь',
-          skillId: request.skillId,
+          return {
+            id: request.id,
+            senderName: sender?.name.split(' ')[0] ?? 'Пользователь',
+            skillId: request.skillId,
+          }
+        } catch {
+          return {
+            id: request.id,
+            senderName: 'Пользователь',
+            skillId: request.skillId,
+          }
         }
       }),
     ).then(setRequestBanners)
@@ -141,6 +146,7 @@ export default function CatalogPage() {
     author,
     isFavorite: currentUser?.favoriteIds.includes(skill.id) ?? false,
     onFavoriteClick: () => handleFavoriteClick(skill.id),
+    requestSenderName: requestBanners.find((request) => request.skillId === skill.id)?.senderName,
   }))
 
   // ИЗМЕНЕНО: для заглушек тоже формируем массив с isFavorite и onFavoriteClick (пока неактивны)
@@ -155,16 +161,6 @@ export default function CatalogPage() {
       <main className={styles.main}>
         <aside className={styles.aside}>
           <Filters />
-
-          {requestBanners.map((banner) => (
-            <RequestBanner
-              key={banner.id}
-              senderName={banner.senderName}
-              onDetailsClick={() => {
-                navigate(ROUTES.SKILL.replace(':id', banner.skillId))
-              }}
-            />
-          ))}
         </aside>
         <div className={styles.sectionContainer}>
           <div className={styles.catalogResults}>
