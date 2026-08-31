@@ -148,7 +148,6 @@ export const skillDescriptionSchema = yup
 /** Логин */
 export const loginSchema = yup.object({
   email: emailSchema,
-  password: passwordSchema,
 })
 export type LoginFormValues = yup.InferType<typeof loginSchema>
 

@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState, useEffect, useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { fetchSkillById } from '@/api/skills'
@@ -15,7 +15,8 @@ import { Like } from '@/shared/ui/Like'
 import { Toast } from '@/shared/ui/Toast'
 import styles from './SkillPage.module.css'
 import { Gallery } from '@/widgets/Gallery'
-import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
+import { ensureMockAuthUser, isRealAuth } from '@/features/auth/model/authUtils'
+import { ROUTES } from '@/shared/lib/constants'
 import { toggleFavorite, applyFavoriteOverride } from '@/entities/user/model/favoriteOverrides'
 // #90: уведомление автору навыка по клику «Предложить обмен»
 import { createNotification } from '@/entities/notification/model/notifications'
@@ -24,6 +25,8 @@ import moreIcon from './more.svg'
 
 export default function SkillPage() {
   const { id } = useParams()
+  const location = useLocation()
+  const navigate = useNavigate()
 
   const [skill, setSkill] = useState<Skill | null>(null)
   const [skillLoading, setSkillLoading] = useState(true)
@@ -103,6 +106,11 @@ export default function SkillPage() {
   }
 
   const handleProposeClick = () => {
+    if (!isRealAuth()) {
+      navigate(ROUTES.LOGIN, { state: { from: location } })
+      return
+    }
+
     // моковый обмен: реального подтверждения от второго участника не будет
     // #90: плюс уведомление автору навыка, чтобы он увидел предложение в панели уведомлений
     if (!skill || !currentUser) return

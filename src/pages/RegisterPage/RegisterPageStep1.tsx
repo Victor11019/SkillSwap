@@ -1,7 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { registerStep1Schema, type RegisterStep1Values } from '@/shared/lib/validation';
+import { ROUTES } from '@/shared/lib/constants';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setStep1 } from './model/registrationSlice';
 import { Button } from '@/shared/ui/Button';
@@ -78,6 +79,13 @@ export default function RegisterPageStep1() {
             >
               Далее
             </Button>
+
+            <p className={styles.authSwitch}>
+              Уже есть аккаунт?{' '}
+              <Link to={ROUTES.LOGIN} className={styles.authLink}>
+                Войти
+              </Link>
+            </p>
           </form>
         </div>
 

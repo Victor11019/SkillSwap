@@ -49,3 +49,10 @@ export async function fetchUserById(id: string): Promise<User | undefined> {
   const users = await fetchAllUsers()
   return users.find((user) => user.id === id)
 }
+
+export async function fetchUserByEmail(email: string): Promise<User | undefined> {
+  const normalizedEmail = email.trim().toLowerCase()
+  const users = await fetchAllUsers()
+
+  return users.find((user) => user.email.trim().toLowerCase() === normalizedEmail)
+}
