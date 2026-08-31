@@ -225,3 +225,22 @@
   font-size: var(--font-size-sm);
   text-align: center;
 }
+
+/* Шаг 3 - без второй колонки с иллюстрацией, форма сама по себе */
+.step3Form {
+  width: 100%;
+  max-width: 556px;
+  background-color: var(--color-bg);
+  border-radius: 8px;
+  padding: var(--space-lg);
+}
+
+.previewActions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.previewActions > * {
+  flex: 1;
+}
