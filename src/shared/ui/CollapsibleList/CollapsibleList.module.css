@@ -1,0 +1,29 @@
+.buttonExpanded {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 0;
+  background-color: var(--color-bg);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  color: var(--color-primary);
+  padding-right: 30px;
+  font-weight: 500;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  transform: translateY(-50%);
+  transition:
+    transform 0.2s ease-in-out,
+    margin-top 0.2s ease-in-out;
+}
+
+.arrow.open {
+  transform: translateY(-50%) rotate(180deg);
+}
