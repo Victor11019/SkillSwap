@@ -20,6 +20,8 @@ import { ROUTES } from '@/shared/lib/constants'
 import { toggleFavorite, applyFavoriteOverride } from '@/entities/user/model/favoriteOverrides'
 // #90: уведомление автору навыка по клику «Предложить обмен»
 import { createNotification } from '@/entities/notification/model/notifications'
+// #89: создание заявки на обмен + защита от повторной отправки
+import { createRequest, hasRequest } from '@/entities/request/model/requests'
 import shareIcon from './share.svg'
 import moreIcon from './more.svg'
 
@@ -39,6 +41,9 @@ export default function SkillPage() {
   const [similar, setSimilar] = useState<CatalogItem[]>([])
 
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+
+  // #89: уже отправленная заявка на этот навык от текущего пользователя
+  const [hasProposed, setHasProposed] = useState(false)
 
   const [similarRef, similarApi] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
@@ -94,6 +99,12 @@ export default function SkillPage() {
     })
   }, [skill])
 
+  // #89: если заявка на этот навык уже отправлена — кнопка сразу неактивна
+  useEffect(() => {
+    if (!skill || !currentUser) return
+    setHasProposed(hasRequest(skill.id, currentUser.id))
+  }, [skill, currentUser])
+
   const handleFavoriteClick = () => {
     if (!currentUser || !skill) return
     const updatedFavoriteIds = toggleFavorite(currentUser.id, skill.id, currentUser.favoriteIds)
@@ -111,9 +122,15 @@ export default function SkillPage() {
       return
     }
 
+    if (!skill || !currentUser) return
+    // #89: повторный клик (например, второй таб) не создаёт вторую заявку
+    if (hasRequest(skill.id, currentUser.id)) return
+
+    createRequest(skill.id, currentUser.id, skill.authorId)
+    setHasProposed(true)
+
     // моковый обмен: реального подтверждения от второго участника не будет
     // #90: плюс уведомление автору навыка, чтобы он увидел предложение в панели уведомлений
-    if (!skill || !currentUser) return
     createNotification(skill.authorId, `${currentUser.name} предложил(а) обмен на «${skill.title}»`, skill.id)
     setToastMessage('Предложение отправлено')
   }
@@ -217,8 +234,33 @@ export default function SkillPage() {
               <div className={styles.textColumn}>
                 <p className={styles.description}>{skill.description}</p>
 
-                <Button variant="primary" className={styles.proposeButton} onClick={handleProposeClick}>
-                  Предложить обмен
+                {/* #89: после отправки заявки кнопка неактивна и показывает статус */}
+                <Button
+                  variant={hasProposed ? 'secondary' : 'primary'}
+                  className={styles.proposeButton}
+                  onClick={handleProposeClick}
+                  disabled={hasProposed}
+                >
+                  {hasProposed && (
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
+                      <path
+                        d="M8 4.5V8L10.5 9.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                  {hasProposed ? 'Обмен предложен' : 'Предложить обмен'}
                 </Button>
               </div>
 
