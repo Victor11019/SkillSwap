@@ -26,7 +26,7 @@ export default function RegisterPageStep1() {
 
   const onSubmit = (data: RegisterStep1Values) => {
     dispatch(setStep1(data));
-    navigate('step-2');
+    navigate('../step-2');
   };
 
   return (
