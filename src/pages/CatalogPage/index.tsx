@@ -77,55 +77,62 @@ const stubSkills: Skill[] = [
   },
   {
     id: 'skill-5',
-    title: 'Управление командой: базовые практики',
-    description:
-      'Как ставить задачи, давать обратную связь, мотивировать и выстраивать процессы в команде.',
-    subcategory: 'team-management',
-    tags: ['управление', 'команда', 'менеджмент', 'эффективность'],
-    images: ['/imgSkills/skill-1/skill-1-1.png', '/imgSkills/skill-1/skill-1-2.png'],
+    title: 'Основы фотографии: свет и композиция',
+    description: 'Как работать со светом, строить композицию кадра, базовые настройки камеры.',
+    subcategory: 'photography',
+    tags: ['фотография', 'свет', 'композиция', 'камера'],
+    images: ['/imgSkills/skill-5/skill-5-1.png', '/imgSkills/skill-5/skill-5-2.png'],
     authorId: 'user-1',
-    createdAt: '2024-08-10T10:00:00Z',
+    createdAt: '2024-08-14T11:20:00Z',
   },
   {
     id: 'skill-6',
-    title: 'Английский для путешествий',
-    description: 'Научу говорить на английском в поездках.',
-    subcategory: 'english',
-    tags: ['английский', 'путешествия'],
-    images: ['/imgSkills/skill-2/skill-2-1.png'],
+    title: 'Скорочтение и техники запоминания',
+    description:
+      'Приёмы скорочтения, концентрации и запоминания информации для эффективной учёбы и работы.',
+    subcategory: 'speed-reading',
+    tags: ['скорочтение', 'запоминание', 'обучение', 'продуктивность'],
+    images: ['/imgSkills/skill-6/skill-6-1.png', '/imgSkills/skill-6/skill-6-2.png'],
     authorId: 'user-1',
-    createdAt: '2024-08-12T10:00:00Z',
+    createdAt: '2024-08-15T16:45:00Z',
   },
   {
     id: 'skill-7',
-    title: 'Фотография на смартфон',
-    description: 'Как делать крутые кадры на телефон.',
-    subcategory: 'photography',
-    tags: ['фото', 'смартфон'],
-    images: ['/imgSkills/skill-3/skill-3-1.png'],
+    title: 'Таргетированная реклама: основы продвижения',
+    description:
+      'Как определить целевую аудиторию, подготовить рекламное объявление и оценить эффективность рекламной кампании.',
+    subcategory: 'marketing',
+    tags: ['маркетинг', 'реклама', 'таргетинг', 'продвижение'],
+    images: ['/imgSkills/skill-7/skill-7-1.png', '/imgSkills/skill-7/skill-7-2.png'],
     authorId: 'user-1',
-    createdAt: '2024-08-15T10:00:00Z',
+    createdAt: '2025-01-18T11:25:00Z',
   },
   {
     id: 'skill-8',
-    title: 'Йога для начинающих',
-    description: 'Базовые асаны и дыхательные практики.',
-    subcategory: 'yoga',
-    tags: ['йога', 'здоровье'],
-    images: ['/imgSkills/skill-4/skill-4-1.png'],
+    title: 'Личный бренд в социальных сетях',
+    description:
+      'Как определить своё позиционирование, оформить профиль и создавать контент, который помогает развивать личный бренд.',
+    subcategory: 'personal-brand',
+    tags: ['личный бренд', 'соцсети', 'позиционирование', 'контент'],
+    images: [
+      '/imgSkills/skill-8/skill-8-1.png',
+      '/imgSkills/skill-8/skill-8-2.png',
+      '/imgSkills/skill-8/skill-8-3.png',
+    ],
     authorId: 'user-1',
-    createdAt: '2024-08-18T10:00:00Z',
+    createdAt: '2024-10-03T15:40:00Z',
   },
   {
     id: 'skill-9',
-    title: 'Йога для начинающих',
-    description: 'Базовые асаны и дыхательные практики.',
-    subcategory: 'yoga',
-    tags: ['йога', 'здоровье'],
-    images: ['/imgSkills/skill-4/skill-4-1.png'],
+    title: 'Резюме, которое замечают рекрутеры',
+    description:
+      'Разбор структуры резюме, формулировок опыта и достижений, а также подготовка к первичному интервью.',
+    subcategory: 'resume',
+    tags: ['резюме', 'карьера', 'собеседование', 'поиск работы'],
+    images: ['/imgSkills/skill-9/skill-9-1.png', '/imgSkills/skill-9/skill-9-2.png'],
     authorId: 'user-1',
-    createdAt: '2024-08-18T10:00:00Z',
-  }
+    createdAt: '2026-02-14T09:10:00Z',
+  },
 ]
 
 // ИЗМЕНЕНО: заглушка теперь — массив данных, а не JSX-элементы
@@ -296,7 +303,7 @@ export default function CatalogPage() {
 
           {/* ИЗМЕНЕНО: используем stubCardListWithFavorites вместо stubCardList */}
           {!filteredSection && <>
-            <CardSection title="Популярное" cardList={stubCardListWithFavorites.sort((a, b) => a.author.likesCount - b.author.likesCount)} cardQuantity={quantity.popular}>
+            <CardSection title="Популярное" cardList={[...stubCardListWithFavorites].sort((a, b) => b.author.likesCount - a.author.likesCount)} cardQuantity={quantity.popular}>
               <Button variant="secondary" onClick={() => viewAllHandler('popular')}>
                 Смотреть все
                 <svg
@@ -314,7 +321,7 @@ export default function CatalogPage() {
               </Button>
             </CardSection>
 
-            <CardSection title="Новое" cardList={stubCardListWithFavorites.sort((a, b) => new Date(a.skill.createdAt).getTime() - new Date(b.skill.createdAt).getTime())} cardQuantity={quantity.new}>
+            <CardSection title="Новое" cardList={[...stubCardListWithFavorites].sort((a, b) => new Date(b.skill.createdAt).getTime() - new Date(a.skill.createdAt).getTime())} cardQuantity={quantity.new}>
               <Button variant="secondary" onClick={() => viewAllHandler('new')}>
                 Смотреть все
                 <svg
