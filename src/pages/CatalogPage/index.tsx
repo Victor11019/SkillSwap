@@ -106,6 +106,7 @@ export default function CatalogPage() {
     })
   }, [])
 
+  // ИЗМЕНЕНО: функция теперь принимает skillId напрямую (без замыканий)
   const handleFavoriteClick = (skillId: string) => {
     if (!currentUser) return
     const updatedFavoriteIds = toggleFavorite(currentUser.id, skillId, currentUser.favoriteIds)
@@ -113,18 +114,18 @@ export default function CatalogPage() {
   }
 
   // ИЗМЕНЕНО: cardList — массив данных с полями skill, author, isFavorite, onFavoriteClick
+   // ИЗМЕНЕНО: cardList — только данные, без onFavoriteClick (он теперь передаётся через пропс CardSection)
   const cardList = items.map(({ skill, author }) => ({
     skill,
     author,
     isFavorite: currentUser?.favoriteIds.includes(skill.id) ?? false,
-    onFavoriteClick: () => handleFavoriteClick(skill.id),
   }))
 
   // ИЗМЕНЕНО: для заглушек тоже формируем массив с isFavorite и onFavoriteClick (пока неактивны)
+    // ИЗМЕНЕНО: для заглушек тоже убран onFavoriteClick
   const stubCardListWithFavorites = stubCardData.map((item) => ({
     ...item,
     isFavorite: false,
-    onFavoriteClick: undefined,
   }))
 
   return (
@@ -145,6 +146,8 @@ export default function CatalogPage() {
                   // теперь массив данных
                   cardList={cardList}               
                   cardQuantity={cardList.length}
+                  // ИЗМЕНЕНО: передаём общий колбэк onFavoriteClick
+                  onFavoriteClick={handleFavoriteClick}
                 >
                   <Button variant='secondary'>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
