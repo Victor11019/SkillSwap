@@ -143,6 +143,12 @@ export const skillDescriptionSchema = yup
   .min(10, 'Минимум 10 символов')
   .max(500, 'Максимум 500 символов')
 
+// не обязательны (min не задан) - только верхняя граница по ТЗ п.3.8
+export const tagsSchema = yup
+  .array(yup.string().trim().required())
+  .max(5, 'Можно добавить не больше 5 тегов')
+  .default([])
+
 // ─── Схемы форм ──────────────────────────────────────────────────
 
 /** Логин */
@@ -180,6 +186,7 @@ export const registerStep3Schema = yup.object({
     subCategory: skillSubcategorySchema,
   }),
   description: skillDescriptionSchema,
+  tags: tagsSchema,
 })
 export type RegisterStep3Values = yup.InferType<typeof registerStep3Schema>
 

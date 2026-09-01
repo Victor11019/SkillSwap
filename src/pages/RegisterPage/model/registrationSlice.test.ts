@@ -44,6 +44,7 @@ const step3Values: RegisterStep3Values = {
     subCategory: ['music'],
   },
   description: 'Подробное описание навыка для проверки редьюсера.',
+  tags: ['гитара'],
 }
 
 describe('registrationSlice', () => {
