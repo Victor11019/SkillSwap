@@ -94,7 +94,7 @@ export default function RegisterPageStep3() {
         title: pendingValues.title,
         description: pendingValues.description,
         subcategory: pendingValues.categorySubCategory.subCategory[0],
-        tags: [],
+        tags: pendingValues.tags ?? [],
         images: imagePreviewUrls,
         authorId: 'preview',
         createdAt: new Date().toISOString(),
