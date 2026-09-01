@@ -13,6 +13,7 @@ import type { User } from '@/entities/user/model/types'
 import type { Skill } from '@/entities/skill/model/types'
 import { useCatalogPagination } from './model/useCatalogPagination'
 import { getIncomingRequests } from '@/entities/request/model/requests'
+import { selectActiveFiltersCount } from '@/widgets/Filters/FiltersSlice'
 
 // временный стаб для секций, которые пока не подключены к реальным данным
 // (Популярное / Новое / Рекомендуем — отдельная задача, вне рамок #96)
@@ -74,6 +75,57 @@ const stubSkills: Skill[] = [
     authorId: 'user-1',
     createdAt: '2024-08-18T10:00:00Z',
   },
+  {
+    id: 'skill-5',
+    title: 'Управление командой: базовые практики',
+    description:
+      'Как ставить задачи, давать обратную связь, мотивировать и выстраивать процессы в команде.',
+    subcategory: 'team-management',
+    tags: ['управление', 'команда', 'менеджмент', 'эффективность'],
+    images: ['/imgSkills/skill-1/skill-1-1.png', '/imgSkills/skill-1/skill-1-2.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-10T10:00:00Z',
+  },
+  {
+    id: 'skill-6',
+    title: 'Английский для путешествий',
+    description: 'Научу говорить на английском в поездках.',
+    subcategory: 'english',
+    tags: ['английский', 'путешествия'],
+    images: ['/imgSkills/skill-2/skill-2-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-12T10:00:00Z',
+  },
+  {
+    id: 'skill-7',
+    title: 'Фотография на смартфон',
+    description: 'Как делать крутые кадры на телефон.',
+    subcategory: 'photography',
+    tags: ['фото', 'смартфон'],
+    images: ['/imgSkills/skill-3/skill-3-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-15T10:00:00Z',
+  },
+  {
+    id: 'skill-8',
+    title: 'Йога для начинающих',
+    description: 'Базовые асаны и дыхательные практики.',
+    subcategory: 'yoga',
+    tags: ['йога', 'здоровье'],
+    images: ['/imgSkills/skill-4/skill-4-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-18T10:00:00Z',
+  },
+  {
+    id: 'skill-9',
+    title: 'Йога для начинающих',
+    description: 'Базовые асаны и дыхательные практики.',
+    subcategory: 'yoga',
+    tags: ['йога', 'здоровье'],
+    images: ['/imgSkills/skill-4/skill-4-1.png'],
+    authorId: 'user-1',
+    createdAt: '2024-08-18T10:00:00Z',
+  }
 ]
 
 // ИЗМЕНЕНО: заглушка теперь — массив данных, а не JSX-элементы
@@ -156,6 +208,28 @@ export default function CatalogPage() {
     onFavoriteClick: undefined,
   }))
 
+  const filteredSection = useAppSelector((state) => selectActiveFiltersCount(state.filters)) > 0
+  const [quantity, setQuantity] = useState({
+    popular: 3,
+    new: 3
+  })
+  const viewAllHandler = (title: string) => {
+    switch (title) {
+      case 'popular':
+        setQuantity(prev => ({
+          ...prev,
+          popular: stubCardListWithFavorites.length
+        }))
+        break;
+      case 'new':
+        setQuantity(prev => ({
+          ...prev,
+          new: stubCardListWithFavorites.length
+        }))
+        break;
+    }
+  }
+
   return (
     <>
       <main className={styles.main}>
@@ -163,7 +237,7 @@ export default function CatalogPage() {
           <Filters />
         </aside>
         <div className={styles.sectionContainer}>
-          <div className={styles.catalogResults}>
+          {filteredSection && <div className={styles.catalogResults}>
             {isInitialLoading ? (
               <p className={styles.loader} role="status">
                 Загрузка…
@@ -218,46 +292,62 @@ export default function CatalogPage() {
                 {error && <p role="alert">{error}</p>}
               </>
             )}
-          </div>
+          </div>}
 
           {/* ИЗМЕНЕНО: используем stubCardListWithFavorites вместо stubCardList */}
-          <CardSection title="Популярное" cardList={stubCardListWithFavorites} cardQuantity={3}>
-            <Button variant="secondary">
-              Смотреть все
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M8.68983 20C8.51449 20 8.33915 19.9354 8.20072 19.797C7.93309 19.5293 7.93309 19.0864 8.20072 18.8187L14.2177 12.8017C14.6607 12.3588 14.6607 11.6389 14.2177 11.196L8.20072 5.17895C7.93309 4.91132 7.93309 4.46835 8.20072 4.20072C8.46835 3.93309 8.91132 3.93309 9.17895 4.20072L15.196 10.2177C15.6666 10.6884 15.9342 11.3252 15.9342 11.9988C15.9342 12.6725 15.6758 13.3093 15.196 13.78L9.17895 19.797C9.04052 19.9262 8.86518 20 8.68983 20Z"
-                  fill="#253017"
-                />
-              </svg>
-            </Button>
-          </CardSection>
+          {!filteredSection && <>
+            <CardSection title="Популярное" cardList={stubCardListWithFavorites.sort((a, b) => a.author.likesCount - b.author.likesCount)} cardQuantity={quantity.popular}>
+              <Button variant="secondary" onClick={() => viewAllHandler('popular')}>
+                Смотреть все
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.68983 20C8.51449 20 8.33915 19.9354 8.20072 19.797C7.93309 19.5293 7.93309 19.0864 8.20072 18.8187L14.2177 12.8017C14.6607 12.3588 14.6607 11.6389 14.2177 11.196L8.20072 5.17895C7.93309 4.91132 7.93309 4.46835 8.20072 4.20072C8.46835 3.93309 8.91132 3.93309 9.17895 4.20072L15.196 10.2177C15.6666 10.6884 15.9342 11.3252 15.9342 11.9988C15.9342 12.6725 15.6758 13.3093 15.196 13.78L9.17895 19.797C9.04052 19.9262 8.86518 20 8.68983 20Z"
+                    fill="#253017"
+                  />
+                </svg>
+              </Button>
+            </CardSection>
 
-          <CardSection title="Новое" cardList={stubCardListWithFavorites} cardQuantity={3}>
-            <Button variant="secondary">
-              Смотреть все
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M8.68983 20C8.51449 20 8.33915 19.9354 8.20072 19.797C7.93309 19.5293 7.93309 19.0864 8.20072 18.8187L14.2177 12.8017C14.6607 12.3588 14.6607 11.6389 14.2177 11.196L8.20072 5.17895C7.93309 4.91132 7.93309 4.46835 8.20072 4.20072C8.46835 3.93309 8.91132 3.93309 9.17895 4.20072L15.196 10.2177C15.6666 10.6884 15.9342 11.3252 15.9342 11.9988C15.9342 12.6725 15.6758 13.3093 15.196 13.78L9.17895 19.797C9.04052 19.9262 8.86518 20 8.68983 20Z"
-                  fill="#253017"
-                />
-              </svg>
-            </Button>
-          </CardSection>
+            <CardSection title="Новое" cardList={stubCardListWithFavorites.sort((a, b) => new Date(a.skill.createdAt).getTime() - new Date(b.skill.createdAt).getTime())} cardQuantity={quantity.new}>
+              <Button variant="secondary" onClick={() => viewAllHandler('new')}>
+                Смотреть все
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.68983 20C8.51449 20 8.33915 19.9354 8.20072 19.797C7.93309 19.5293 7.93309 19.0864 8.20072 18.8187L14.2177 12.8017C14.6607 12.3588 14.6607 11.6389 14.2177 11.196L8.20072 5.17895C7.93309 4.91132 7.93309 4.46835 8.20072 4.20072C8.46835 3.93309 8.91132 3.93309 9.17895 4.20072L15.196 10.2177C15.6666 10.6884 15.9342 11.3252 15.9342 11.9988C15.9342 12.6725 15.6758 13.3093 15.196 13.78L9.17895 19.797C9.04052 19.9262 8.86518 20 8.68983 20Z"
+                    fill="#253017"
+                  />
+                </svg>
+              </Button>
+            </CardSection>
 
-          <CardSection title="Рекомендуем" cardList={stubCardListWithFavorites} cardQuantity={4} />
+            <div className={styles.catalogResults}>
+              <>
+                <CardSection title="Рекомендуем" cardList={stubCardListWithFavorites} cardQuantity={stubCardListWithFavorites.length} />
+                {hasMore && !error && (
+                  <div ref={loadMoreTriggerRef} className={styles.loadMoreTrigger}>
+                    {isLoadingMore && (
+                      <p className={styles.loader} role="status">
+                        Загружаем ещё…
+                      </p>
+                    )}
+                  </div>
+                )}
+                {error && <p role="alert">{error}</p>}
+              </>
+            </div>
+          </>}
         </div>
       </main>
     </>
