@@ -46,5 +46,11 @@ export function MySkills({ user }: MySkillsProps) {
     author: user,
   }))
 
-  return <CardSection title="Мои навыки" cardList={cardList} cardQuantity={cardList.length} />
+  return (
+    <CardSection title="Мои навыки" cardList={cardList} cardQuantity={cardList.length}>
+      <Button variant="secondary" onClick={() => navigate(ROUTES.CREATE)}>
+        Редактировать навык
+      </Button>
+    </CardSection>
+  )
 }

@@ -1,4 +1,5 @@
 import type { Skill } from '@/entities/skill/model/types'
+import { applySkillOverrides } from '@/entities/skill/model/skillOverrides'
 import type { SubcategoryKey } from '@/shared/lib/categories'
 import { delay } from '@/shared/lib/delay'
 
@@ -20,7 +21,8 @@ export type SkillsResult = {
 export async function fetchAllSkills(): Promise<Skill[]> {
   const response = await fetch(`${BASE_URL}/skills.json`)
   if (!response.ok) throw new Error('Failed to fetch skills')
-  return response.json()
+  const skills = (await response.json()) as Skill[]
+  return applySkillOverrides(skills)
 }
 
 export async function fetchSkills(params: SkillsQueryParams = {}): Promise<SkillsResult> {
