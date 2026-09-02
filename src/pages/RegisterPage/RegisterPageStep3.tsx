@@ -119,8 +119,27 @@ export default function RegisterPageStep3() {
     : null
 
   return (
-    <div className={styles.step3Form}>
-      <SkillForm onSubmit={handleSubmit} defaultValues={savedStep3 ?? undefined} onBack={() => navigate(-1)} />
+    <div className={styles.page}>
+      <div className={styles.columns}>
+        <div className={styles.step3Form}>
+          <SkillForm onSubmit={handleSubmit} defaultValues={savedStep3 ?? undefined} onBack={() => navigate(-1)} />
+        </div>
+
+        {/* Правая колонка — иллюстрация, по аналогии с шагом 1 и 2 (#150) */}
+        <div className={styles.welcomeColumn}>
+          <div className={styles.welcomeContent}>
+            <img
+              src="/images/light-bulb.png"
+              alt="SkillSwap illustration"
+              className={styles.welcomeImage}
+            />
+            <h2 className={styles.welcomeTitle}>Расскажите о своём навыке</h2>
+            <p className={styles.welcomeText}>
+              Опишите, чему готовы научить — это увидят те, кто ищет именно такой обмен
+            </p>
+          </div>
+        </div>
+      </div>
 
       {previewSkill && previewAuthor && (
         <Modal onClose={handleEdit}>
