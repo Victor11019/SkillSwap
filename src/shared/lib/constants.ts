@@ -36,4 +36,6 @@ export const LOCAL_STORAGE_KEYS = {
   // Правки личного кабинета — накладываются поверх мок-данных из users.json,
   // т.к. это статичный файл и писать в него по-настоящему некуда
   PROFILE_OVERRIDES: 'skillswap_profile_overrides',
+  // Созданные и отредактированные навыки накладываются поверх skills.json
+  SKILL_OVERRIDES: 'skillswap_skill_overrides',
 } as const
