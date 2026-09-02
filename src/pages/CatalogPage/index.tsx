@@ -18,21 +18,134 @@ import { selectActiveFiltersCount } from '@/widgets/Filters/FiltersSlice'
 // временный стаб для секций, которые пока не подключены к реальным данным
 // (Популярное / Новое / Рекомендуем — отдельная задача, вне рамок #96)
 // ИЗМЕНЕНО: массив навыков с уникальными id (чтобы избежать дублирования ключей)
-const stubAuthor: User = {
-  id: 'user-1',
-  name: 'Анна Смирнова',
-  email: 'anna.smirnova@example.com',
-  avatarUrl: '/imgUsers/female/avatar-1.png',
-  createdAt: '2024-07-01T08:00:00Z',
-  city: 'moscow',
-  gender: 'female',
-  bio: 'Преподаватель английского и подготовки к экзаменам. Люблю путешествия и чтение.',
-  subcategoriesWantToLearn: ['time-management', 'personal-growth'],
-  birthDate: '1998-01-01',
-  likesCount: 50,
-  favoriteIds: [],
-} as User
-
+const stubAuthor: User[] = [
+  {
+    id: 'user-1',
+    name: 'Анна Смирнова',
+    email: 'anna.smirnova@example.com',
+    avatarUrl: '/imgUsers/female/avatar-1.png',
+    createdAt: '2024-07-01T08:00:00Z',
+    city: 'moscow',
+    gender: 'female',
+    bio: 'Преподаватель английского и подготовки к экзаменам. Люблю путешествия и чтение.',
+    subcategoriesWantToLearn: ['time-management', 'personal-growth'],
+    birthDate: '1998-01-01',
+    likesCount: 50,
+    favoriteIds: [],
+  },
+  {
+    id: 'user-2',
+    name: 'Дмитрий Петров',
+    email: 'dmitry.petrov@example.com',
+    avatarUrl: '/imgUsers/male/avatar-1.png',
+    createdAt: '2024-07-03T10:30:00Z',
+    city: 'spb',
+    gender: 'male',
+    bio: 'Менеджер проектов. Помогаю командам выстраивать процессы и достигать целей.',
+    subcategoriesWantToLearn: ['project-management', 'entrepreneurship'],
+    birthDate: '1992-02-02',
+    likesCount: 37,
+    favoriteIds: ['skill-9', 'skill-16'],
+  },
+  {
+    id: 'user-3',
+    name: 'Елена Козлова',
+    email: 'elena.kozlova@example.com',
+    avatarUrl: '/imgUsers/female/avatar-2.png',
+    createdAt: '2024-07-10T09:15:00Z',
+    city: 'novosibirsk',
+    gender: 'female',
+    bio: 'Фотограф и преподаватель основ фотографии. Люблю снимать городские пейзажи.',
+    subcategoriesWantToLearn: ['video-editing', 'drawing'],
+    birthDate: '2001-03-03',
+    likesCount: 74,
+    favoriteIds: ['skill-10', 'skill-17', 'skill-24'],
+  },
+  {
+    id: 'user-4',
+    name: 'Игорь Волков',
+    email: 'igor.volkov@example.com',
+    avatarUrl: '/imgUsers/male/avatar-2.png',
+    createdAt: '2024-07-15T14:20:00Z',
+    city: 'ekaterinburg',
+    gender: 'male',
+    bio: 'Инструктор по йоге и медитации. Помогаю находить баланс между работой и отдыхом.',
+    subcategoriesWantToLearn: ['mindfulness', 'mental-health'],
+    birthDate: '1986-04-04',
+    likesCount: 111,
+    favoriteIds: [],
+  },
+  {
+    id: 'user-5',
+    name: 'Мария Иванова',
+    email: 'maria.ivanova@example.com',
+    avatarUrl: '/imgUsers/female/avatar-3.png',
+    createdAt: '2024-07-20T11:00:00Z',
+    city: 'kazan',
+    gender: 'female',
+    bio: 'Специалист по маркетингу и контент‑стратегиям. Помогаю брендам выстраивать коммуникации.',
+    subcategoriesWantToLearn: ['marketing', 'repair'],
+    birthDate: '1995-05-05',
+    likesCount: 148,
+    favoriteIds: ['skill-12'],
+  },
+  {
+    id: 'user-6',
+    name: 'Сергей Николаев',
+    email: 'sergey.nikolaev@example.com',
+    avatarUrl: '/imgUsers/male/avatar-3.png',
+    createdAt: '2024-07-25T13:45:00Z',
+    city: 'nizhny-novgorod',
+    gender: 'male',
+    bio: 'Тренер по продажам. Учу работать с возражениями и закрывать сделки.',
+    subcategoriesWantToLearn: ['cleaning', 'yoga'],
+    birthDate: '1989-06-06',
+    likesCount: 55,
+    favoriteIds: ['skill-13', 'skill-20'],
+  },
+  {
+    id: 'user-7',
+    name: 'Артём Ковалёв',
+    email: 'user1@skillswap.mock',
+    avatarUrl: '/imgUsers/allusers/user-7.png',
+    createdAt: '2026-01-12T09:24:00.000Z',
+    city: 'moscow',
+    gender: 'male',
+    bio: 'Собираю механические клавиатуры, дома их уже шесть. По работе постоянно вишу на созвонах с клиентами и к вечеру говорить не хочется совсем.',
+    birthDate: '1999-01-01',
+    subcategoriesWantToLearn: ['work-life-balance', 'time-management'],
+    likesCount: 42,
+    favoriteIds: [],
+  },
+  {
+    id: 'user-8',
+    name: 'Марина Соловьёва',
+    email: 'user2@skillswap.mock',
+    avatarUrl: '/imgUsers/allusers/user-8.png',
+    createdAt: '2026-01-15T18:03:00.000Z',
+    city: 'spb',
+    gender: 'female',
+    bio: 'Веду небольшой книжный клуб по четвергам. Глотаю по книге в неделю, а пересказать через месяц не могу почти ничего.',
+    birthDate: '1992-02-02',
+    subcategoriesWantToLearn: ['speed-reading', 'learning-skills'],
+    likesCount: 79,
+    favoriteIds: ['skill-15', 'skill-22', 'skill-29', 'skill-36'],
+  },
+  {
+    id: 'user-9',
+    name: 'Денис Лаптев',
+    email: 'user3@skillswap.mock',
+    avatarUrl: '/imgUsers/allusers/user-9.png',
+    createdAt: '2026-01-19T11:47:00.000Z',
+    city: 'kazan',
+    gender: 'male',
+    bio: 'Пятнадцать лет в логистике, зимой повысили до руководителя отдела. Выяснилось, что люди управляются заметно хуже, чем таблицы.',
+    birthDate: '1985-03-03',
+    subcategoriesWantToLearn: ['team-management', 'coaching'],
+    likesCount: 116,
+    favoriteIds: ['skill-16'],
+  },
+]
 const stubSkills: Skill[] = [
   {
     id: 'skill-1',
@@ -136,9 +249,9 @@ const stubSkills: Skill[] = [
 ]
 
 // ИЗМЕНЕНО: заглушка теперь — массив данных, а не JSX-элементы
-const stubCardData: Array<{ skill: Skill; author: User }> = stubSkills.map((skill) => ({
+const stubCardData: Array<{ skill: Skill; author: User }> = stubSkills.map((skill, index) => ({
   skill,
-  author: stubAuthor,
+  author: stubAuthor[index],
 }))
 
 // ЗАКОММЕНТИРОВАЛА потому что это старая заглушка (она не подходит для CardSection)
@@ -200,6 +313,7 @@ export default function CatalogPage() {
   }
 
   // ИЗМЕНЕНО: cardList — массив данных с полями skill, author, isFavorite, onFavoriteClick
+  const [isSorted, setIsSorted] = useState(false)
   const cardList = items.map(({ skill, author }) => ({
     skill,
     author,
@@ -207,6 +321,9 @@ export default function CatalogPage() {
     onFavoriteClick: () => handleFavoriteClick(skill.id),
     requestSenderName: requestBanners.find((request) => request.skillId === skill.id)?.senderName,
   }))
+  const sortSectionHandler = () => {
+    setIsSorted(prev => !prev)
+  }
 
   // ИЗМЕНЕНО: для заглушек тоже формируем массив с isFavorite и onFavoriteClick (пока неактивны)
   const stubCardListWithFavorites = stubCardData.map((item) => ({
@@ -254,10 +371,10 @@ export default function CatalogPage() {
                 <CardSection
                   title={`Подходящие предложения: ${total}`}
                   // теперь массив данных
-                  cardList={cardList}
+                  cardList={isSorted ? cardList.sort((a, b) => new Date(b.skill.createdAt).getTime() - new Date(a.skill.createdAt).getTime()) : cardList}
                   cardQuantity={cardList.length}
                 >
-                  <Button variant="secondary">
+                  <Button variant="secondary" onClick={sortSectionHandler}>
                     <svg
                       width="24"
                       height="24"
