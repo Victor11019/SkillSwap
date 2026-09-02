@@ -226,9 +226,9 @@
   text-align: center;
 }
 
-/* Шаг 3 - без второй колонки с иллюстрацией, форма сама по себе */
+/* Шаг 3 - теперь с колонкой иллюстрации, как на шаге 1 и 2 (#150) */
 .step3Form {
-  width: 100%;
+  flex: 1 1 50%;
   max-width: 556px;
   background-color: var(--color-bg);
   border-radius: 8px;
