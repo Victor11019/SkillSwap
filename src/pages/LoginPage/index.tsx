@@ -8,6 +8,7 @@ import { loginSchema, type LoginFormValues } from '@/shared/lib/validation'
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import styles from '../RegisterPage/RegisterPage.module.css'
+import { assetUrl } from '@/shared/lib/helpers'
 
 type LoginLocationState = {
   from?: Location
@@ -56,11 +57,11 @@ export default function LoginPage() {
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-              <img src="/images/Google.png" alt="Иконка Google" width={24} height={24} />
+              <img src={assetUrl('/images/Google.png')} alt="Иконка Google" width={24} height={24} />
               Продолжить с Google
             </Button>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-              <img src="/images/Apple.png" alt="Иконка Apple" width={24} height={24} />
+              <img src={assetUrl('/images/Apple.png')} alt="Иконка Apple" width={24} height={24} />
               Продолжить с Apple
             </Button>
 
@@ -108,7 +109,7 @@ export default function LoginPage() {
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
-              src="/images/light-bulb.png"
+              src={assetUrl('/images/light-bulb.png')}
               alt="SkillSwap illustration"
               className={styles.welcomeImage}
             />

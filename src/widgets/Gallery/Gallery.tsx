@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import styles from './Gallery.module.css'
+import { assetUrl } from '@/shared/lib/helpers'
 
 interface GalleryProps {
   images: string[]
@@ -43,7 +44,7 @@ export function Gallery({ images, className }: GalleryProps) {
             {images.map((src, index) => (
               <div key={`${src}-${index}`} className={styles.heroSlide}>
                 <img
-                  src={src}
+                  src={assetUrl(src)}
                   alt={`Фото ${index + 1} из ${images.length}`}
                   className={styles.heroImage}
                 />
@@ -90,7 +91,7 @@ export function Gallery({ images, className }: GalleryProps) {
                 aria-label={`Показать фото ${realIndex + 1}`}
                 aria-current={selectedIndex === realIndex}
               >
-                <img src={src} alt="" className={styles.thumbnailImage} />
+                <img src={assetUrl(src)} alt="" className={styles.thumbnailImage} />
                 {showCounter && (
                   <span className={styles.counter} aria-hidden="true">
                     +{hiddenCount}

@@ -8,6 +8,7 @@ import { setStep1 } from './model/registrationSlice';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
 import styles from './RegisterPage.module.css';
+import { assetUrl } from '@/shared/lib/helpers'
 
 export default function RegisterPageStep1() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export default function RegisterPageStep1() {
 
   const onSubmit = (data: RegisterStep1Values) => {
     dispatch(setStep1(data));
-    navigate('../step-2');
+    navigate(`${ROUTES.REGISTER_STEP_2}`);
   };
 
   return (
@@ -38,11 +39,11 @@ export default function RegisterPageStep1() {
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-              <img src="/images/Google.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
+              <img src={assetUrl('/images/Google.png')} alt="Иконка Google" style={{ width: 24, height: 24 }} />
               Продолжить с Google
             </Button>
             <Button variant="secondary" type="button" className={styles.socialButton}>
-               <img src="/images/Apple.png" alt="Иконка Google" style={{ width: 24, height: 24 }} />
+               <img src={assetUrl('/images/Apple.png')} alt="Иконка Google" style={{ width: 24, height: 24 }} />
               Продолжить с Apple
             </Button>
 
@@ -93,7 +94,7 @@ export default function RegisterPageStep1() {
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
-              src="/images/light-bulb.png"
+              src={assetUrl('/images/light-bulb.png')}
               alt="SkillSwap illustration"
               className={styles.welcomeImage}
             />
