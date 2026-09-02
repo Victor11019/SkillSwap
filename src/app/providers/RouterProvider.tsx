@@ -64,7 +64,7 @@ export function AppRouter() {
   }, [])
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       {/* Общий Suspense для всех ленивых страниц */}
       <Suspense fallback={<div>Загрузка...</div>}>
         <Routes>
