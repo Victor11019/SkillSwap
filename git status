@@ -1,0 +1,215 @@
+[33mcommit 0122e8e0e9c7c4e45ec7173db72c07a90b711b91[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mpchola[m[33m, [m[1;31morigin/pchola[m[33m)[m
+Author: Pchola <zhosan.e-1@yandex.ru>
+Date:   Tue Sep 1 21:43:48 2026 +0300
+
+    подготовил грид карточек
+
+[33mcommit 633df84210d390871aa969315eb0bc087d7f7de3[m
+Merge: 2eb62d5 330ffed
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 14:39:30 2026 +0300
+
+    Merge pull request #145 from PM-YandexPracticum/feature/delete-dead-line
+    
+    chore
+
+[33mcommit 2eb62d5393eab99077a7bebda0a5aaf489451d27[m
+Merge: fdceaf8 8e2dcab
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 14:37:19 2026 +0300
+
+    Merge pull request #146 from PM-YandexPracticum/feature/skillform-tags-and-photo-validation
+    
+    feat(skill-form): tag input (max 5) and photo size/type validation
+
+[33mcommit 8e2dcab505da1225a583fd0a95b5d5bf619d89da[m[33m ([m[1;31morigin/feature/skillform-tags-and-photo-validation[m[33m)[m
+Author: Gassanov Nabil <gasanov.nabil@inbox.ru>
+Date:   Tue Sep 1 11:19:58 2026 +0300
+
+    feat(skill-form): tags + photo validation (#140)
+
+[33mcommit 330ffed2a597f13aa44df1303f9ced46d5f3763a[m[33m ([m[1;31morigin/feature/delete-dead-line[m[33m)[m
+Author: Gassanov Nabil <gasanov.nabil@inbox.ru>
+Date:   Tue Sep 1 10:34:52 2026 +0300
+
+    chore: deleted dead line
+
+[33mcommit fdceaf8a45dc6e4ff61a25f2a136507b0509f7b7[m
+Merge: 2efd1a7 f64a778
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 10:12:44 2026 +0300
+
+    Merge pull request #144 from PM-YandexPracticum/test/142-slices-coverage
+    
+    Test/142 slices coverage
+
+[33mcommit f64a7782d23fea9cb93f4cd4402811190d2cbc57[m
+Author: Mikhail Falaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 10:08:17 2026 +0300
+
+    test: покрыть тестами useDebounce, useLocalStorage, delay, profileOverrides, authUtils (#142)
+
+[33mcommit 92b6469c8580322d27f8bf4b77061153927c5600[m
+Author: Mikhail Falaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 10:07:36 2026 +0300
+
+    test: покрыть тестами registrationSlice и оставшиеся экшены FiltersSlice (#142)
+
+[33mcommit 2efd1a7da8e0086d56470b4863231d1296c5bbf1[m
+Merge: 55669ae 3242380
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 09:18:43 2026 +0300
+
+    Merge pull request #143 from PM-YandexPracticum/fix/register-step1-navigation
+    
+    fix: исправить переход со step-1 на step-2 при регистрации (#139)
+
+[33mcommit 3242380fb94b9650a99427a8f9df1b093a9b123a[m[33m ([m[1;31morigin/fix/register-step1-navigation[m[33m)[m
+Author: Mikhail Falaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 09:15:05 2026 +0300
+
+    fix: исправить переход со step-1 на step-2 при регистрации (#139)
+
+[33mcommit 55669ae40143d5641deb0bd06fe265f3d020915b[m
+Merge: ab913ff cbb5063
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Tue Sep 1 08:17:11 2026 +0300
+
+    Merge pull request #137 from PM-YandexPracticum/feature/register-step3-preview
+    
+    feat(register): step 3 form + preview modal
+
+[33mcommit cbb5063621c6d285756799d2a509ab9e5d917e1b[m
+Author: Gassanov Nabil <gasanov.nabil@inbox.ru>
+Date:   Mon Aug 31 22:01:10 2026 +0300
+
+    feat(register): step 3 form + preview modal, wired into the real flow
+
+[33mcommit ab913ff5c59360c1da21e90679d55531f4becf68[m
+Merge: ef2d50f c442583
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Mon Aug 31 20:14:53 2026 +0300
+
+    Merge pull request #134 from PM-YandexPracticum/feature/skill-card-banner
+    
+    feat: добавлен баннер
+    Closes #118
+
+[33mcommit ef2d50fc0d463d9d808a385e5c61bcaf8046b988[m
+Merge: 03acf1e 8080f4e
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Mon Aug 31 20:11:22 2026 +0300
+
+    Merge pull request #135 from PM-YandexPracticum/feature/createFromSkill
+    
+    [feat]released createFromSkill. Closes #89
+
+[33mcommit 8080f4ebeffd07946631da3fdfb00ea852b09abf[m[33m ([m[1;31morigin/feature/createFromSkill[m[33m)[m
+Author: Даурен <dauren@MacBook-Pro-Dauren.local>
+Date:   Mon Aug 31 21:17:32 2026 +0500
+
+    released createFromSkill
+
+[33mcommit c442583d22483afcf77d0968801a7f8736a5a181[m[33m ([m[1;31morigin/feature/skill-card-banner[m[33m)[m
+Author: Nikita Fenyak <nefenyak92@yandex.ru>
+Date:   Mon Aug 31 19:07:34 2026 +0300
+
+    fix: баннер перенесет в карточку навык
+
+[33mcommit 25a7131d463f0cae1b8af799ccd399ae7c25655c[m
+Author: Nikita Fenyak <nefenyak92@yandex.ru>
+Date:   Mon Aug 31 16:26:25 2026 +0300
+
+    feat: добавлен баннер
+
+[33mcommit 03acf1e48ade65f1977863421c963e4a36f4f65c[m
+Merge: f970e65 b25a86b
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Mon Aug 31 12:30:35 2026 +0300
+
+    Merge pull request #133 from PM-YandexPracticum/feature/collapsible-list-component
+    
+    feat(ui): collapsible list ready
+    Closes #131
+
+[33mcommit f970e651b76fc21e1a8aba2409a128a2138712cc[m
+Merge: 9d3441f 3f49717
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Mon Aug 31 09:32:57 2026 +0300
+
+    Merge pull request #132 from PM-YandexPracticum/feature/add-login-page
+    
+    feat: добавлена страница входа. Closes #112
+
+[33mcommit 3f4971770de1dff2fcaf98dee7c2bb1d83b14cc5[m[33m ([m[1;31morigin/feature/add-login-page[m[33m)[m
+Author: Nikita Pikulin <pikulinnik05@yandex.ru>
+Date:   Mon Aug 31 01:52:12 2026 +0300
+
+    feat: добавлена страница входа
+
+[33mcommit b25a86b470b86510dc227167de41b1094aaa11ad[m[33m ([m[1;31morigin/feature/collapsible-list-component[m[33m)[m
+Author: Vitaly Kuzmenko <jcdentonxxxxxx@yandex.ru>
+Date:   Sun Aug 30 20:55:19 2026 +0300
+
+    feat(ui): collapsible list ready
+
+[33mcommit 9d3441f821de4a2c76befa0247dc0098bf028800[m
+Merge: 3705825 d9f4035
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Sun Aug 30 14:16:37 2026 +0300
+
+    Merge pull request #130 from PM-YandexPracticum/fix/register-steps-store
+    
+    feat(register): сохранение данных шагов регистрации в сторе Closes #123
+
+[33mcommit d9f40355732d31821f2416b54bfe78fb0adc9d46[m[33m ([m[1;31morigin/fix/register-steps-store[m[33m)[m
+Author: Mikhail Falaleev <mik.falaleev@yandex.ru>
+Date:   Sun Aug 30 14:14:02 2026 +0300
+
+    feat(register): сохранение данных шагов регистрации в сторе Closes #123
+
+[33mcommit 37058258e46af6d800ad137c4d1efe50bcdd2e42[m
+Merge: 4031c75 96428cc
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Sun Aug 30 10:06:08 2026 +0300
+
+    Merge pull request #129 from PM-YandexPracticum/feature/profile-my-exchanges
+    
+    feat: компонент Мои обмены в личном кабинете
+    Closes #125
+
+[33mcommit 96428cc6f62289478a7856b02ec40a42c88ee5f6[m[33m ([m[1;31morigin/feature/profile-my-exchanges[m[33m)[m
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Sun Aug 30 10:03:04 2026 +0300
+
+    Update MyExchanges.tsx
+    
+    fix: пустое состояние для исходящих заявок и активных обменов
+
+[33mcommit 7241daa9075a225e01ff4309d7ce392ae059f5b3[m
+Author: Nikita Fenyak <nefenyak92@yandex.ru>
+Date:   Sat Aug 29 22:19:54 2026 +0300
+
+    feat: компонент Мои обмены в личном кабинете
+
+[33mcommit 4031c7556a0d0b5852e96f7893c18182fe6963af[m
+Merge: bef7bde df2c919
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Sat Aug 29 15:50:34 2026 +0300
+
+    Merge pull request #128 from PM-YandexPracticum/feature/profile-my-skills
+    
+    feat: добавлен компонент MySkills мои навыки в ЛК
+
+[33mcommit df2c91965b64d53439d3629d4312ff50d05ef46e[m[33m ([m[1;31morigin/feature/profile-my-skills[m[33m)[m
+Author: Nikita Fenyak <nefenyak92@yandex.ru>
+Date:   Sat Aug 29 14:43:25 2026 +0300
+
+    feat: добавлен компонент MySkills мои навыки в ЛК
+
+[33mcommit bef7bde2ca07f1af4b0615268c540731ef5677b2[m
+Merge: b48d9d4 52be00e
+Author: MikFalaleev <mik.falaleev@yandex.ru>
+Date:   Sat Aug 29 14:35:47 2026 +0300
+
+    Me
