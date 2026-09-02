@@ -10,11 +10,11 @@ interface CardSectionProps {
     skill: Skill;
     author: User;
     isFavorite?: boolean;
-    onFavoriteClick?: () => void;
     requestSenderName?: string;
   }>;
   children?: React.ReactNode;
   cardQuantity?: number;
+  onFavoriteClick?: (skillId: string) => void;
 }
 
 export const CardSection = ({
@@ -22,10 +22,13 @@ export const CardSection = ({
   cardList,
   children,
   cardQuantity,
+  onFavoriteClick,
 }: CardSectionProps) => {
   if (cardList.length === 0) return null;
 
-  const displayedCards = cardQuantity ? cardList.slice(0, cardQuantity) : cardList;
+  const displayedCards = cardQuantity !== undefined
+    ? cardList.slice(0, cardQuantity)
+    : cardList;
 
   return (
     <section className={styles.section}>
@@ -34,46 +37,17 @@ export const CardSection = ({
         {children}
       </div>
       <div className={styles.cardContainer}>
-        {displayedCards.map(({ skill, author, isFavorite, onFavoriteClick, requestSenderName }) => (
-          <div key={skill.id}>
-            <SkillCard
-              skill={skill}
-              author={author}
-              isFavorite={isFavorite}
-              onFavoriteClick={onFavoriteClick}
-              requestSenderName={requestSenderName}
-            />
-          </div>
+        {displayedCards.map(({ skill, author, isFavorite, requestSenderName }) => (
+          <SkillCard
+            key={skill.id}
+            skill={skill}
+            author={author}
+            isFavorite={isFavorite}
+            requestSenderName={requestSenderName}
+            onFavoriteClick={onFavoriteClick ? () => onFavoriteClick(skill.id) : undefined}
+          />
         ))}
       </div>
     </section>
   );
 };
-
-//Предыдущий код для сравнения (можно удалить потом)
-// interface CardSectionProps {
-//   title: string,
-//   children?: React.JSX.Element,
-//   cardList: React.JSX.Element[],
-//   cardQuantity: number
-// }
-
-// export const CardSection = ({
-//   title,
-//   cardList,
-//   children,
-//   cardQuantity,
-// }: CardSectionProps) => {
-
-//   return (
-//     <section className={styles.section}>
-//       <div className={styles.titleContainer}>
-//         <h2 className={styles.title}>{title}</h2>
-//         {children}
-//       </div>
-//       <div className={styles.cardContainer}>
-//         {cardList.slice(0, cardQuantity).map((card, index) => <div key={`card${title}${index}`}>{card}</div>)}
-//       </div>
-//     </section>
-//   )
-// }

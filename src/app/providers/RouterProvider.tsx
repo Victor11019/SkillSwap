@@ -22,6 +22,7 @@ const RegistrationFlow = lazy(() => import('@/pages/RegisterPage'))
 const AboutPage = lazy(() => import('@/pages/AboutPage'))
 const Step1Reg = lazy(() => import('@/pages/RegisterPage/RegisterPageStep1'))
 const Step2Reg = lazy(() => import('@/pages/RegisterPage/RegisterPageStep2'))
+const Step3Reg = lazy(() => import('@/pages/RegisterPage/RegisterPageStep3'))
 
 type LayoutProps = {
   user: User | null
@@ -116,7 +117,7 @@ export function AppRouter() {
               <Route index element={<Step1Reg />} />
               <Route path="step-1" element={<Step1Reg />} />
               <Route path="step-2" element={<Step2Reg />} />
-              {/* <Route path="step-3" element={<Step3Reg />} /> */}
+              <Route path="step-3" element={<Step3Reg />} />
             </Route>
           </Route>
         </Routes>

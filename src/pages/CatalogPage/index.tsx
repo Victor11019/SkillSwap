@@ -306,19 +306,19 @@ export default function CatalogPage() {
     ).then(setRequestBanners)
   }, [currentUser])
 
+  // ИЗМЕНЕНО: функция теперь принимает skillId напрямую (без замыканий)
   const handleFavoriteClick = (skillId: string) => {
     if (!currentUser) return
     const updatedFavoriteIds = toggleFavorite(currentUser.id, skillId, currentUser.favoriteIds)
     setCurrentUser({ ...currentUser, favoriteIds: updatedFavoriteIds })
   }
 
-  // ИЗМЕНЕНО: cardList — массив данных с полями skill, author, isFavorite, onFavoriteClick
+  // ИЗМЕНЕНО: cardList — только данные, без onFavoriteClick (он теперь передаётся через пропс CardSection)
   const [isSorted, setIsSorted] = useState(false)
   const cardList = items.map(({ skill, author }) => ({
     skill,
     author,
     isFavorite: currentUser?.favoriteIds.includes(skill.id) ?? false,
-    onFavoriteClick: () => handleFavoriteClick(skill.id),
     requestSenderName: requestBanners.find((request) => request.skillId === skill.id)?.senderName,
   }))
   const sortSectionHandler = () => {
@@ -326,10 +326,10 @@ export default function CatalogPage() {
   }
 
   // ИЗМЕНЕНО: для заглушек тоже формируем массив с isFavorite и onFavoriteClick (пока неактивны)
+    // ИЗМЕНЕНО: для заглушек тоже убран onFavoriteClick
   const stubCardListWithFavorites = stubCardData.map((item) => ({
     ...item,
     isFavorite: false,
-    onFavoriteClick: undefined,
   }))
 
   const filteredSection = useAppSelector((state) => selectActiveFiltersCount(state.filters)) > 0
@@ -373,6 +373,8 @@ export default function CatalogPage() {
                   // теперь массив данных
                   cardList={isSorted ? cardList.sort((a, b) => new Date(b.skill.createdAt).getTime() - new Date(a.skill.createdAt).getTime()) : cardList}
                   cardQuantity={cardList.length}
+                  // ИЗМЕНЕНО: передаём общий колбэк onFavoriteClick
+                  onFavoriteClick={handleFavoriteClick}
                 >
                   <Button variant="secondary" onClick={sortSectionHandler}>
                     <svg

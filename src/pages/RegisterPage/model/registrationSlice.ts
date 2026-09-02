@@ -9,12 +9,16 @@ export type RegistrationState = {
   step1: RegisterStep1Values | null
   step2: RegisterStep2Values | null
   step3: RegisterStep3Values | null
+  // отдельно от step3 - фото не входят в registerStep3Schema (как и avatar
+  // на шаге 2, File нельзя нормально валидировать через yup + хранить в форме)
+  step3Images: File[]
 }
 
 const initialState: RegistrationState = {
   step1: null,
   step2: null,
   step3: null,
+  step3Images: [],
 }
 
 const registrationSlice = createSlice({
@@ -30,11 +34,15 @@ const registrationSlice = createSlice({
     setStep3(state, action: PayloadAction<RegisterStep3Values>) {
       state.step3 = action.payload
     },
+    setStep3Images(state, action: PayloadAction<File[]>) {
+      state.step3Images = action.payload
+    },
     resetRegistration() {
       return initialState
     },
   },
 })
 
-export const { setStep1, setStep2, setStep3, resetRegistration } = registrationSlice.actions
+export const { setStep1, setStep2, setStep3, setStep3Images, resetRegistration } =
+  registrationSlice.actions
 export default registrationSlice.reducer

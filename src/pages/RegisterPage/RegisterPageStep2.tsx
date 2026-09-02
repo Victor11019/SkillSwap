@@ -40,7 +40,9 @@ export default function RegisterPageStep2() {
 
   const onSubmit = (data: RegisterStep2Values) => {
     dispatch(setStep2(data))
-    navigate('step-3')
+    // 'step-3' здесь резолвится ОТНОСИТЕЛЬНО текущего /register/step-2 -
+    // получается /register/step-2/step-3, а не соседний шаг. поднимаемся на уровень выше
+    navigate('../step-3')
   }
   return (
     <div className={styles.page}>

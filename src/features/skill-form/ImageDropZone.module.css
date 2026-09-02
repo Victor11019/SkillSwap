@@ -64,3 +64,9 @@
   line-height: 1;
   cursor: pointer;
 }
+
+.errorText {
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
