@@ -34,8 +34,10 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <div className={styles.top}>
+          <div className={styles.top}>
+        <Link to={ROUTES.HOME} className={styles.logoLink}>
           <Logo />
+        </Link>
           <nav className={styles.columns} aria-label="Дополнительная навигация">
             {FOOTER_COLUMNS.map((column) => (
               <ul key={column[0].to} className={styles.column}>

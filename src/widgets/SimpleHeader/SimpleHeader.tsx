@@ -1,6 +1,6 @@
 import { Logo } from '@/shared/ui/Logo'
 import styles from './SimpleHeader.module.css'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants'
 
 export const SimpleHeader = () => {
@@ -13,7 +13,9 @@ export const SimpleHeader = () => {
 
   return (
     <div className={styles.topBar}>
-      <Logo />
+      <Link to={ROUTES.HOME} className={styles.logoLink}>
+        <Logo />
+      </Link>
       <button className={styles.closeButton} onClick={handleClose} aria-label="Закрыть">
         Закрыть ✕
       </button>
