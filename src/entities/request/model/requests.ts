@@ -50,6 +50,11 @@ export function updateRequestStatus(id: string, status: RequestStatus): SwapRequ
   return requests
 }
 
+/** Есть ли уже заявка от пользователя на этот навык (защита от дубликата, #89) */
+export function hasRequest(skillId: string, fromUserId: string): boolean {
+  return readRequests().some((request) => request.skillId === skillId && request.fromUserId === fromUserId)
+}
+
 /** Заявки, которые пользователю прислали (вкладка «Входящие» / Inbox) */
 export function getIncomingRequests(userId: string): SwapRequest[] {
   return readRequests().filter((request) => request.toUserId === userId)

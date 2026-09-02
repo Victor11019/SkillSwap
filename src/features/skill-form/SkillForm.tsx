@@ -7,6 +7,7 @@ import { CATEGORIES } from '@/shared/lib/categories'
 import { Input } from '@/shared/ui/Input'
 import { Button } from '@/shared/ui/Button'
 import { ImageDropZone } from './ImageDropZone'
+import { TagsInput } from './TagsInput'
 import styles from './SkillForm.module.css'
 
 type SkillFormProps = {
@@ -71,6 +72,14 @@ export function SkillForm({ onSubmit, defaultValues, onBack }: SkillFormProps) {
         />
         {errors.description && <span className={styles.errorText}>{errors.description.message}</span>}
       </div>
+
+      <Controller
+        name="tags"
+        control={control}
+        render={({ field }) => (
+          <TagsInput value={field.value ?? []} onChange={field.onChange} error={errors.tags?.message} />
+        )}
+      />
 
       <ImageDropZone value={images} onChange={setImages} />
 

@@ -10,7 +10,7 @@ interface CardSectionProps {
     skill: Skill;
     author: User;
     isFavorite?: boolean;
-   // onFavoriteClick?: () => void;
+    requestSenderName?: string;
   }>;
   children?: React.ReactNode;
   cardQuantity?: number;
@@ -25,7 +25,7 @@ export const CardSection = ({
   onFavoriteClick,
 }: CardSectionProps) => {
   if (cardList.length === 0) return null;
-  // Теперь если cardQuantity !== undefined, обрезаем список, иначе показываем все
+
   const displayedCards = cardQuantity !== undefined
     ? cardList.slice(0, cardQuantity)
     : cardList;
@@ -37,13 +37,13 @@ export const CardSection = ({
         {children}
       </div>
       <div className={styles.cardContainer}>
-        {displayedCards.map(({ skill, author, isFavorite}) => (
-           <SkillCard
+        {displayedCards.map(({ skill, author, isFavorite, requestSenderName }) => (
+          <SkillCard
             key={skill.id}
             skill={skill}
             author={author}
             isFavorite={isFavorite}
-            // ИЗМЕНЕНО: onFavoriteClick теперь передаёт id навыка в родительский колбэк
+            requestSenderName={requestSenderName}
             onFavoriteClick={onFavoriteClick ? () => onFavoriteClick(skill.id) : undefined}
           />
         ))}
@@ -51,4 +51,3 @@ export const CardSection = ({
     </section>
   );
 };
-

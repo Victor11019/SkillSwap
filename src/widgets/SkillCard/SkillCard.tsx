@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-
+import { RequestBanner } from './RequestBanner'
 import type { Skill } from '@/entities/skill/model/types'
 import type { User } from '@/entities/user/model/types'
 import { getCategoryBySubcategory } from '@/shared/lib/categories'
@@ -11,12 +11,12 @@ import { Button } from '@/shared/ui/Button'
 
 import styles from './SkillCard.module.css'
 
-
 interface SkillCardProps {
   skill: Skill
   author: User
   isFavorite?: boolean
   onFavoriteClick?: () => void
+  requestSenderName?: string
 }
 
 export function SkillCard({
@@ -24,6 +24,7 @@ export function SkillCard({
   author,
   isFavorite = false,
   onFavoriteClick,
+  requestSenderName,
 }: SkillCardProps) {
   const navigate = useNavigate()
 
@@ -34,6 +35,10 @@ export function SkillCard({
 
   const handleDetailsClick = () => {
     navigate(ROUTES.SKILL.replace(':id', skill.id))
+  }
+
+  if (requestSenderName) {
+    return <RequestBanner senderName={requestSenderName} onDetailsClick={handleDetailsClick} />
   }
 
   return (

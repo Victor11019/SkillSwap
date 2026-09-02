@@ -15,10 +15,10 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-        // avatar на шаге 2 регистрации — реальный File до отправки формы,
-        // это осознанное решение, а не забытая сериализация
-        ignoredActions: ['registration/setStep2'],
-        ignoredPaths: ['registration.step2.avatar'],
+        // avatar на шаге 2 и фото навыка на шаге 3 — реальные File до отправки
+        // формы, это осознанное решение, а не забытая сериализация
+        ignoredActions: ['registration/setStep2', 'registration/setStep3Images'],
+        ignoredPaths: ['registration.step2.avatar', 'registration.step3Images'],
       },
     }),
 })

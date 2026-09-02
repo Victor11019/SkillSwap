@@ -5,6 +5,7 @@ import {
   getIncomingRequests,
   getOutgoingRequests,
   getRequests,
+  hasRequest,
 } from './requests'
 
 describe('requests', () => {
@@ -52,5 +53,16 @@ describe('requests', () => {
   it('getRequests читает то же, что видно после createRequest', () => {
     createRequest('skill-1', 'user-1', 'user-2')
     expect(getRequests()).toHaveLength(1)
+  })
+
+  it('hasRequest находит существующую заявку от пользователя на этот навык', () => {
+    createRequest('skill-1', 'user-1', 'user-2')
+    expect(hasRequest('skill-1', 'user-1')).toBe(true)
+  })
+
+  it('hasRequest не путает заявки от других пользователей или на другие навыки', () => {
+    createRequest('skill-1', 'user-1', 'user-2')
+    expect(hasRequest('skill-2', 'user-1')).toBe(false)
+    expect(hasRequest('skill-1', 'user-3')).toBe(false)
   })
 })
