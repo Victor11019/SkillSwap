@@ -11,6 +11,18 @@ import type { RegisterStep3Values } from '@/shared/lib/validation'
 import { Gallery } from '@/widgets/Gallery'
 import styles from './CreateSkillPage.module.css'
 
+// blob-ссылка из URL.createObjectURL умирает после перезагрузки страницы,
+// а фото навыка должно реально сохраниться в localStorage - поэтому
+// конвертируем File в base64 (data URL), который переживает reload
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
+
 export default function CreateSkillPage() {
   const navigate = useNavigate()
 
@@ -65,29 +77,31 @@ export default function CreateSkillPage() {
       }
     : undefined
 
-  const handleSubmit = (
-    values: RegisterStep3Values,
-    images: File[],
-  ) => {
-    const imageUrls = [
-      ...(skill?.images ?? []),
-      ...images.map((image) => URL.createObjectURL(image)),
-    ]
+    const handleSubmit = async (
+      values: RegisterStep3Values,
+      images: File[],
+    ) => {
+      const newImageUrls = await Promise.all(images.map(fileToDataUrl))
 
-    const updatedSkill: Skill = {
-      id: skill?.id ?? nextSkillId,
-      title: values.title,
-      description: values.description,
-      subcategory: values.categorySubCategory.subCategory[0],
-      tags: skill?.tags ?? [],
-      images: imageUrls,
-      authorId: authUserId,
-      createdAt: skill?.createdAt ?? new Date().toISOString(),
+      const imageUrls = [
+        ...(skill?.images ?? []),
+        ...newImageUrls,
+      ]
+
+      const updatedSkill: Skill = {
+        id: skill?.id ?? nextSkillId,
+        title: values.title,
+        description: values.description,
+        subcategory: values.categorySubCategory.subCategory[0],
+        tags: skill?.tags ?? [],
+        images: imageUrls,
+        authorId: authUserId,
+        createdAt: skill?.createdAt ?? new Date().toISOString(),
+      }
+
+      saveSkillOverride(updatedSkill)
+      navigate(ROUTES.PROFILE)
     }
-
-    saveSkillOverride(updatedSkill)
-    navigate(ROUTES.PROFILE)
-  }
 
   return (
     <main className={styles.page}>
