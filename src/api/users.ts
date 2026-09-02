@@ -1,7 +1,8 @@
 import type { User } from '@/entities/user/model/types'
 import { delay } from '@/shared/lib/delay'
+import { assetUrl } from '@/shared/lib/helpers'
 
-const BASE_URL = '/db'
+const BASE_URL = assetUrl('/db')
 
 export type UsersQueryParams = {
   search?: string

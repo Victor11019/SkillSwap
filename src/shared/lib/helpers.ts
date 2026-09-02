@@ -91,3 +91,8 @@ export function birthDateValueToDate(value: string): Date | null {
   if (!year || !month || !day) return null
   return new Date(year, month - 1, day)
 }
+
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL;
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}

@@ -2,8 +2,9 @@ import type { Skill } from '@/entities/skill/model/types'
 import { applySkillOverrides } from '@/entities/skill/model/skillOverrides'
 import type { SubcategoryKey } from '@/shared/lib/categories'
 import { delay } from '@/shared/lib/delay'
+import { assetUrl } from '@/shared/lib/helpers'
 
-const BASE_URL = '/db'
+const BASE_URL = assetUrl('/db')
 
 export type SkillsQueryParams = {
   subcategory?: SubcategoryKey

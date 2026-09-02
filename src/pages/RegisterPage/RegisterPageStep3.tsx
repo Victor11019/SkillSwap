@@ -13,6 +13,7 @@ import { SkillCard } from '@/widgets/SkillCard'
 import { Modal } from '@/shared/ui/Modal'
 import { Button } from '@/shared/ui/Button'
 import styles from './RegisterPage.module.css'
+import { assetUrl } from '@/shared/lib/helpers'
 
 export default function RegisterPageStep3() {
   const navigate = useNavigate()
@@ -129,7 +130,7 @@ export default function RegisterPageStep3() {
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
-              src="/images/light-bulb.png"
+              src={assetUrl('/images/light-bulb.png')}
               alt="SkillSwap illustration"
               className={styles.welcomeImage}
             />

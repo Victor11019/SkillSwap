@@ -6,6 +6,9 @@ export const ROUTES = {
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
+  REGISTER_STEP_1: '/register/step-1',
+  REGISTER_STEP_2: '/register/step-2',
+  REGISTER_STEP_3: '/register/step-3',
   // Страниц под ними пока нет — ведут на NotFoundPage через catch-all роут
   ABOUT: '/about',
   CONTACTS: '/contacts',

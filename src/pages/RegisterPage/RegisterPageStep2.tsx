@@ -19,6 +19,8 @@ import { SelectCheckboxRelative } from '@/shared/ui/SelectCheckboxRelative'
 
 import { CITIES } from '@/shared/lib/cities'
 import { CATEGORIES } from '@/shared/lib/categories'
+import { ROUTES } from '@/shared/lib/constants';
+import { assetUrl } from '@/shared/lib/helpers'
 
 import styles from './RegisterPage.module.css'
 
@@ -42,7 +44,7 @@ export default function RegisterPageStep2() {
     dispatch(setStep2(data))
     // 'step-3' здесь резолвится ОТНОСИТЕЛЬНО текущего /register/step-2 -
     // получается /register/step-2/step-3, а не соседний шаг. поднимаемся на уровень выше
-    navigate('../step-3')
+    navigate(`${ROUTES.REGISTER_STEP_3}`);
   }
   return (
     <div className={styles.page}>
@@ -183,7 +185,7 @@ export default function RegisterPageStep2() {
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
-              src="/images/user-info.svg"
+              src={assetUrl('/images/user-info.svg')}
               alt="SkillSwap illustration"
               className={styles.welcomeImage}
             />
