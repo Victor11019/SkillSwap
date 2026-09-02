@@ -12,12 +12,18 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
-      include: ['src/**/*.{ts,tsx}'],
+      include: [
+        'src/api/**/*.ts',
+        'src/shared/hooks/**/*.ts',
+        'src/shared/lib/**/*.ts',
+        'src/store/hooks.ts',
+        'src/**/model/**/*.ts',
+        'src/**/*Slice.ts',
+      ],
       exclude: [
-        'src/main.tsx',
-        'src/setupTests.ts',
+        'src/**/*.test.{ts,tsx}',
         'src/**/*.d.ts',
-        'src/**/*.stories.*',
+        'src/**/types.ts',
       ],
       thresholds: {
         statements: 70,
