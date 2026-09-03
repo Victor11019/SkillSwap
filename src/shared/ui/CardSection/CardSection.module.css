@@ -20,5 +20,5 @@
 .cardContainer {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 324px);
 }
