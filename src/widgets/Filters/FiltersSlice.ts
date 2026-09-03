@@ -67,6 +67,11 @@ const filtersSlice = createSlice({
     setSearch(state, action: PayloadAction<string>) {
       state.search = action.payload
     },
+    // в отличие от toggleCategoryFilter/toggleCategoryGroup (сайдбар, накопительный выбор) -
+    // это замена целиком, для перехода "открыть каталог с этой категорией" из шапки
+    setCategoryFilter(state, action: PayloadAction<SubcategoryKey[]>) {
+      state.categoryFilter = action.payload
+    },
     resetFilters() {
       return initialState
     },
@@ -79,6 +84,7 @@ export const {
   setTypeFilter,
   toggleCategoryFilter,
   toggleCategoryGroup,
+  setCategoryFilter,
   setSearch,
   resetFilters,
 } = filtersSlice.actions

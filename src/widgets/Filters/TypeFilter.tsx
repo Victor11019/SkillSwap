@@ -14,7 +14,6 @@ export function TypeFilter() {
 
   return (
     <RadioGroup
-      label="Тип навыка"
       name="type"
       options={TYPE_OPTIONS}
       value={type}
