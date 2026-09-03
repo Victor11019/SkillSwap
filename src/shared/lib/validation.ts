@@ -102,15 +102,15 @@ export const skillSubcategorySchema = yup
     }
   )
 
-export const avatarSchema = yup
+  export const avatarSchema = yup
   .mixed<File>()
-  .required('Пожалуйста, загрузите аватар')
-  .test('is-file', 'Значение должно быть файлом', (value) => value instanceof File)
+  .notRequired()
+  .test('is-file', 'Значение должно быть файлом', (value) => !value || value instanceof File)
   .test('file-size', 'Файл не должен быть больше 5 МБ', (value) =>
-    value?.size <= 5 * 1024 * 1024
+    !value || value.size <= 5 * 1024 * 1024
   )
   .test('file-type', 'Только изображения', (value) =>
-    ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(value?.type ?? '')
+    !value || ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(value.type ?? '')
   )
 
 export const categorySchema = yup

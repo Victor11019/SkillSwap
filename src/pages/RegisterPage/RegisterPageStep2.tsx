@@ -52,13 +52,12 @@ export default function RegisterPageStep2() {
         {/* Левая колонка — форма */}
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-            <Controller
+          <Controller
               name="avatar"
               control={control}
               render={({ field }) => (
                 <AvatarUpload
                   error={errors.avatar?.message}
-                  {...register('avatar')}
                   onChange={(file) => field.onChange(file)}
                 />
               )}
