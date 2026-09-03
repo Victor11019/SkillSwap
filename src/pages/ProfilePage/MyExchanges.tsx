@@ -11,6 +11,8 @@ import { Toast } from '@/shared/ui/Toast'
 import { createNotification } from '@/entities/notification/model/notifications'
 import type { User } from '@/entities/user/model/types'
 import type { SwapRequest } from '@/entities/request/model/types'
+import { generateIcsFile } from '@/shared/lib/generateIcsFile'
+import { downloadFile } from '@/shared/lib/downloadFile'
 
 type EnrichedRequest = SwapRequest & {
   skillTitle: string
@@ -70,6 +72,18 @@ export function MyExchanges({ user }: MyExchangesProps) {
       .finally(() => setIsLoading(false))
   }, [user.id])
 
+  function handleAddToCalendar(request: EnrichedRequest) {
+    if (!request.completedAt) return
+
+    const ics = generateIcsFile({
+      completedAt: request.completedAt,
+      participantOneName: user.name,
+      participantTwoName: request.otherUserName,
+    })
+
+    downloadFile(ics, `exchange-${request.id}.ics`, 'text/calendar;charset=utf-8')
+  }
+
   const handleFinish = (request: EnrichedRequest) => {
     const updatedRequests = updateRequestStatus(request.id, 'done')
     const updatedRequest = updatedRequests.find((item) => item.id === request.id)
@@ -126,6 +140,22 @@ export function MyExchanges({ user }: MyExchangesProps) {
           </Button>
         </div>
       ))}
+
+      <h2>Завершённые обмены</h2>
+      {outgoingRequests.filter((r) => r.status === 'done').length === 0 && (
+        <p>Завершённых обменов нет</p>
+      )}
+      {outgoingRequests
+        .filter((request) => request.status === 'done')
+        .map((request) => (
+          <div key={request.id}>
+            <p>{request.skillTitle}</p>
+            <p>{request.otherUserName}</p>
+            <Button variant="secondary" onClick={() => handleAddToCalendar(request)}>
+              Добавить в календарь
+            </Button>
+          </div>
+        ))}
 
       {toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage(null)} />}
     </>
