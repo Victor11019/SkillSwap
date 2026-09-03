@@ -21,10 +21,10 @@ export function CategoryFilter() {
 
   return (
     <div className={styles.section}>
-      <p className={styles.title}>Категория</p>
+      <p className={styles.title}>Навыки</p>
       <CollapsibleList
         items={CATEGORIES}
-        limit={5}
+        limit={6}
         expandLabel="Все категории"
         collapseLabel="Скрыть категории"
 
