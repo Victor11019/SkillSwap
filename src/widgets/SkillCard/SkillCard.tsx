@@ -67,7 +67,6 @@ export function SkillCard({
               title="card"
               category={skillCategory}
               subCategory={skill.subcategory}
-              label={skill.title}
             />
           </div>
         </div>
