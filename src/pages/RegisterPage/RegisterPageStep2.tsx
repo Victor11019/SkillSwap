@@ -29,6 +29,19 @@ export default function RegisterPageStep2() {
   const dispatch = useAppDispatch()
   const savedStep2 = useAppSelector((state) => state.registration.step2)
 
+  // ИСПРАВЛЕНО: добавлены явные defaultValues с валидными значениями для TypeScript
+  const defaultValues: RegisterStep2Values = savedStep2 ?? {
+    avatar: undefined,
+    name: '',
+    birthDate: '',
+    gender: 'male', 
+    city: CITIES[0]?.key ?? 'moscow', 
+    categorySubCategory: {
+      category: CATEGORIES[0]?.key ?? 'business', 
+      subCategory: [], 
+    },
+  }
+
   const {
     register,
     control,
@@ -37,7 +50,7 @@ export default function RegisterPageStep2() {
   } = useForm<RegisterStep2Values>({
     resolver: yupResolver(registerStep2Schema),
     mode: 'onChange',
-    defaultValues: savedStep2 ?? undefined,
+    defaultValues,
   })
 
   const onSubmit = (data: RegisterStep2Values) => {
@@ -46,13 +59,14 @@ export default function RegisterPageStep2() {
     // получается /register/step-2/step-3, а не соседний шаг. поднимаемся на уровень выше
     navigate(`${ROUTES.REGISTER_STEP_3}`);
   }
+
   return (
     <div className={styles.page}>
       <div className={styles.columns}>
         {/* Левая колонка — форма */}
         <div className={styles.formColumn}>
           <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-          <Controller
+            <Controller
               name="avatar"
               control={control}
               render={({ field }) => (
@@ -116,6 +130,7 @@ export default function RegisterPageStep2() {
                 />
               </div>
             </div>
+
             <div className={styles.field}>
               <label htmlFor="city" className={styles.label}>
                 Город
@@ -138,6 +153,7 @@ export default function RegisterPageStep2() {
                 )}
               />
             </div>
+
             <div className={styles.field}>
               <Controller
                 name="categorySubCategory"
@@ -148,7 +164,8 @@ export default function RegisterPageStep2() {
                     subCategoryError={errors.categorySubCategory?.subCategory?.message}
                     options={CATEGORIES}
                     value={field.value}
-                    onChange={(selectedKey) => field.onChange(selectedKey)}
+                    // ИСПРАВЛЕНО: передаём field.onChange напрямую, без промежуточной функции
+                    onChange={field.onChange}
                     ref={field.ref}
                     label="Категория навыка, которому хотите научиться"
                     subLabel="Подкатегория навыка, которому хотите научиться"
@@ -162,6 +179,7 @@ export default function RegisterPageStep2() {
                 )}
               />
             </div>
+
             <div className={styles.wrapperfield}>
               <Button
                 onClick={() => navigate(-1)}
@@ -181,6 +199,7 @@ export default function RegisterPageStep2() {
             </div>
           </form>
         </div>
+
         <div className={styles.welcomeColumn}>
           <div className={styles.welcomeContent}>
             <img
