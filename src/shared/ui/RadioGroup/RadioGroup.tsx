@@ -30,7 +30,8 @@ export const RadioGroup = ({ label, name, options, value, onChange }: RadioGroup
             onChange={() => onChange(option.value)}
           />
 
-          <span>{option.label}</span>
+          <span className={styles.dot} aria-hidden="true" />
+          <span className={styles.label}>{option.label}</span>
         </label>
       ))}
     </fieldset>
