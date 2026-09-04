@@ -13,7 +13,8 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { setSearch } from '@/widgets/Filters/FiltersSlice'
 // #90: панель уведомлений по колокольчику
 import { NotificationsPanel } from '@/widgets/NotificationsPanel'
-import { ensureMockAuthUser } from '@/features/auth/model/authUtils'
+import { clearAuthUser, ensureMockAuthUser } from '@/features/auth/model/authUtils'
+import { useOutsideClickClose } from '@/shared/hooks/useOutsideClickClose'
 
 const SEARCH_DEBOUNCE_MS = 400
 
@@ -36,6 +37,17 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
   // #90: панель уведомлений по колокольчику
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const notificationsAnchorRef = useRef<HTMLButtonElement>(null)
+
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
+  const profileAnchorRef = useRef<HTMLButtonElement>(null)
+  const profileMenuRef = useRef<HTMLDivElement>(null)
+
+  useOutsideClickClose({
+    isOpen: isProfileMenuOpen,
+    rootRef: profileMenuRef,
+    onChange: setIsProfileMenuOpen,
+    anchorRef: profileAnchorRef,
+  })
 
   // локальный текст инпута — обновляется сразу при вводе,
   // а в стор (и дальше в фильтрацию каталога) улетает с задержкой
@@ -77,11 +89,28 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
   }
   // #90: было временной заглушкой (console.log) — теперь открывает NotificationsPanel
   const handleNotificationsClick = () => {
+    setIsProfileMenuOpen(false)
     setIsNotificationsOpen((open) => !open)
   }
 
   const handleFavoritesClick = () => {
     navigate(ROUTES.FAVORITES)
+  }
+
+  const handleProfileMenuClick = () => {
+    setIsNotificationsOpen(false)
+    setIsProfileMenuOpen((open) => !open)
+  }
+
+  const handleProfileClick = () => {
+    setIsProfileMenuOpen(false)
+    navigate(ROUTES.PROFILE)
+  }
+
+  const handleLogoutClick = () => {
+    setIsProfileMenuOpen(false)
+    clearAuthUser()
+    navigate(ROUTES.HOME)
   }
 
   return (
@@ -152,7 +181,17 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
                 <Like onClick={handleFavoritesClick} />
               </div>
               <span className={styles.userName}>{user.name}</span>
-              <Avatar avatarUrl={user.avatarUrl} name={user.name} size="small" />
+              <button
+                type="button"
+                ref={profileAnchorRef}
+                className={styles.profileButton}
+                onClick={handleProfileMenuClick}
+                aria-label="Открыть меню профиля"
+                aria-haspopup="menu"
+                aria-expanded={isProfileMenuOpen}
+              >
+                <Avatar avatarUrl={user.avatarUrl} name={user.name} size="small" />
+              </button>
             </div>
           ) : (
             <>
@@ -165,6 +204,42 @@ export const Header = ({ isAuthenticated = false, user }: HeaderProps) => {
             </>
           )}
         </div>
+        {isAuthenticated && user && isProfileMenuOpen && (
+          <div ref={profileMenuRef} className={styles.profileMenu} role="menu">
+            <button
+              type="button"
+              className={styles.profileMenuItem}
+              role="menuitem"
+              onClick={handleProfileClick}
+            >
+              Личный кабинет
+            </button>
+            <button
+              type="button"
+              className={styles.profileMenuItem}
+              role="menuitem"
+              onClick={handleLogoutClick}
+            >
+              Выйти из аккаунта
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 8L18 12M18 12L14 16M18 12H6M15 4H18C19.1046 4 20 4.89543 20 6V18C20 19.1046 19.1046 20 18 20H15"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
         <SkillsFlyout
           isOpen={isFlyoutOpen}
           onClose={() => setIsFlyoutOpen(false)}
