@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { fetchSkillById } from '@/api/skills'
 import { fetchUserById } from '@/api/users'
@@ -44,6 +44,10 @@ export default function SkillPage() {
 
   // #89: уже отправленная заявка на этот навык от текущего пользователя
   const [hasProposed, setHasProposed] = useState(false)
+
+  // Состояние для выпадающего меню
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
 
   const [similarRef, similarApi] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' })
   const [canScrollPrev, setCanScrollPrev] = useState(false)
@@ -105,6 +109,20 @@ export default function SkillPage() {
     setHasProposed(hasRequest(skill.id, currentUser.id))
   }, [skill, currentUser])
 
+   // Закрытие меню при клике вне его области
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
   const handleFavoriteClick = () => {
     if (!currentUser || !skill) return
     const updatedFavoriteIds = toggleFavorite(currentUser.id, skill.id, currentUser.favoriteIds)
@@ -114,6 +132,7 @@ export default function SkillPage() {
   const handleShareClick = () => {
     navigator.clipboard.writeText(window.location.href)
     setToastMessage('Ссылка скопирована')
+    setIsMenuOpen(false)
   }
 
   const handleProposeClick = () => {
@@ -133,6 +152,19 @@ export default function SkillPage() {
     // #90: плюс уведомление автору навыка, чтобы он увидел предложение в панели уведомлений
     createNotification(skill.authorId, `${currentUser.name} предложил(а) обмен на «${skill.title}»`, skill.id)
     setToastMessage('Предложение отправлено')
+  }
+
+  // Обработчики для пунктов выпадающего меню
+  const handleComplainClick = () => {
+    setIsMenuOpen(false)
+    // Заглушка для жалобы
+    setToastMessage('Функция «Пожаловаться» в разработке')
+  }
+
+  const handleWriteAuthorClick = () => {
+    setIsMenuOpen(false)
+    // Заглушка для написания автору
+    setToastMessage('Функция «Написать автору» в разработке')
   }
 
   if (skillLoading)
@@ -221,8 +253,35 @@ export default function SkillPage() {
                   <img src={shareIcon} alt="" width={24} height={24} />
                 </Button>
 
-                {/* просто иконка, не кнопка — поведения для неё пока не задано нет в ТЗ #72 */}
-                <img src={moreIcon} alt="" width={24} height={24} />
+                {/* Выпадающее меню */}
+                <div className={styles.menuContainer} ref={menuRef}>
+                  <Button
+                    variant="icon"
+                    aria-label="Дополнительные действия"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  >
+                    <img src={moreIcon} alt="" width={24} height={24} />
+                  </Button>
+
+                  {isMenuOpen && (
+                    <div className={styles.dropdownMenu}>
+                      <button
+                        className={styles.menuItem}
+                        onClick={handleWriteAuthorClick}
+                      >
+                        <span className={styles.menuIcon}>✉️</span>
+                        Написать автору
+                      </button>
+                      <button
+                        className={`${styles.menuItem} ${styles.menuItemDanger}`}
+                        onClick={handleComplainClick}
+                      >
+                        <span className={styles.menuIcon}>⚠️</span>
+                        Пожаловаться
+                      </button>
+                      </div>
+                    )}
+                </div>
               </div>
             </div>
 
